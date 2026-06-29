@@ -49,7 +49,7 @@ public class AtackController : MonoBehaviour , Initalize
 
         t = 0f;
         curentRecoveryTime = StrongRecoveryTime;
-
+        SetCharge(0);
         isMax = false;
         isRigid = false;
         hasHit = false;
@@ -72,6 +72,7 @@ public class AtackController : MonoBehaviour , Initalize
         {
             stateManager.SetActionState(ActionState.None);
             stateManager.SetAttackPower(AttackPower.None);
+            stateManager.SetState(State.None);
         }
     }
 

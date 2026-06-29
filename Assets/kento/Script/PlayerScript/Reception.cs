@@ -37,28 +37,33 @@ public class Reception : MonoBehaviour,Initalize
     {
         StopAllCoroutines();
 
-        hit.Stop();
-        knock.Stop();
+        isKonckback = false;
+        isHit = false;
 
         knockbackCounter = 0;
         knockbackDir = Vector3.zero;
 
-        isHit = false;
-        isKonckback = false;
-
-        if(rb != null)
+        if (rb != null)
         {
             rb.linearVelocity = Vector3.zero;
-
+            rb.angularVelocity = Vector3.zero;
             rb.useGravity = true;
         }
-        if(col != null)
-        col.enabled = true;
+
+        if (col != null)
+            col.enabled = true;
+
+        hit.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        knock.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        if (stateManager != null)
+        {
+            stateManager.SetState(State.None);
+            stateManager.SetActionState(ActionState.None);
+        }
 
         if (animeCon != null)
-        {
             animeCon.isHit = false;
-        }
     }
     private void Start()
     {
