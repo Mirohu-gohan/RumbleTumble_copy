@@ -37,6 +37,7 @@ public class PlayerStateModule
         isRespawning[index] = false;
 
         Rigidbody rb = p.GetComponent<Rigidbody>();
+        var pc = p.GetComponent<PlayerInputController>();
         if (rb != null)
         {
             rb.isKinematic = true;
@@ -67,8 +68,11 @@ public class PlayerStateModule
         if (isQualified)
         {
             //p.SetActive(true);
-            p.GetComponent<PlayerInputController>().SetVisible(true);
-            p.GetComponent<PlayerInputController>().ResetPlayer();
+            if (pc != null)
+            {
+                pc.SetVisible(true);
+                pc.ResetPlayer();
+            }
             if (rb != null) rb.isKinematic = false;
 
             if (!activePlayers.Contains(p)) activePlayers.Add(p);
@@ -90,8 +94,11 @@ public class PlayerStateModule
         else
         {
             //p.SetActive(false);
-            p.GetComponent<PlayerInputController>().SetVisible(false);
-            p.GetComponent<PlayerInputController>().ResetPlayer();
+            if (pc != null)
+            {
+                pc.SetVisible(false);
+                pc.ResetPlayer();
+            }
 
             if (activePlayers.Contains(p)) activePlayers.Remove(p);
         }
@@ -182,8 +189,12 @@ public class PlayerStateModule
 
             // ★【確実化】何があろうとオブジェクトを非アクティブにして画面から消す
             // 子オブジェクトをすべて非表示
-           p.GetComponent<PlayerInputController>().SetVisible(false);
-            p.GetComponent<PlayerInputController>().ResetPlayer();
+            var pc = p.GetComponent<PlayerInputController>();
+            if (pc != null)
+            {
+                pc.SetVisible(false);
+                pc.ResetPlayer();
+            }
 
             //p.SetActive(false);
 
@@ -196,8 +207,12 @@ public class PlayerStateModule
     {
         //player.SetActive(false);
         // 子オブジェクトをすべて非表示
-        player.GetComponent<PlayerInputController>().SetVisible(false);
-        player.GetComponent<PlayerInputController>().ResetPlayer();
+        var pc = player.GetComponent<PlayerInputController>();
+        if (pc != null)
+        {
+            pc.SetVisible(false);
+            pc.ResetPlayer();
+        }
 
 
         Rigidbody rb = player.GetComponent<Rigidbody>();
@@ -221,8 +236,11 @@ public class PlayerStateModule
         player.transform.position = spawnPosition;
         //player.SetActive(true);
         // 子オブジェクトをすべて非表示
-        player.GetComponent<PlayerInputController>().SetVisible(true);
-        player.GetComponent<PlayerInputController>().ResetPlayer();
+        if (pc != null)
+        {
+            pc.SetVisible(false);
+            pc.ResetPlayer();
+        }
 
         Debug.LogError("Playerが非表示のまま");
 

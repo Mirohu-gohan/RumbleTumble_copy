@@ -46,6 +46,25 @@ public class BOTController : MonoBehaviour
 
     Rigidbody rb;
 
+    public void OnMoveStop(bool x)
+    {
+        // このScriptを無効化,有効化
+        move.enabled = x;
+        atack.enabled = x;
+    }
+    public void SetVisible(bool visible)
+    {
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(visible);
+        }
+    }
+    public void ResetPlayer()
+    {
+        OnMoveStop(true);
+
+        // 他にもOnEnableでやりたい初期化があればここへ
+    }
 
 
     void Start()

@@ -39,13 +39,6 @@ public class PlayerInputController : MonoBehaviour
 
     }
 
-    public void ResetPlayer()
-    {
-        OnMoveStop(true);
-
-        // 他にもOnEnableでやりたい初期化があればここへ
-    }
-
     private void OnDisable()
     {
         var initScripts = GetComponents<Initalize>();
@@ -67,6 +60,12 @@ public class PlayerInputController : MonoBehaviour
         {
             child.gameObject.SetActive(visible);
         }
+    }
+    public void ResetPlayer()
+    {
+        OnMoveStop(true);
+
+        // 他にもOnEnableでやりたい初期化があればここへ
     }
 
     public void OnMove(InputAction.CallbackContext context)

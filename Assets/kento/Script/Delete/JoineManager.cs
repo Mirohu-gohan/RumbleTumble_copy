@@ -94,7 +94,7 @@ public class JoineManager : MonoBehaviour
 
         // deviceId → playerIndex
         playerMap[device.deviceId] = playerIndex;
-        Debug.Log($"Join : DeviceID {device.deviceId} → Player{playerIndex}");
+        //Debug.Log($"Join : DeviceID {device.deviceId} → Player{playerIndex}");
         UpdateDeviceTexts();
         CreatePlayer(device);
     }
@@ -111,7 +111,7 @@ public class JoineManager : MonoBehaviour
             {
                 joinDevices[i] = null;
 
-                Debug.Log($"{i + 1}P退出");
+                //Debug.Log($"{i + 1}P退出");
 
                 break;
             }
