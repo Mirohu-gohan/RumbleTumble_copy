@@ -13,7 +13,15 @@ public class AnimatorController : MonoBehaviour
 
     Animator animator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Inited()
+    {
+        isStart = false;
+        isAttack1 = false;
+        isAttack2 = false;
+        isHit = false;
+    }
+
+        void Start()
     {
         inputCon = GetComponent<PlayerInputController>();
         bot = GetComponent<BOTController>();

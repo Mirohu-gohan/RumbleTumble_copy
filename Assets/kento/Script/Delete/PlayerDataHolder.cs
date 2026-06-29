@@ -7,7 +7,6 @@ public class PlayerDataHolder : MonoBehaviour
     public static PlayerDataHolder Instance { get; private set; } //Playerの接続データインスタンス
     public List<GameObject> players = new();
     public List<int> ID = new();
-    [SerializeField] private List<int> playerIDs = new();
 
     public List<int> DeviceID = new();
 
@@ -36,11 +35,4 @@ public class PlayerDataHolder : MonoBehaviour
         ID.Remove(id);
         DeviceID.Remove(devieId);
     }
-
-    public void UpdateData(int id)
-    {
-        playerIDs.Add(id);
-    }
-
-
 }

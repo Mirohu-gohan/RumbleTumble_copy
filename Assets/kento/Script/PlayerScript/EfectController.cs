@@ -23,8 +23,19 @@ public class EfectController : MonoBehaviour
         strong.Stop();
         weak.Stop();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Inited()
+    {
+        stateManager.OnMoveStateChanged += MoveEffect;
+        stateManager.OnActionStateChanged += ChargeEffect;
+        stateManager.OnAttackPowerChanged += AttackEffect;
+
+        run.Stop();
+        chage.Stop();
+        strong.Stop();
+        weak.Stop();
+    }
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
     {
         stateManager = GetComponent<PlayerStateManager>();
 

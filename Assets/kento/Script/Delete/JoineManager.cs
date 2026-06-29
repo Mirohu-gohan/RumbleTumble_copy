@@ -204,7 +204,6 @@ public class JoineManager : MonoBehaviour
         playerObjects[device.deviceId] = obj.gameObject;
 
         var inp = obj.GetComponent<PlayerInput>();
-        Debug.LogError($"playerIndex={inp.playerIndex}");
-        Debug.LogError($"user.id={inp.user.id}");
+
     }
 }

@@ -37,8 +37,8 @@ public class Reception : MonoBehaviour,Initalize
     {
         StopAllCoroutines();
 
-        hit.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        knock.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        hit.Stop();
+        knock.Stop();
 
         knockbackCounter = 0;
         knockbackDir = Vector3.zero;

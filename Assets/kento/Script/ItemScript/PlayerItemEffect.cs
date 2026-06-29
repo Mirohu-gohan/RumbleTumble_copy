@@ -53,19 +53,25 @@ public class PlayerItemEffect : MonoBehaviour
         GameObject a = GameObject.Find("ItemTxt");
         text = a.GetComponent<Text>();
         isRevers = false;
-/*        PlayerItemEffect[] players = FindObjectsByType<PlayerItemEffect>(FindObjectsSortMode.None);
-        foreach (var p in players)
-        {
-            if (p == this) continue;
-            var playerInput = p.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.SetReverse(false);
-            }
-        }*/
         if (paint == null) { return; }
         paint.enabled = false;
         text.enabled = false;
+    }
+
+    public void Inited()
+    {
+        isRevers = false;
+        if (paint == null) { return; }
+        paint.enabled = false;
+        text.enabled = false;
+        isEffectActive = false;
+        //デカールノーマル
+        circle.size = defaltCircleSize;
+        arraw.transform.localScale = defaltArrawSize;
+        //攻撃力ノーマル
+        ac.WeakKnockbackForce = defaultWeakKnockbackForce;
+        ac.StrongKnockbackForce = defaultStrongKnockbackForce;
+        transform.localScale = defaultScale;
     }
 
 

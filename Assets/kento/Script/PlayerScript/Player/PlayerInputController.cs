@@ -13,6 +13,7 @@ public class PlayerInputController : MonoBehaviour
         myDevice = device;
         playerIndex = index;
     }
+    
 
     /*変更点あり*/
     //Player操作反転
@@ -38,9 +39,11 @@ public class PlayerInputController : MonoBehaviour
 
     }
 
-    private void OnEnable()
+    public void ResetPlayer()
     {
         OnMoveStop(true);
+
+        // 他にもOnEnableでやりたい初期化があればここへ
     }
 
     private void OnDisable()
@@ -57,6 +60,13 @@ public class PlayerInputController : MonoBehaviour
         // このScriptを無効化,有効化
         move.enabled = x;
         atack.enabled = x;
+    }
+    public void SetVisible(bool visible)
+    {
+        foreach (Transform child in transform)
+        {
+            child.gameObject.SetActive(visible);
+        }
     }
 
     public void OnMove(InputAction.CallbackContext context)

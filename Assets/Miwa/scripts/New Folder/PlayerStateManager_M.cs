@@ -66,7 +66,9 @@ public class PlayerStateModule
 
         if (isQualified)
         {
-            p.SetActive(true);
+            //p.SetActive(true);
+            p.GetComponent<PlayerInputController>().SetVisible(true);
+            p.GetComponent<PlayerInputController>().ResetPlayer();
             if (rb != null) rb.isKinematic = false;
 
             if (!activePlayers.Contains(p)) activePlayers.Add(p);
@@ -87,7 +89,10 @@ public class PlayerStateModule
         }
         else
         {
-            p.SetActive(false);
+            //p.SetActive(false);
+            p.GetComponent<PlayerInputController>().SetVisible(false);
+            p.GetComponent<PlayerInputController>().ResetPlayer();
+
             if (activePlayers.Contains(p)) activePlayers.Remove(p);
         }
 
@@ -177,11 +182,10 @@ public class PlayerStateModule
 
             // ★【確実化】何があろうとオブジェクトを非アクティブにして画面から消す
             // 子オブジェクトをすべて非表示
-    /*        foreach (Transform child in p.transform)
-            {
-                child.gameObject.SetActive(false);
-            }*/
-            p.SetActive(false);
+           p.GetComponent<PlayerInputController>().SetVisible(false);
+            p.GetComponent<PlayerInputController>().ResetPlayer();
+
+            //p.SetActive(false);
 
             // GameManagerに通知
             gm.OnPlayerEliminated(p);
@@ -190,13 +194,12 @@ public class PlayerStateModule
 
     private IEnumerator RespawnPlayer(GameObject player, int playerIndex)
     {
-        PlayerDataHolder.Instance.UpdateData(playerIndex);
-        player.SetActive(false);
+        //player.SetActive(false);
         // 子オブジェクトをすべて非表示
-        foreach (Transform child in player.transform)
-        {
-            child.gameObject.SetActive(false);
-        }
+        player.GetComponent<PlayerInputController>().SetVisible(false);
+        player.GetComponent<PlayerInputController>().ResetPlayer();
+
+
         Rigidbody rb = player.GetComponent<Rigidbody>();
 
         yield return new WaitForSeconds(gm.Spawntime);
@@ -216,12 +219,12 @@ public class PlayerStateModule
         }
 
         player.transform.position = spawnPosition;
-        player.SetActive(true);
+        //player.SetActive(true);
         // 子オブジェクトをすべて非表示
-        /* foreach (Transform child in player.transform)
-         {
-             child.gameObject.SetActive(false);
-         }*/
+        player.GetComponent<PlayerInputController>().SetVisible(true);
+        player.GetComponent<PlayerInputController>().ResetPlayer();
+
+        Debug.LogError("Playerが非表示のまま");
 
         gm.Score.OnPlayerRespawn(playerIndex, spawnPosition);
 
@@ -248,7 +251,11 @@ public class PlayerStateModule
         List<GameObject> living = new List<GameObject>();
         foreach (var p in activePlayers)
         {
-            if (p != null && p.activeInHierarchy)
+          /*if (p != null && p.activeInHierarchy)
+            {
+                living.Add(p);
+            }*/
+            if (p != null && p.transform.GetChild(0).gameObject.activeSelf)
             {
                 living.Add(p);
             }
