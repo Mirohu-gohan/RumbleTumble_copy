@@ -1,0 +1,4 @@
+*.png !text !filter !merge !diff
+*.fbx !text !filter !merge !diff
+*.psd !text !filter !merge !diff
+*.wav !text !filter !merge !diff
