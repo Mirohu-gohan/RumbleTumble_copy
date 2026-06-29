@@ -37,11 +37,9 @@ public class MainManager : MonoBehaviour
         {
             var bot = Instantiate(botPrefab, pos[i].position, pos[i].rotation);
             var health = bot.GetComponent<PlayerHealth>();
-            health.OnStart(bot.gameObject, i);
-            var botCon = bot.GetComponent<BOTController>();
-            if (botCon != null)
+            if (health != null)
             {
-                botCon.enabled = false;
+                health.OnStart(bot.gameObject, i);
             }
             i++;
         }

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem.Users;
 using UnityEngine.Rendering;
@@ -52,20 +53,18 @@ public class BOTController : MonoBehaviour
         move.enabled = x;
         atack.enabled = x;
     }
-    public void SetVisible(bool visible)
+    public void SetVisible(bool x)
     {
-        foreach (Transform child in transform)
+        Debug.LogError("BOT非表示");
+        foreach (Transform t in transform)
         {
-            child.gameObject.SetActive(visible);
+            t.gameObject.SetActive(x);
         }
     }
-    public void ResetPlayer()
+    public void ResetBot()
     {
         OnMoveStop(true);
-
-        // 他にもOnEnableでやりたい初期化があればここへ
     }
-
 
     void Start()
     {
@@ -287,7 +286,7 @@ public class BOTController : MonoBehaviour
         stateManager.UpdateMoveState(context);
         move.SetMoveInput(context);
     }
- /*   public void SetReverse(bool value)
+/*    public void SetReverse(bool value)
     {
         isInverted = value;
     }*/

@@ -75,7 +75,7 @@ public class PlayerItemEffect : MonoBehaviour
     }
 
 
-    private void OnDisable()
+/*    private void OnDisable()
     {
         if(paint == null && text == null) { Debug.Log("ない"); }
         isRevers =false;
@@ -88,7 +88,7 @@ public class PlayerItemEffect : MonoBehaviour
         //ac.WeakKnockbackForce = defaultWeakKnockbackForce;
         //ac.StrongKnockbackForce = defaultStrongKnockbackForce;
         isEffectActive = false;
-    }
+    }*/
 
 
     public void ApplyItem(Item item)
