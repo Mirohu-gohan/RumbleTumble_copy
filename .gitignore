@@ -73,3 +73,9 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+
+# Visual Studio Code
+.vscode/
+
+# Visual Studio Solution (.slnx)
+*.slnx
