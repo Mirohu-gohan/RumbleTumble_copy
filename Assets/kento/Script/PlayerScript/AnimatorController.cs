@@ -42,10 +42,13 @@ public class AnimatorController : MonoBehaviour
         {
             mag = bot.MoveInput.magnitude;
         }
+        if(animator != null){
         animator.SetFloat("Speed", mag);
         animator.SetBool("IsChage", isStart);
         animator.SetBool("IsAttack1", isAttack1);
         animator.SetBool("IsAttack2", isAttack2);
         animator.SetBool("IsHit", isHit);
+        }
+      
     }
 }

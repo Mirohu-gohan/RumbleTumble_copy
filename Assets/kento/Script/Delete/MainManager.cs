@@ -18,6 +18,7 @@ public class MainManager : MonoBehaviour
     private GameObject joinobj;
     int i = 0;
 
+
     IEnumerator Start()
     {
         yield return null; // 1フレーム待つ
@@ -27,7 +28,6 @@ public class MainManager : MonoBehaviour
         {
             var player = PlayerDataHolder.Instance.players[i];
             var helth = player.GetComponent<PlayerHealth>();
-
             if (helth != null)
             {
                 helth.OnStart(player, PlayerDataHolder.Instance.ID[i]);
@@ -51,6 +51,7 @@ public class MainManager : MonoBehaviour
         joinobj = GameObject.Find("JoinedManager");
         if(PlayerDataHolder.Instance == null) {return; }
         var players = PlayerDataHolder.Instance.players;
+
 
         if(players == null) { return; }
         for (i = 0; i < players.Count; i++)

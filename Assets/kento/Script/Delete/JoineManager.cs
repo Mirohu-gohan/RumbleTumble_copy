@@ -31,7 +31,6 @@ public class JoineManager : MonoBehaviour
 
 
     [SerializeField] private GameObject[] pos = {};                //Player作成位置
-    
 
     private void Awake()
     {

@@ -55,7 +55,6 @@ public class BOTController : MonoBehaviour
     }
     public void SetVisible(bool x)
     {
-        Debug.LogError("BOT非表示");
         foreach (Transform t in transform)
         {
             t.gameObject.SetActive(x);
@@ -64,9 +63,14 @@ public class BOTController : MonoBehaviour
     public void ResetBot()
     {
         OnMoveStop(true);
+        var initScripts = GetComponents<Initalize>();
+        foreach (var script in initScripts)
+        {
+            script.Inited();
+        }
     }
 
-    void Start()
+    void Awake()
     {
         stateManager = GetComponent<PlayerStateManager>();
         move = GetComponent<MoveController>();

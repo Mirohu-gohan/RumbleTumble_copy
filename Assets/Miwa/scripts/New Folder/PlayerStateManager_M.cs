@@ -27,7 +27,7 @@ public class PlayerStateModule
             PlayerInputController controller = player.GetComponent<PlayerInputController>();
             if (controller != null) controller.OnMoveStop(enabled);
             BOTController botCon = player.GetComponent<BOTController>();
-            if (botCon != null) botCon.enabled = enabled;
+            if (botCon != null) botCon.OnMoveStop(enabled);
         }
     }
 
@@ -38,6 +38,8 @@ public class PlayerStateModule
 
         Rigidbody rb = p.GetComponent<Rigidbody>();
         var pc = p.GetComponent<PlayerInputController>();
+        var bc = p.GetComponent<BOTController>();
+       var item = p.GetComponent<PlayerItemEffect>();
         if (rb != null)
         {
             rb.isKinematic = true;
@@ -73,6 +75,16 @@ public class PlayerStateModule
                 pc.SetVisible(true);
                 pc.ResetPlayer();
             }
+            if(bc != null){
+                bc.SetVisible(true);
+                bc.ResetBot();
+            }
+            if (item != null)
+            {
+                item.Inited(); // ←これ絶対必要
+            }
+            ItemUIManager.Instance.HideAll();
+
             if (rb != null) rb.isKinematic = false;
 
             if (!activePlayers.Contains(p)) activePlayers.Add(p);
@@ -83,7 +95,7 @@ public class PlayerStateModule
             PlayerInputController controller = p.GetComponent<PlayerInputController>();
             if (controller != null) controller.OnMoveStop(false); // 操作禁止
             BOTController botCon = p.GetComponent<BOTController>();
-            if (botCon != null) botCon.enabled = false; // BOTの思考停止
+            if (botCon != null) botCon.OnMoveStop(false); // BOTの思考停止
 
             // サドンデス専用のパワーアップ処理
             if (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath && gm._currentMode is SuddenDeathMode suddenMode)
@@ -99,6 +111,16 @@ public class PlayerStateModule
                 pc.SetVisible(false);
                 pc.ResetPlayer();
             }
+            if(bc != null){
+                bc.SetVisible(false);
+                bc.ResetBot();
+            }
+            if (item != null)
+            {
+                item.Inited(); // ←これ絶対必要
+            }
+            ItemUIManager.Instance.HideAll();
+
 
             if (activePlayers.Contains(p)) activePlayers.Remove(p);
         }
@@ -195,6 +217,19 @@ public class PlayerStateModule
                 pc.SetVisible(false);
                 pc.ResetPlayer();
             }
+            var bc = p.GetComponent<BOTController>();
+            if(bc != null){
+                bc.SetVisible(false);
+                bc.ResetBot();
+            }
+            var item = p.GetComponent<PlayerItemEffect>();
+            if (item != null)
+            {
+                item.Inited(); // ←これ絶対必要
+            }
+            ItemUIManager.Instance.HideAll();
+
+           
 
             //p.SetActive(false);
 
@@ -213,7 +248,17 @@ public class PlayerStateModule
             pc.SetVisible(false);
             pc.ResetPlayer();
         }
-
+        var bc = player.GetComponent<BOTController>();
+        if(bc != null){
+            bc.SetVisible(false);
+            bc.ResetBot();
+        }  
+       var item = player.GetComponent<PlayerItemEffect>();
+       if (item != null)
+       {
+            item.Inited(); // ←これ絶対必要
+       }
+        ItemUIManager.Instance.HideAll();
 
         Rigidbody rb = player.GetComponent<Rigidbody>();
 
@@ -238,11 +283,18 @@ public class PlayerStateModule
         // 子オブジェクトをすべて非表示
         if (pc != null)
         {
-            pc.SetVisible(false);
+            pc.SetVisible(true);
             pc.ResetPlayer();
         }
-
-        Debug.LogError("Playerが非表示のまま");
+        if(bc != null){
+            bc.SetVisible(true);
+            bc.ResetBot();
+        }
+         if (item != null)
+        {
+            item.Inited(); // ←これ絶対必要
+        }
+        ItemUIManager.Instance.HideAll();
 
         gm.Score.OnPlayerRespawn(playerIndex, spawnPosition);
 

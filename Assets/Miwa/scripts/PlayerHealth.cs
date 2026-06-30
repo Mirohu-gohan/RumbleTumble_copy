@@ -4,14 +4,16 @@ public class PlayerHealth : MonoBehaviour
 {
     public int playerIndex;
     private GameObject playerObj;
+    public BOTController bot;
+    public PlayerInputController player;
 
-/*    void Start()
-    {
-        if (GameManager_M.Instance != null)
+    /*    void Start()
         {
-            GameManager_M.Instance.RegisterPlayer(gameObject, playerIndex);
-        }
-    }*/
+            if (GameManager_M.Instance != null)
+            {
+                GameManager_M.Instance.RegisterPlayer(gameObject, playerIndex);
+            }
+        }*/
 
     public void OnStart(GameObject obj, int id)
     {

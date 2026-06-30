@@ -19,8 +19,7 @@ public class PlayerItemEffect : MonoBehaviour
     Vector3 defaltArrawSize;         //デカール通常サイズ 
     Vector3 circleSize;              //デカール変更後サイズ
     Vector3 arrawSize;               //デカール変更後サイズ
-    Image paint;                     //イメージ
-    Text text;                       //テキスト
+
 
     
 
@@ -45,25 +44,18 @@ public class PlayerItemEffect : MonoBehaviour
         defaltArrawSize = arraw.transform.localScale;
     }
 
-    private void OnEnable()
-    {
-        GameObject obj = GameObject.Find("PaintImage");
-        if(obj == null) { return; }
-        paint = obj.GetComponent<Image>();
-        GameObject a = GameObject.Find("ItemTxt");
-        text = a.GetComponent<Text>();
-        isRevers = false;
-        if (paint == null) { return; }
-        paint.enabled = false;
-        text.enabled = false;
-    }
 
     public void Inited()
     {
+        StopAllCoroutines();
         isRevers = false;
-        if (paint == null) { return; }
-        paint.enabled = false;
-        text.enabled = false;
+        var pc = GetComponent<PlayerInputController>();
+        if (pc != null)
+           pc.SetReverse(false);
+
+        ItemUIManager.Instance.HideAll();
+
+
         isEffectActive = false;
         //デカールノーマル
         circle.size = defaltCircleSize;
@@ -77,10 +69,7 @@ public class PlayerItemEffect : MonoBehaviour
 
 /*    private void OnDisable()
     {
-        if(paint == null && text == null) { Debug.Log("ない"); }
         isRevers =false;
-        paint.enabled = false; 
-        text.enabled = false;
         ////デカールノーマル
         //circle.size = defaltCircleSize;
         //arraw.transform.localScale = defaltArrawSize;
@@ -156,54 +145,46 @@ public class PlayerItemEffect : MonoBehaviour
 
     IEnumerator ReverseEfect(Item item)
     {
-        isEffectActive = true;
+       isEffectActive = true;
 
-        PlayerItemEffect[] players = FindObjectsByType<PlayerItemEffect>(FindObjectsSortMode.None);
-        text.enabled = true;
+    ItemUIManager.Instance.ShowText("反転中!");
 
-        foreach (var p in players)
-        {
-            if (p == this) continue;
-            isRevers = true;
-            var playerInput = p.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.SetReverse(isRevers);
-            }
+    PlayerInputController owner = GetComponent<PlayerInputController>();
 
-            /* var bot = p.GetComponent<BOTController>();
-             if (bot != null)
-             {
-                 bot.SetReverse(true);
-             }*/
-        }
-        yield return new WaitForSeconds(item.duration);
-        isRevers = false;
-        foreach (var p in players)
-        {
-            if (p == this) continue;
+    PlayerInputController[] players =
+        FindObjectsByType<PlayerInputController>(FindObjectsSortMode.None);
 
-            var playerInput = p.GetComponent<PlayerInputController>();
-            if (playerInput != null)
-            {
-                playerInput.SetReverse(isRevers);
-            }
+    foreach (var p in players)
+    {
+        if (p == null) continue;
 
-            /*  var bot = p.GetComponent<BOTController>();
-              if (bot != null)
-              {
-                  bot.SetReverse(false);
-              }*/
-        }
-        text.enabled = false;
-        isEffectActive = false;
+        // ★ 自分以外だけ反転
+        if (p == owner) continue;
+
+        p.SetReverse(true);
+    }
+
+    yield return new WaitForSeconds(item.duration);
+
+    foreach (var p in players)
+    {
+        if (p == null) continue;
+        if (p == owner) continue;
+
+        p.SetReverse(false);
+    }
+
+    ItemUIManager.Instance.HideText();
+    isEffectActive = false;
     }
     IEnumerator PaintEfect(Item item)
     {
         isEffectActive = true;
-        paint.enabled = true;
+        // paint.enabled = true;
+        ItemUIManager.Instance.ShowPaint();
         yield return new WaitForSeconds(item.duration);
-        paint.enabled = false;
+        // paint.enabled = false;
+        ItemUIManager.Instance.HidePaint();
         isEffectActive = false ;
     }
     void DecalScale(int i, Item item)

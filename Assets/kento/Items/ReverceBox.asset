@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e3e7c85806a62240b155017a9ccc251, type: 3}
   m_Name: ReverceBox
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 3
   itemName: 
-  duration: 0
-  effectValue: 0
+  duration: 5
+  effectValue: 2

@@ -39,15 +39,6 @@ public class PlayerInputController : MonoBehaviour
 
     }
 
-    private void OnDisable()
-    {
-        var initScripts = GetComponents<Initalize>();
-        foreach (var script in initScripts)
-        {
-            script.Inited();
-        }
-    }
-
     public void OnMoveStop(bool x)
     {
         // このScriptを無効化,有効化
@@ -65,8 +56,18 @@ public class PlayerInputController : MonoBehaviour
     public void ResetPlayer()
     {
         OnMoveStop(true);
-
+        var initScripts = GetComponents<Initalize>();
+        foreach (var script in initScripts)
+        {
+            script.Inited();
+        }
+        // ItemUIManager.Instance.HideText();
         // 他にもOnEnableでやりたい初期化があればここへ
+    }
+    public void ForceResetState()
+    {
+       isInverted = false;
+       inputVer = Vector2.zero;
     }
 
     public void OnMove(InputAction.CallbackContext context)
