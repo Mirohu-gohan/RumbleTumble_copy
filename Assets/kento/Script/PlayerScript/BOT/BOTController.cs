@@ -83,6 +83,7 @@ public class BOTController : MonoBehaviour
 
     void Update()
     {
+        if (GameManager_M.Instance != null && !GameManager_M.Instance.IsGameStartedProperty) { return; }
         if(stateManager.State == State.Knockback) { return; }
         //false
         if (!sencer.CheckLayer())
