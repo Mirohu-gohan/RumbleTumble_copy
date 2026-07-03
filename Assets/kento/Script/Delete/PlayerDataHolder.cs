@@ -35,4 +35,10 @@ public class PlayerDataHolder : MonoBehaviour
         ID.Remove(id);
         DeviceID.Remove(devieId);
     }
+    public void ClearList()
+    {
+        players.Clear();
+        ID.Clear();
+        DeviceID.Clear();
+    }
 }

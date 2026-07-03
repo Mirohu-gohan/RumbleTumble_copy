@@ -65,6 +65,7 @@ public class PauseManager : MonoBehaviour
     {
         ResetPauseState();
         SceneManager.LoadScene("TitleScene");
+        
     }
 
     private void ResetPauseState()

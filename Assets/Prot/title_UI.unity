@@ -957,7 +957,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 330, y: 247}
-  m_SizeDelta: {x: 271, y: 45}
+  m_SizeDelta: {x: 491, y: 49}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &253943947
 MonoBehaviour:
@@ -4820,7 +4820,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1822549556}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 5cb6d86e7a72ca74faa425395e9e5618, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 03ef4e0b7c1ab5e4c8c14ae11c82fb21, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}

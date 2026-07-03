@@ -260,6 +260,18 @@ public class GameManager_M : MonoBehaviour
 
     public void BackToJoinScene(string s)
     {
+        foreach (var player in PlayerDataHolder.Instance.players)
+        {
+            if (player == null) continue;
+            // var input = player.GetComponent<PlayerInput>();
+            // if (input != null)
+            // {
+            //     input.user.UnpairDevicesAndRemoveUser();
+            // }
+
+            Destroy(player);
+        }
+        PlayerDataHolder.Instance.ClearList();
         CurrentRound = 1;
         _isSuddenDeathNext = false;
         _qualifiedIndices.Clear();
