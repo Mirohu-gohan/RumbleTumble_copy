@@ -47,7 +47,6 @@ public class PlayerInputController : MonoBehaviour
     }
     public void SetVisible(bool visible)
     {
-        Debug.LogError("aaaaaaaaaaaaaaa");
         foreach (Transform child in transform)
         {
             child.gameObject.SetActive(visible);

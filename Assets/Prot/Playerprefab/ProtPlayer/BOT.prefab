@@ -378,6 +378,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerIndex: 0
+  bot: {fileID: 0}
+  player: {fileID: 0}
 --- !u!114 &2159161534913404200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585,6 +587,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 4618910729399227743, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abdbe67c07e09174ab82860e7ed7f981, type: 3}
     - target: {fileID: 5588607990203617019, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -664,6 +670,10 @@ PrefabInstance:
     - target: {fileID: 5588607990203617019, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6706901739895452336, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8123456104292900722, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_SizeDelta.x
