@@ -45,10 +45,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4049848038291858225}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 100
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -239,7 +239,7 @@ MonoBehaviour:
   kkForce: 200
   minAngle: 0
   maxAngle: 45
---- !u!1001 &5797975903121634879
+--- !u!1001 &8421871048094992846
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -251,10 +251,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Decal Projector
       objectReference: {fileID: 0}
-    - target: {fileID: 834312473050810122, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -265,7 +261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalRotation.w
@@ -277,15 +273,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 180
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -295,35 +291,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2069675625324233929, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-      propertyPath: m_Size.x
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2069675625324233929, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-      propertyPath: m_Size.y
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2069675625324233929, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-      propertyPath: m_Size.z
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 2069675625324233929, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-      propertyPath: m_Offset.z
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 2069675625324233929, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-      propertyPath: m_FadeScale
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
---- !u!4 &4774156506738665258 stripped
+--- !u!4 &7410608632712698075 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1312722674389209365, guid: 969f9ac4856195c45b7f00160419a8ce, type: 3}
-  m_PrefabInstance: {fileID: 5797975903121634879}
+  m_PrefabInstance: {fileID: 8421871048094992846}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9050222173799180309
 PrefabInstance:
@@ -378,11 +354,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3565360503094138541, guid: b071f107590f4024db515f5f18864c10, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5888339827877014891, guid: b071f107590f4024db515f5f18864c10, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4774156506738665258}
+      addedObject: {fileID: 7410608632712698075}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b071f107590f4024db515f5f18864c10, type: 3}
 --- !u!198 &290063089855108959 stripped
