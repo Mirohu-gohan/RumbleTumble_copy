@@ -231,6 +231,8 @@ public class GameManager_M : MonoBehaviour
             {
                 playerWins[health.playerIndex]++;
                 Debug.Log($"プレイヤー {health.playerIndex + 1} がラウンド勝利！");
+
+                StartCoroutine(WaitAndCheckGameWinner(health.playerIndex));
             }
             CheckForGameWinner();
         }
@@ -240,6 +242,19 @@ public class GameManager_M : MonoBehaviour
             CheckForGameWinner();
         }
     }
+
+    private IEnumerator WaitAndCheckGameWinner(int winnerIndex)
+    {
+        if(PlayerUIManager.Instance !=null)
+        {
+            PlayerUIManager.Instance.UpdatePlayerStars(winnerIndex, playerWins[winnerIndex]);
+        }
+
+        yield return new WaitForSeconds(1.2f);
+
+        CheckForGameWinner();
+    }
+
     private void CheckForGameWinner()
     {
         bool someoneReachedThreeWins = false;
