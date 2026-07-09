@@ -70,6 +70,7 @@ public class JoineManager : MonoBehaviour
     private void OnJoin(InputAction.CallbackContext context)
     {
         InputDevice device = context.control.device;
+        Debug.LogError("参加デバイス" + device.name);
         for (int i = 0; i < joinDevices.Count; i++)
         {
             if (joinDevices[i] == device)
@@ -184,13 +185,28 @@ public class JoineManager : MonoBehaviour
 
     void CreatePlayer(InputDevice device){
         if(device == null) return;
+        Debug.LogError("Player" + device.name);
+        string scheme = device is Gamepad
+                        ? "Gamepad"
+                        : "KeyboardOnly";
+
         //保持しているデバイス情報と人数を取得
         int playerIndex = playerMap[device.deviceId];
-
+        //--------------------Keybordのために追記----------------------
+        var devices = new List<InputDevice> { device };
+        if (device is Keyboard)
+        {
+            if (Mouse.current != null)
+                devices.Add(Mouse.current);
+        }
+        //----------------------------------------------------
         var obj = PlayerInput.Instantiate(
                prefab: playerPrefab,
                playerIndex: playerIndex,
-               pairWithDevice: device
+               //--------------------
+               controlScheme: scheme,
+               pairWithDevices: devices.ToArray()
+              //--------------------
            );
         //obj.transform.position = transform.position;
         obj.transform.position = pos[playerIndex].transform.position;
@@ -202,7 +218,6 @@ public class JoineManager : MonoBehaviour
         DontDestroyOnLoad(obj);
         playerObjects[device.deviceId] = obj.gameObject;
 
-        var inp = obj.GetComponent<PlayerInput>();
-
+        //var inp = obj.GetComponent<PlayerInput>();
     }
 }
