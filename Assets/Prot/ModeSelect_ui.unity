@@ -1760,8 +1760,8 @@ MonoBehaviour:
   - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
     previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: adefc45808097544e8d25c0c388990c8, type: 3}
-    sceneName: "\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3"
+    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
+    sceneName: prot 1
   - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
     previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
@@ -2200,8 +2200,8 @@ MonoBehaviour:
   - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
     previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: adefc45808097544e8d25c0c388990c8, type: 3}
-    sceneName: "\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3"
+    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
+    sceneName: prot 1
   - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
     previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
@@ -2318,8 +2318,8 @@ MonoBehaviour:
   - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
     previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: adefc45808097544e8d25c0c388990c8, type: 3}
-    sceneName: "\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3"
+    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
+    sceneName: prot 1
   - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
     previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
