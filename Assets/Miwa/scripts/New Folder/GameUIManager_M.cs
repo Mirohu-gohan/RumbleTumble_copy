@@ -136,7 +136,16 @@ public class UIModule
         {
             for (int i = 0; i < GameManager_M.playerWins.Length; i++)
             {
-                PlayerUIManager.Instance.UpdatePlayerScore(i, GameManager_M.playerWins[i]);
+                if (GameManager_M.selectedGameMode == GameManager_M.Mode.ScoreMode)
+                {
+                    // スコアモード
+                    PlayerUIManager.Instance.UpdatePlayerScore(i, GameManager_M.currentScores[i]);
+                }
+                else
+                {
+                    // サバイバル
+                    PlayerUIManager.Instance.UpdatePlayerScore(i, GameManager_M.playerWins[i]);
+                }
             }
         }
         yield return new WaitForSeconds(1.0f);

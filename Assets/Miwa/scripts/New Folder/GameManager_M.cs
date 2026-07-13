@@ -108,6 +108,7 @@ public class GameManager_M : MonoBehaviour
     {
         Time.timeScale = 1.0f;
         isRoundEnding = false;
+        CurrentModeState = selectedGameMode;
 
         if (resultCanvas != null) resultCanvas.SetActive(false);
         if (timerTextUI != null) timerTextUI.gameObject.SetActive(true);
