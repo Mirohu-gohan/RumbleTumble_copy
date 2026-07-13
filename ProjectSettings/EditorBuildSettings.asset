@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Prot/ModeSelect_ui.unity
     guid: 5fe1e7556c30b8443a755f12d93962e6
   - enabled: 1
+    path: Assets/Prot/prot1.unity
+    guid: 2a663ba2ca430524598b4f8bfa0e0b29
+  - enabled: 1
     path: Assets/Prot/prot.unity
     guid: f644dfcbfe27ff9439c1928912b70e94
   m_configObjects:
