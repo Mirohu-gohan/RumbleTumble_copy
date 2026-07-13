@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class LandmineSpawner : MonoBehaviour
 {
+    [Header("ギミック起動タイミング")]
+    public float delayTime = 3f;
+
     [Header("スポーン設定")]
     [SerializeField] private GameObject prefab;
     [SerializeField] private Vector3 areaSize = new Vector3(10f, 0f, 10f);
@@ -19,6 +22,8 @@ public class LandmineSpawner : MonoBehaviour
 
     private IEnumerator SpawnLoop()
     {
+        yield return new WaitForSeconds(delayTime);
+
         while (true)
         {
             Vector3 randomPos = GetRandomPosition();
