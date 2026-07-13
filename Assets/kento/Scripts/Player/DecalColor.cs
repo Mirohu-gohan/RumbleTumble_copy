@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
@@ -12,6 +12,12 @@ public class DecalColor : MonoBehaviour
     [SerializeField] private Material black;
 
     private PlayerInput input;
+
+    int i;
+    public void SetNum(int num)
+    {
+        i = num;
+    }
 
     void Start()
     {
@@ -39,6 +45,24 @@ public class DecalColor : MonoBehaviour
                 projector.material = yello;
             }
         }
-
+        else
+        {
+            if (i == 0)
+            {
+                projector.material = red;
+            }
+            else if (i == 1)
+            {
+                projector.material = bule;
+            }
+            else if (i == 2)
+            {
+                projector.material = green;
+            }
+            else if (i == 3)
+            {
+                projector.material = yello;
+            }
+        }
     }
 }

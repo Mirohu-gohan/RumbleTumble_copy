@@ -16,7 +16,7 @@ public class MainManager : MonoBehaviour
     [SerializeField] private GameObject timeUpPanel;
 
     private GameObject joinobj;
-    int i = 0;
+    int j = 0;
 
 
     IEnumerator Start()
@@ -33,15 +33,22 @@ public class MainManager : MonoBehaviour
                 helth.OnStart(player, PlayerDataHolder.Instance.ID[i]);
             }
         }
-        while (i < pos.Length)
+        while (j < pos.Length)
         {
-            var bot = Instantiate(botPrefab, pos[i].position, pos[i].rotation);
+            var bot = Instantiate(botPrefab, pos[j].position, pos[j].rotation);
+            var decal = bot.GetComponentInChildren<DecalColor>();
+            var render = bot.GetComponentInChildren<RenderColor>();
             var health = bot.GetComponent<PlayerHealth>();
+            if (decal != null && render != null)
+            {
+                decal.SetNum(j);
+                render.SetNum(j);
+            }
             if (health != null)
             {
-                health.OnStart(bot.gameObject, i);
+                health.OnStart(bot.gameObject, j);
             }
-            i++;
+            j++;
         }
     }
 
@@ -54,12 +61,12 @@ public class MainManager : MonoBehaviour
 
 
         if(players == null) { return; }
-        for (i = 0; i < players.Count; i++)
+        for (j = 0; j < players.Count; j++)
         {
-            players[i].transform.position =
-                pos[i].position;
-            players[i].transform.rotation =
-                pos[i].rotation;
+            players[j].transform.position =
+                pos[j].position;
+            players[j].transform.rotation =
+                pos[j].rotation;
         }
     }
 
