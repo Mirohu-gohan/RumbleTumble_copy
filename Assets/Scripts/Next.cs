@@ -36,6 +36,6 @@ public class Next : MonoBehaviour
         }
 
         Debug.Log(Scene + "をロード中");
-        SceneManager.LoadScene("prot1");
+        SceneManager.LoadScene(StageSetting.SelectedSceneName);
     }
 }

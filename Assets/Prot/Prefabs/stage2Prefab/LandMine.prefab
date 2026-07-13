@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 4961691601757566125}
   - component: {fileID: 5456558221286971490}
   - component: {fileID: 5983502054096422074}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LandMine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -500,10 +500,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7323473643858158954}
     m_Modifications:
+    - target: {fileID: 23353262262463036, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 49583454675135863, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
       propertyPath: Explosive
       value: 
       objectReference: {fileID: 6348538952758804727}
+    - target: {fileID: 255393697149299349, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236965576602426769, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2348384403642537550, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -548,6 +560,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: ExplosionEffect
       objectReference: {fileID: 0}
+    - target: {fileID: 4674137069199890176, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5655188302245790777, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6260224811051987479, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
       propertyPath: simulationSpeed
       value: 0.28
@@ -574,6 +594,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6260224811051987479, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8691727763862221995, guid: 7281d7f50fab28349af1861a9c430de1, type: 3}
+      propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

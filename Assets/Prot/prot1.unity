@@ -6991,6 +6991,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 704904770721372984, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
+      propertyPath: m_TagString
+      value: Stage
+      objectReference: {fileID: 0}
     - target: {fileID: 1376434021220517683, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
       propertyPath: m_Layer
       value: 10
@@ -6999,9 +7003,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 2980444557744294450, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
+      propertyPath: m_TagString
+      value: Stage
+      objectReference: {fileID: 0}
     - target: {fileID: 4325479649980735462, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4325479649980735462, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
+      propertyPath: m_TagString
+      value: Stage
       objectReference: {fileID: 0}
     - target: {fileID: 6190785592916058537, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
       propertyPath: m_Layer
@@ -7063,9 +7075,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7675732168096883610, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
+      propertyPath: m_TagString
+      value: Stage
+      objectReference: {fileID: 0}
     - target: {fileID: 8758073491464821052, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758073491464821052, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
+      propertyPath: m_TagString
+      value: Stage
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7499,7 +7519,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1430859010
 MonoBehaviour:
   m_ObjectHideFlags: 0
