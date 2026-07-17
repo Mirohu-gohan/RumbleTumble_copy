@@ -1,76 +1,82 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// ¡ ConveyorCartManager
+/// â–  ConveyorCartManager
 /// 
-/// •¡”‚ÌƒJ[ƒg{ƒ‹[ƒg‚ÌƒZƒbƒg‚ğƒŠƒXƒg‚ÅŠÇ—‚µA
-/// ƒ‰ƒ“ƒ_ƒ€‚Åˆê‚Â‚¾‚¯‚ğƒAƒNƒeƒBƒu‚É‚µ‚Äw’è•b”Œã‚É”ñƒAƒNƒeƒBƒu‚É–ß‚·B
-/// 
-/// ƒZƒbƒgƒAƒbƒv
-///   EƒJ[ƒg‚Æƒ‹[ƒg‚ğ‚Ü‚Æ‚ß‚½eƒIƒuƒWƒFƒNƒg‚ğ CartSets ƒŠƒXƒg‚É“o˜^
-///   E‚Ü‚½‚Í Cart ‚Æ Spline ‚ğŒÂ•Ê‚É CartEntries ‚É“o˜^
+/// è¤‡æ•°ã®ã‚«ãƒ¼ãƒˆï¼‹ãƒ«ãƒ¼ãƒˆã®ã‚»ãƒƒãƒˆã‚’ãƒªã‚¹ãƒˆã§ç®¡ç†ã—ã€
+/// ãƒ©ãƒ³ãƒ€ãƒ ã§ä¸€ã¤ã ã‘ã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã—ã¦æŒ‡å®šç§’æ•°å¾Œã«éã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«æˆ»ã™ã€‚
+/// cautionï¼ˆDecalProjectorï¼‰ã¯ cart/spline ã‚ˆã‚Š cautionPreDelay ç§’æ—©ãè¡¨ç¤ºã•ã‚Œã‚‹ã€‚
 /// </summary>
 public class ConveyorCartManager : MonoBehaviour
 {
     [System.Serializable]
     public class CartEntry
     {
-        public string label;           // ŠÇ——pƒ‰ƒxƒ‹i”CˆÓj
-        public GameObject cart;        // CinemachineSplineCart ‚Ì GameObject
-        public GameObject spline;      // SplineContainer ‚Ì GameObject
+        public string label;
+        public GameObject cart;
+        public GameObject spline;
+        public GameObject caution;
     }
 
-    [Header("ƒJ[ƒg{ƒ‹[ƒg‚ÌƒZƒbƒgˆê——")]
+    [Header("ã‚«ãƒ¼ãƒˆï¼‹ãƒ«ãƒ¼ãƒˆã®ã‚»ãƒƒãƒˆä¸€è¦§")]
     public List<CartEntry> cartEntries = new List<CartEntry>();
 
-    [Header("ƒ^ƒCƒ~ƒ“ƒOİ’è")]
-    [Tooltip("ƒAƒNƒeƒBƒu‚É‚È‚Á‚Ä‚¢‚é•b”")]
+    [Header("ã‚¿ã‚¤ãƒŸãƒ³ã‚°è¨­å®š")]
+    [Tooltip("cart/splineãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ãªã£ã¦ã„ã‚‹ç§’æ•°")]
     public float activeDuration = 3.0f;
 
-    [Tooltip("”ñƒAƒNƒeƒBƒuó‘Ô‚ª‘±‚­•b”iŸ‚Ì’Š‘I‚Ü‚Å‚ÌƒCƒ“ƒ^[ƒoƒ‹j")]
+    [Tooltip("éã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ãŒç¶šãç§’æ•°ï¼ˆæ¬¡ã®æŠ½é¸ã¾ã§ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«ï¼‰")]
     public float intervalDuration = 2.0f;
 
-    [Tooltip("ƒQ[ƒ€ŠJn‚©‚çÅ‰‚Ì’Š‘I‚Ü‚Å‚Ì‘Ò‹@•b”")]
-    public float initialDelay = 1.0f;
+    [Tooltip("ã‚²ãƒ¼ãƒ é–‹å§‹ã‹ã‚‰æœ€åˆã®æŠ½é¸ã¾ã§ã®å¾…æ©Ÿç§’æ•°")]
+    public float initialDelay = 3.0f;
 
-    // Œ»İƒAƒNƒeƒBƒu‚ÈƒGƒ“ƒgƒŠ‚ÌƒCƒ“ƒfƒbƒNƒXi-1 = ‚È‚µj
+    [Tooltip("cautionã‚’cart/splineã‚ˆã‚Šä½•ç§’æ—©ãè¡¨ç¤ºã™ã‚‹ã‹")]
+    public float cautionPreDelay = 1.0f;
+
     private int _activeIndex = -1;
 
-    // „Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     void Start()
     {
-        // ‘SƒZƒbƒg‚ğ”ñƒAƒNƒeƒBƒu‚É‚µ‚Ä‚©‚çƒTƒCƒNƒ‹ŠJn
         DeactivateAll();
         StartCoroutine(CyclRoutine());
     }
 
-    // „Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     IEnumerator CyclRoutine()
     {
         yield return new WaitForSeconds(initialDelay);
 
         while (true)
         {
-            // „Ÿ„Ÿ ƒ‰ƒ“ƒ_ƒ€‚Åˆê‚Â‘I‚ñ‚ÅƒAƒNƒeƒBƒu‚É „Ÿ„Ÿ
-            ActivateRandom();
+            // æ¬¡ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’æ±ºå®šã—ã¦cautionã ã‘å…ˆã«ON
+            int next = GetNextIndex();
+            _activeIndex = next;
+            ActivateCautionOnly(_activeIndex);
+
+            yield return new WaitForSeconds(cautionPreDelay);
+
+            // cart + spline ã‚‚ON
+            ActivateCartAndSpline(_activeIndex);
 
             yield return new WaitForSeconds(activeDuration);
 
-            // „Ÿ„Ÿ ”ñƒAƒNƒeƒBƒu‚É–ß‚· „Ÿ„Ÿ
+            // å…¨éƒ¨OFF
             DeactivateAll();
 
             yield return new WaitForSeconds(intervalDuration);
         }
     }
 
-    // „Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ
-    void ActivateRandom()
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    int GetNextIndex()
     {
-        if (cartEntries.Count == 0) return;
+        if (cartEntries.Count == 0) return -1;
 
-        // ’¼‘O‚Æ“¯‚¶ƒCƒ“ƒfƒbƒNƒX‚ğ”ğ‚¯‚Ä’Š‘Ii1í—Ş‚Ì‚İ‚È‚ç‹C‚É‚µ‚È‚¢j
         int next = _activeIndex;
         if (cartEntries.Count > 1)
         {
@@ -81,35 +87,54 @@ public class ConveyorCartManager : MonoBehaviour
         {
             next = 0;
         }
+        return next;
+    }
 
-        _activeIndex = next;
-        SetEntryActive(_activeIndex, true);
+    void ActivateCautionOnly(int index)
+    {
+        var entry = cartEntries[index];
+        if (entry.caution != null)
+        {
+            entry.caution.SetActive(true);
+            var decal = entry.caution.GetComponent<DecalProjector>();
+            if (decal != null) decal.enabled = true;
+        }
+        Debug.Log($"[CartManager] cautionè¡¨ç¤º: {entry.label} (index={index})");
+    }
 
-        Debug.Log($"[CartManager] ƒAƒNƒeƒBƒu: {cartEntries[_activeIndex].label} (index={_activeIndex})");
+    void ActivateCartAndSpline(int index)
+    {
+        var entry = cartEntries[index];
+        if (entry.cart != null) entry.cart.SetActive(true);
+        if (entry.spline != null) entry.spline.SetActive(true);
+        Debug.Log($"[CartManager] cart+splineè¡¨ç¤º: {entry.label} (index={index})");
     }
 
     void DeactivateAll()
     {
         for (int i = 0; i < cartEntries.Count; i++)
-            SetEntryActive(i, false);
-
+        {
+            var entry = cartEntries[i];
+            if (entry.cart != null) entry.cart.SetActive(false);
+            if (entry.spline != null) entry.spline.SetActive(false);
+            if (entry.caution != null)
+            {
+                entry.caution.SetActive(false);
+                var decal = entry.caution.GetComponent<DecalProjector>();
+                if (decal != null) decal.enabled = false;
+            }
+        }
         _activeIndex = -1;
     }
 
-    void SetEntryActive(int index, bool active)
-    {
-        var entry = cartEntries[index];
-        if (entry.cart != null) entry.cart.SetActive(active);
-        if (entry.spline != null) entry.spline.SetActive(active);
-    }
-
-    // „Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ„Ÿ
-    // ŠO•”‚©‚çè“®‚ÅƒAƒNƒeƒBƒuØ‚è‘Ö‚¦‚½‚¢ê‡‚ÌAPI
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // å¤–éƒ¨API
     public void ActivateEntry(int index)
     {
         DeactivateAll();
         _activeIndex = index;
-        SetEntryActive(index, true);
+        ActivateCautionOnly(index);
+        ActivateCartAndSpline(index);
     }
 
     public void ForceNextCycle()
