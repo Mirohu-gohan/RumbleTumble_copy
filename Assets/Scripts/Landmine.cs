@@ -1,17 +1,23 @@
+﻿using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 
 public class Landmine : MonoBehaviour
 {
-
+    [Header("パラメータ")]
     public float explosionForce = 10.0f;
     public float explosionRadius = 3.0f;
+    public float chainDelay = 0.5f;
 
+    [Header("誘爆・連鎖は？")]
+    public bool Chain = false;
+
+    [Header("Prefabs")]
     public GameObject Effect;
     public GameObject Model;
 
-    [SerializeField]
-    private AudioSource SE;
+    [Header("爆発音")]
+    [SerializeField] private AudioSource SE;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,10 +33,12 @@ public class Landmine : MonoBehaviour
 
     public void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("cart"))
         {
+            SE.PlayOneShot(SE.clip);
+
             Destroy(Model);
-            Debug.Log("�N���I");
+            Debug.Log("起爆！");
             Explosion();
 
 
@@ -47,11 +55,21 @@ public class Landmine : MonoBehaviour
                 Rigidbody rb = hit.GetComponent<Rigidbody>();
                 if (rb != null)
                 {
-                    SE.PlayOneShot(SE.clip);
 
                     rb.linearVelocity = Vector3.zero;
                     rb.AddForce(Vector3.up * explosionForce, ForceMode.VelocityChange);
                 }
+            }
+
+            Landmine otherBomb = hit.GetComponent<Landmine>();
+            if (otherBomb != null && Chain)
+            {
+                SE.PlayOneShot(SE.clip);
+
+                Destroy(Model);
+                Debug.Log("誘爆！");
+                // 少し遅延させて誘爆(同時だと不自然なので)
+                otherBomb.Invoke(nameof(Landmine.Explosion), chainDelay);
             }
         }
 
