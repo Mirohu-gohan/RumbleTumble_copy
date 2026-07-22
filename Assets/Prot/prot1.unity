@@ -1047,7 +1047,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78431374}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3845,7 +3845,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   itemPrefabes:
   - {fileID: 8620528045711196356, guid: a820f691e816c1840ae8fca2da8fbac6, type: 3}
-  SpawnTime: 10
+  SpawnTime: 2
   items: []
 --- !u!114 &547826643
 MonoBehaviour:
@@ -5852,7 +5852,7 @@ Transform:
   m_GameObject: {fileID: 1092058509}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3, y: 8, z: 3.12}
+  m_LocalPosition: {x: -3, y: 2.87, z: 3.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5948,7 +5948,7 @@ Transform:
   m_GameObject: {fileID: 1153352479}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 5.11, y: 8, z: 8}
+  m_LocalPosition: {x: 5.11, y: 2.87, z: 8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6983,53 +6983,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 214208363525292607, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 704904770721372984, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 704904770721372984, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_TagString
-      value: Stage
-      objectReference: {fileID: 0}
-    - target: {fileID: 1376434021220517683, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2980444557744294450, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 2980444557744294450, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_TagString
-      value: Stage
-      objectReference: {fileID: 0}
-    - target: {fileID: 4325479649980735462, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4325479649980735462, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_TagString
-      value: Stage
-      objectReference: {fileID: 0}
-    - target: {fileID: 6190785592916058537, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 6210065446140975310, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
       propertyPath: m_Name
       value: Coalmine
-      objectReference: {fileID: 0}
-    - target: {fileID: 6210065446140975310, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6210065446140975310, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_TagString
-      value: Stage
       objectReference: {fileID: 0}
     - target: {fileID: 6729861301098070644, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7071,29 +7027,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7675732168096883610, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7675732168096883610, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_TagString
-      value: Stage
-      objectReference: {fileID: 0}
-    - target: {fileID: 8758073491464821052, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 8758073491464821052, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      propertyPath: m_TagString
-      value: Stage
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8758073491464821052, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1795051407}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
 --- !u!114 &1417073438
 MonoBehaviour:
@@ -8538,7 +8475,7 @@ Transform:
   m_GameObject: {fileID: 1512492561}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -3, y: 8, z: 8}
+  m_LocalPosition: {x: -3, y: 2.87, z: 8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9721,7 +9658,7 @@ Transform:
   m_GameObject: {fileID: 1756519971}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.1099997, y: 8, z: 3.12}
+  m_LocalPosition: {x: 5.1099997, y: 2.87, z: 3.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9740,33 +9677,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 3
---- !u!1 &1795051405 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8758073491464821052, guid: 6bd14e881b3417246b5b36902c717b37, type: 3}
-  m_PrefabInstance: {fileID: 1405634615}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &1795051407
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1795051405}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -629719859055844128, guid: 74889ac6b921a7b40bab8ff878ab3c2b, type: 3}
 --- !u!114 &1795241617
 MonoBehaviour:
   m_ObjectHideFlags: 0

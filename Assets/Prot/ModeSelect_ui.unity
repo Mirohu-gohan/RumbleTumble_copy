@@ -1422,8 +1422,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u30E2\u30FC\u30C9\u306E\u8AAC\u660E\u3092\u8868\u793A\u3057\u307E\u3059\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2310,37 +2310,27 @@ MonoBehaviour:
   stageDescriptionText: {fileID: 1774022389}
   stagePreviewImage: {fileID: 139600489}
   Survive_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
+  - stageName: Stage1
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 0}
+    previewSprite: {fileID: 21300000, guid: b2a2ae731ef09c04ab25bfee2eb1909a, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
+  - stageName: Stage2
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
+    previewSprite: {fileID: 21300000, guid: 443bd6c56fb961e4e88c88ff0de8dc2c, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
-    sceneAsset: {fileID: 102900000, guid: cb66b490154eabb4fbe30a7da227dd39, type: 3}
-    sceneName: Gimmick_Landmine
   Score_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
+  - stageName: Stage1
     description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: cce3c8f950ba6834a950035086396984, type: 3}
+    previewSprite: {fileID: 21300000, guid: b2a2ae731ef09c04ab25bfee2eb1909a, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
+  - stageName: Stage2
     description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 4b0edb3f68d15e84ea2a0f34ed0c0f82, type: 3}
+    previewSprite: {fileID: 21300000, guid: 443bd6c56fb961e4e88c88ff0de8dc2c, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: e693492463e6adc4cb2c4399110769d9, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 93836e6151469064f98689ea09b35680, type: 3}
-    sceneName: "\u96A0\u3057\u30B3\u30DE\u30F3\u30C9"
   currentIndex: 0
 --- !u!224 &1750661580
 RectTransform:
@@ -2420,8 +2410,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30DE\u30C3\u30D7\u306E\u7C21\u5358\u306A\u8AAC\u660E\u3092\u8868\u793A\u3057\u307E\u3059\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
