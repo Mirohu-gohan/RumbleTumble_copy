@@ -2312,23 +2312,23 @@ MonoBehaviour:
   Survive_stages:
   - stageName: Stage1
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: b2a2ae731ef09c04ab25bfee2eb1909a, type: 3}
+    previewSprite: {fileID: 21300000, guid: 54bf31f2ab2c2e0458ac6e3209c433f5, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
   - stageName: Stage2
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 443bd6c56fb961e4e88c88ff0de8dc2c, type: 3}
+    previewSprite: {fileID: 21300000, guid: d022edc2feeb6aa428ebe0895db20060, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
   Score_stages:
   - stageName: Stage1
     description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: b2a2ae731ef09c04ab25bfee2eb1909a, type: 3}
+    previewSprite: {fileID: 21300000, guid: 54bf31f2ab2c2e0458ac6e3209c433f5, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
   - stageName: Stage2
     description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 443bd6c56fb961e4e88c88ff0de8dc2c, type: 3}
+    previewSprite: {fileID: 21300000, guid: d022edc2feeb6aa428ebe0895db20060, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
   currentIndex: 0

@@ -4820,7 +4820,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1822549556}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 90b4da1d56faed248b0ae1122769b290, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: ee1a923cb306a684595173eeafe1e3d4, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -5743,7 +5743,7 @@ PrefabInstance:
     - target: {fileID: 5781208009149404012, guid: c32ec83fe7349814a988457bd034d92d, type: 3}
       propertyPath: MainBGM
       value: 
-      objectReference: {fileID: 8300000, guid: 10dc49bc4b390934db9840069933d561, type: 3}
+      objectReference: {fileID: 8300000, guid: 1f28880570c2374488cc18a4b75e76c7, type: 3}
     - target: {fileID: 5781208009149404012, guid: c32ec83fe7349814a988457bd034d92d, type: 3}
       propertyPath: seVolume
       value: 0.3
