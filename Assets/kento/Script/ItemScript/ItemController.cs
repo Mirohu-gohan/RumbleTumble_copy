@@ -40,7 +40,7 @@ public class ItemController : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.useGravity = false;
 
-            transform.position = new Vector3(transform.position.x, 1, transform.position.z);
+            transform.position = new Vector3(transform.position.x, 1.5f, transform.position.z);
         }
     }
 }

@@ -653,7 +653,6 @@ GameObject:
   - component: {fileID: 489857550}
   - component: {fileID: 489857549}
   - component: {fileID: 489857548}
-  - component: {fileID: 489857551}
   m_Layer: 5
   m_Name: arroow_mode_BT_L
   m_TagString: Untagged
@@ -786,22 +785,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 489857546}
   m_CullTransparentMesh: 1
---- !u!114 &489857551
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 489857546}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ba55830d089f9044812c0e8e4f8bedc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModeSetting
-  currentMode: 0
-  modeName: {fileID: 850616233}
-  modeDescription: {fileID: 1123813719}
-  Ss: {fileID: 1442148734}
 --- !u!1 &634681496
 GameObject:
   m_ObjectHideFlags: 0
@@ -1397,8 +1380,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -478, y: 61}
-  m_SizeDelta: {x: 571.5607, y: 126.3461}
+  m_AnchoredPosition: {x: -360, y: 80}
+  m_SizeDelta: {x: 600, y: 146.57}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1123813719
 MonoBehaviour:
@@ -1454,7 +1437,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1602,7 +1585,6 @@ GameObject:
   - component: {fileID: 1239483593}
   - component: {fileID: 1239483592}
   - component: {fileID: 1239483591}
-  - component: {fileID: 1239483594}
   m_Layer: 5
   m_Name: arroow_stage_BT_R
   m_TagString: Untagged
@@ -1735,55 +1717,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1239483589}
   m_CullTransparentMesh: 1
---- !u!114 &1239483594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1239483589}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a367d116261c9b147bf2fbb419bced22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StageSetting
-  Ms: {fileID: 2063500717}
-  stageName: {fileID: 1007432806}
-  stageDescriptionText: {fileID: 1774022389}
-  stagePreviewImage: {fileID: 139600489}
-  Survive_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 0}
-    sceneAsset: {fileID: 102900000, guid: 54edd9f991cfa6643a26cd9342874ee1, type: 3}
-    sceneName: Meteor_ver2
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
-    sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
-    sceneAsset: {fileID: 102900000, guid: cb66b490154eabb4fbe30a7da227dd39, type: 3}
-    sceneName: Gimmick_Landmine
-  Score_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: cce3c8f950ba6834a950035086396984, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 4b0edb3f68d15e84ea2a0f34ed0c0f82, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: e693492463e6adc4cb2c4399110769d9, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 93836e6151469064f98689ea09b35680, type: 3}
-    sceneName: "\u96A0\u3057\u30B3\u30DE\u30F3\u30C9"
-  currentIndex: 0
 --- !u!1 &1271074648
 GameObject:
   m_ObjectHideFlags: 0
@@ -2042,7 +1975,6 @@ GameObject:
   - component: {fileID: 1442148733}
   - component: {fileID: 1442148732}
   - component: {fileID: 1442148731}
-  - component: {fileID: 1442148734}
   m_Layer: 5
   m_Name: arroow_stage_BT_L
   m_TagString: Untagged
@@ -2175,55 +2107,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442148729}
   m_CullTransparentMesh: 1
---- !u!114 &1442148734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442148729}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a367d116261c9b147bf2fbb419bced22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StageSetting
-  Ms: {fileID: 489857551}
-  stageName: {fileID: 1007432806}
-  stageDescriptionText: {fileID: 1774022389}
-  stagePreviewImage: {fileID: 139600489}
-  Survive_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 0}
-    sceneAsset: {fileID: 102900000, guid: 54edd9f991cfa6643a26cd9342874ee1, type: 3}
-    sceneName: Meteor_ver2
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
-    sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
-    sceneAsset: {fileID: 102900000, guid: cb66b490154eabb4fbe30a7da227dd39, type: 3}
-    sceneName: Gimmick_Landmine
-  Score_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: cce3c8f950ba6834a950035086396984, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 4b0edb3f68d15e84ea2a0f34ed0c0f82, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: e693492463e6adc4cb2c4399110769d9, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 93836e6151469064f98689ea09b35680, type: 3}
-    sceneName: "\u96A0\u3057\u30B3\u30DE\u30F3\u30C9"
-  currentIndex: 0
 --- !u!1 &1556871993
 GameObject:
   m_ObjectHideFlags: 0
@@ -2312,23 +2195,23 @@ MonoBehaviour:
   Survive_stages:
   - stageName: Stage1
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 54bf31f2ab2c2e0458ac6e3209c433f5, type: 3}
+    previewSprite: {fileID: 21300000, guid: 1bf47497b7cf1fa43ac0715f5b85704c, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
   - stageName: Stage2
     description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: d022edc2feeb6aa428ebe0895db20060, type: 3}
+    previewSprite: {fileID: 21300000, guid: 0672891511ca6d247bbb1839254de2c6, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
   Score_stages:
   - stageName: Stage1
     description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 54bf31f2ab2c2e0458ac6e3209c433f5, type: 3}
+    previewSprite: {fileID: 21300000, guid: 1bf47497b7cf1fa43ac0715f5b85704c, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
   - stageName: Stage2
     description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: d022edc2feeb6aa428ebe0895db20060, type: 3}
+    previewSprite: {fileID: 21300000, guid: 0672891511ca6d247bbb1839254de2c6, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
   currentIndex: 0
@@ -2727,7 +2610,7 @@ MonoBehaviour:
   currentMode: 0
   modeName: {fileID: 850616233}
   modeDescription: {fileID: 1123813719}
-  Ss: {fileID: 1239483594}
+  Ss: {fileID: 0}
 --- !u!1 &2063982667
 GameObject:
   m_ObjectHideFlags: 0
