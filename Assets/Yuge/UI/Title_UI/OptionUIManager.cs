@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI; // ★Buttonコンポーネントを使用
+using UnityEngine.UI;
 
 [System.Serializable]
 public class PanelData
@@ -25,12 +25,19 @@ public class PanelData
 
 public class OptionUIManager : MonoBehaviour
 {
+    [Header("【シーンロード時の起動アニメーション設定】")]
+    [Tooltip("起動時にアニメーションを再生する対象のAnimator（メイン画面UIなど）")]
+    [SerializeField] private Animator startupAnimator;
+
+    [Tooltip("シーンロード時に1回だけ再生するステート名（Idleの前に再生したいもの）")]
+    [SerializeField] private string startupStateName = "StartUp";
+
     [Header("ゲーム起動時に最初に選択させたいメインボタン")]
     [SerializeField] private GameObject mainFirstSelectedButton;
 
     [Header("【アタッチ用】各ボタンの本体")]
     [SerializeField] private Button actualStartButton;   // Aボタンで実行したいStartButton
-    [SerializeField] private Button actualOptionButton;  // OPTIONSボタンで実行したいOption_BT ★追加
+    [SerializeField] private Button actualOptionButton;  // OPTIONSボタンで実行したいOption_BT
 
     [Header("複数UIパネルの設定")]
     [SerializeField] private List<PanelData> panels = new List<PanelData>();
@@ -42,6 +49,16 @@ public class OptionUIManager : MonoBehaviour
     [SerializeField] private int defaultOpenPanelIndex = -1;
 
     private Coroutine currentCoroutine = null;
+
+    private void Start()
+    {
+        // シーンがロードされた最初の1回だけ、指定したアニメーションを再生する
+        if (startupAnimator != null && !string.IsNullOrEmpty(startupStateName))
+        {
+            // 第2引数の0はレイヤー、第3引数の0fは「0秒目（最初）から」
+            startupAnimator.Play(startupStateName, 0, 0f);
+        }
+    }
 
     private void OnEnable()
     {
@@ -56,7 +73,9 @@ public class OptionUIManager : MonoBehaviour
                 data.animator.keepAnimatorStateOnDisable = false;
                 if (!string.IsNullOrEmpty(data.parameterName))
                     data.animator.SetBool(data.parameterName, false);
-                data.animator.Play("Idle", 0, 0f);
+
+                // ★以前あった data.animator.Play("Idle", 0, 0f); を削除しました。
+                // これにより起動アニメーションがスキップされる問題が解決します。
             }
         }
 
@@ -73,6 +92,13 @@ public class OptionUIManager : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        // ★バグ対策：オブジェクトが非アクティブになった際にコルーチンの状態をリセットし、
+        // 次に開いたときに「二度とパネルが開けなくなるバグ」を防ぎます。
+        currentCoroutine = null;
+    }
+
     private void Update()
     {
         var gamepad = Gamepad.current;
@@ -87,7 +113,7 @@ public class OptionUIManager : MonoBehaviour
 
         if (optionsPressed)
         {
-            // ★超重要：すでにオプション画面（Option_conなど）が開いているなら
+            // すでにオプション画面が開いているなら
             // OPTIONSボタンの入力は「1ミリも受け付けず、完全に無視」する
             if (IsAnyPanelActive())
             {
@@ -95,7 +121,7 @@ public class OptionUIManager : MonoBehaviour
                 return;
             }
 
-            // パネルが閉じていて、かつOption_BTがインスペクターに設定されている場合のみ実行
+            // パネルが閉じていて、かつOption_BTが設定されている場合のみ実行
             if (actualOptionButton != null)
             {
                 Debug.Log("【OPTIONSボタン】オプション画面を開きます。");
@@ -116,7 +142,7 @@ public class OptionUIManager : MonoBehaviour
 
         if (aButtonPressed)
         {
-            // オプション画面が開いている間は、メイン画面のStartButton暴発を絶対に防ぐ
+            // オプション画面が開いている間は、メイン画面のStartButton暴発を防ぐ
             if (!IsAnyPanelActive())
             {
                 if (EventSystem.current != null)
@@ -183,7 +209,8 @@ public class OptionUIManager : MonoBehaviour
                     panels[i].animator.SetBool(panels[i].parameterName, false);
                 }
 
-                yield return new WaitForSeconds(closeAnimationDuration);
+                // ★バグ対策：ポーズ中（TimeScale=0）でも閉じる処理が止まらないようにRealtimeに統一
+                yield return new WaitForSecondsRealtime(closeAnimationDuration);
                 panels[i].panel.SetActive(false);
             }
         }
