@@ -1,4 +1,5 @@
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Meteor_ver2 : MonoBehaviour
 {
@@ -24,6 +25,8 @@ public class Meteor_ver2 : MonoBehaviour
     public float ImpactSoundVolume = 0.35f;
 
 
+
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -36,7 +39,7 @@ public class Meteor_ver2 : MonoBehaviour
         //SoundManager.Instance.PlaySE(SoundManager.Instance.meteorFallSE);
         //}
         AS.PlayOneShot(MFS,FallSoundVolume);
-
+        
     }
 
     void Update()
@@ -108,6 +111,7 @@ public class Meteor_ver2 : MonoBehaviour
 
         // 元のスケールを保存
         Vector3 originalScale = transform.localScale;
+
         float elapsedTime = 0f;
 
         // 徐々に縮小
@@ -116,6 +120,7 @@ public class Meteor_ver2 : MonoBehaviour
             elapsedTime += Time.deltaTime;
             float t = elapsedTime / shrinkDuration;
             transform.localScale = Vector3.Lerp(originalScale, Vector3.zero, t);
+
             yield return null;
         }
 

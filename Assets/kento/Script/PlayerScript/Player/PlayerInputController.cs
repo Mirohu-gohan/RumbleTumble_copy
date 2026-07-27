@@ -73,7 +73,7 @@ public class PlayerInputController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        Debug.Log("OnMove");
+        Debug.LogError("OnMove");
         if (!move.enabled) return;
         if (stateManager.State == State.Knockback)
         {

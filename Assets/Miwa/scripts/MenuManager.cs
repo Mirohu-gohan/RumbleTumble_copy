@@ -2,6 +2,8 @@
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
+
 #if UNITY_EDITOR
 using UnityEditor.ShaderGraph.Drawing.Inspector.PropertyDrawers;
 #endif

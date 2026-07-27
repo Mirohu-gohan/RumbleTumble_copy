@@ -8,7 +8,7 @@ public class ItemSpawn : MonoBehaviour
     private Vector2 posZ = new Vector2(-7f, 7f);
     private float posY = 10f;
     float timer = 0f;
-    float SpawnTime = 5f;
+    [SerializeField] float SpawnTime = 2f;
     int lastIndex = -1;
 
     int maxCount = 5;
@@ -16,7 +16,7 @@ public class ItemSpawn : MonoBehaviour
 
     void Start()
     {
-        timer = SpawnTime;
+        timer = 3f;
     }
 
     // Update is called once per frame
