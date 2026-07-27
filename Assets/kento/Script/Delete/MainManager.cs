@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 
 
@@ -14,6 +15,7 @@ public class MainManager : MonoBehaviour
 
     [SerializeField] private Transform[] pos = default;         //生成位置
     [SerializeField] private GameObject timeUpPanel;
+    [SerializeField] private Sprite[] playerIDs = default;
 
     private GameObject joinobj;
     int j = 0;
@@ -32,6 +34,8 @@ public class MainManager : MonoBehaviour
             {
                 helth.OnStart(player, PlayerDataHolder.Instance.ID[i]);
             }
+            var playerIDimage = player.GetComponentInChildren<Image>();
+            playerIDimage.sprite = playerIDs[i];
         }
         while (j < pos.Length)
         {
@@ -48,6 +52,8 @@ public class MainManager : MonoBehaviour
             {
                 health.OnStart(bot.gameObject, j);
             }
+            var botIDimage = bot.GetComponentInChildren<Image>();
+            botIDimage.sprite = playerIDs[j];
             j++;
         }
     }

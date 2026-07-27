@@ -52,13 +52,13 @@ public class ModeSetting : MonoBehaviour
             case GameMode.Survival:
                 //Survaival
                 modeName.text = "Survival";
-                modeDescription.text = "最後まで3回生き残れば勝ち。\n 時間内に終わらなかったら\n  サドンデスでワンパンで\n   ぶっ飛ばせるぞ!!";
+                modeDescription.text = "最後まで3回生き残れば勝ち。\n時間内に終わらなかったら、\nサドンデスでワンパンでぶっ飛ばせるぞ!!";
                 
                 break;
 
             case GameMode.Score:    
                 modeName.text = "Score";
-                modeDescription.text = "落ちてくる球を拾って\n 一番ポイントを稼いだ人の勝ち。\n  何度でも復活できるぞ！！";
+                modeDescription.text = "落ちてくる球を拾って、\n一番ポイントを稼いだ人の勝ち。\n何度でも復活できるぞ！！";
 
                 break;
         }

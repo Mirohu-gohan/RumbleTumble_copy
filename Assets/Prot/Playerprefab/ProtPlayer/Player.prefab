@@ -465,18 +465,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5128585452599055210}
     m_Modifications:
-    - target: {fileID: 480009457314623722, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_Layer
-      value: 5
+    - target: {fileID: 5251788375373385586, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
       objectReference: {fileID: 0}
-    - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_Layer
-      value: 5
+    - target: {fileID: 5251788375373385586, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4618910729399227743, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: abdbe67c07e09174ab82860e7ed7f981, type: 3}
+    - target: {fileID: 5251788375373385586, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 91
+      objectReference: {fileID: 0}
     - target: {fileID: 5588607990203617019, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -557,25 +557,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6706901739895452336, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_PresetInfoIsWorld
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8123456104292900722, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 8123456104292900722, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 150
-      objectReference: {fileID: 0}
     - target: {fileID: 8842455789207255784, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Name
       value: Canvas 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8842455789207255784, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_Layer
-      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
