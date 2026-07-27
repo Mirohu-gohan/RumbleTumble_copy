@@ -38,7 +38,7 @@ public class ScoreItem : MonoBehaviour
             if (health != null)
             {
                 isCollected = true;
-                // ★古いScoreManagerではなく、GameManager_Mに統合されたスコアシステムへ加点！
+                //GameManager_Mのスコアシステムへ加点
                 GameManager_M.Instance.AddScore(health.playerIndex, 1);
                 Destroy(gameObject);
             }

@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using static GameMode;
 using System.Collections;
-using UnityEngine.InputSystem; // ★新Input Systemを使うために追加
+using UnityEngine.InputSystem;
 
 public class GameManager_M : MonoBehaviour
 {
@@ -68,7 +68,7 @@ public class GameManager_M : MonoBehaviour
     public enum Mode { Survival, SuddenDeath, ScoreMode, GameOver }
     public Mode CurrentModeState;
 
-    // 外部のSuddenDeathModeからアクセスできるようにpublic（またはプロパティ）にします
+    // 外部のSuddenDeathModeからアクセスできるようにpublicにする
     public IGameMode _currentMode;
 
     public float suddenDeathKnockbackMultiplier = 2.0f;
@@ -80,7 +80,7 @@ public class GameManager_M : MonoBehaviour
     public bool IsGameStartedProperty => isGameStarted;
     [HideInInspector] public bool isRoundEnding = false;
 
-    // --- 新Input System用・秘密のコマンド定義 ---
+    //秘密のコマンド定義 ---
     private enum CommandDir { None, Up, Down, Left, Right }
     private readonly CommandDir[] controllerCommand = new CommandDir[]
     {
@@ -141,7 +141,7 @@ public class GameManager_M : MonoBehaviour
 
     void Update()
     {
-        // --- 新Input System用 秘密のデバッグコマンド入力監視 ---
+        // ---  新Input System用 秘密のデバッグコマンド入力監視 ---
         if (isGameStarted && CurrentModeState != Mode.GameOver)
         {
             CheckControllerCommandInput();
@@ -338,6 +338,7 @@ public class GameManager_M : MonoBehaviour
         }
     }
 
+    //最後に勝利条件が満たされるのを待ってリザルトに飛ぶようにする処理
     private IEnumerator WaitAndCheckGameWinner(int winnerIndex)
     {
         if (PlayerUIManager.Instance != null)
@@ -367,6 +368,7 @@ public class GameManager_M : MonoBehaviour
     }
 
     public void RestartGame() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
 
     public void BackToJoinScene(string s)
     {

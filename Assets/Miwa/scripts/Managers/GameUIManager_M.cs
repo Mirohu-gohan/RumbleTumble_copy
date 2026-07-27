@@ -9,6 +9,7 @@ public class UIModule
 
     public UIModule(GameManager_M manager) => gm = manager;
 
+    //Gameラウンド表示
     public void UpdateRoundDisplay()
     {
         if (gm.roundTextUI != null)
@@ -48,15 +49,16 @@ public class UIModule
         }
     }
 
+    //Gameスタート時のカウントダウン
     public IEnumerator StartCountdown()
     {
         yield return null;
         gm.isGameStarted = false;
 
-        // ★【追加】カウントダウン開始前に全員の操作・BOTの思考を止める
+        // カウントダウン開始前に全員の操作・BOTの思考を止める
         gm.PlayerState.SetAllPlayersControl(false);
 
-        // ★【追加】サドンデス突入時などに、前の慣性で滑っていかないよう物理速度を完全にゼロにする
+        // サドンデス突入時などに、前の慣性で滑っていかないよう物理速度を完全にゼロにする
         foreach (var player in gm.GetActivePlayers())
         {
             if (player == null) continue;
@@ -124,6 +126,8 @@ public class UIModule
         Object.Destroy(ghost.gameObject);
     }
 
+
+    #region   リザルト表示
     public IEnumerator WaitAndShowResult()
     {
         if (SoundManager.Instance != null)
@@ -156,6 +160,8 @@ public class UIModule
 
     public void ShowResultUI(string resultText)
     {
+
+
         if (gm.resultCanvas != null) gm.resultCanvas.SetActive(true);
 
         var pm = Object.FindFirstObjectByType<PauseManager>();
@@ -246,4 +252,5 @@ public class UIModule
         if (winners.Count == 0) return "No Winner";
         return string.Join(" & ", winners);
     }
+    #endregion
 }

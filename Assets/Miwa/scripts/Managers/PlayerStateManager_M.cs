@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerStateModule
 {
     private GameManager_M gm;
-    // ★ リストからは絶対に要素を削除せず、全員をここに保持し続けます
+    // 全員をここに保持し続ける
     private List<GameObject> activePlayers = new List<GameObject>();
     private bool[] isRespawning = new bool[4];
     public List<int> LastActiveIndices { get; private set; } = new List<int>();
@@ -33,7 +33,7 @@ public class PlayerStateModule
 
     public void RegisterPlayer(GameObject p, int index)
     {
-        // フラグの初期化
+        // 初期化
         isRespawning[index] = false;
 
         Rigidbody rb = p.GetComponent<Rigidbody>();
@@ -69,7 +69,6 @@ public class PlayerStateModule
 
         if (isQualified)
         {
-            //p.SetActive(true);
             if (pc != null)
             {
                 pc.SetVisible(true);
@@ -81,7 +80,7 @@ public class PlayerStateModule
             }
             if (item != null)
             {
-                item.Inited(); // ←これ絶対必要
+                item.Inited();
             }
             ItemUIManager.Instance.HideAll();
 
@@ -89,13 +88,11 @@ public class PlayerStateModule
 
             if (!activePlayers.Contains(p)) activePlayers.Add(p);
 
-            // ★【ここを追加！】
-            // 参加プレイヤーを目覚めさせた「その瞬間」に、即座に操作・AIをロックする！
-            // これにより、GameManagerのカウントダウンが始まる前のわずかな隙間のフライングを完全に防ぎます。
+            // 参加プレイヤーを目覚めさせた「その瞬間」に、即座に操作・AIをロック
             PlayerInputController controller = p.GetComponent<PlayerInputController>();
             if (controller != null) controller.OnMoveStop(false); // 操作禁止
             BOTController botCon = p.GetComponent<BOTController>();
-            if (botCon != null) botCon.OnMoveStop(false); // BOTの思考停止
+            if (botCon != null) botCon.OnMoveStop(false); // BOTの停止
 
             // サドンデス専用のパワーアップ処理
             if (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath && gm._currentMode is SuddenDeathMode suddenMode)
@@ -105,7 +102,6 @@ public class PlayerStateModule
         }
         else
         {
-            //p.SetActive(false);
             if (pc != null)
             {
                 pc.SetVisible(false);
@@ -117,7 +113,7 @@ public class PlayerStateModule
             }
             if (item != null)
             {
-                item.Inited(); // ←これ絶対必要
+                item.Inited();
             }
             ItemUIManager.Instance.HideAll();
 
@@ -141,7 +137,7 @@ public class PlayerStateModule
         }
     }
 
-
+     //Player死亡判定
     public void CheckPlayersFalling()
     {
         if (gm.CurrentModeState == GameManager_M.Mode.GameOver || gm.isRoundEnding) return;
@@ -202,14 +198,13 @@ public class PlayerStateModule
         // 脱落したプレイヤー（BOT含む）の処理
         foreach (var p in playersToEliminate)
         {
-            // コルーチンを安全に止める
+            // コルーチン停止
             MonoBehaviour[] components = p.GetComponents<MonoBehaviour>();
             foreach (var comp in components)
             {
                 if (comp != null) comp.StopAllCoroutines();
             }
 
-            // ★【確実化】何があろうとオブジェクトを非アクティブにして画面から消す
             // 子オブジェクトをすべて非表示
             var pc = p.GetComponent<PlayerInputController>();
             if (pc != null)
@@ -225,22 +220,18 @@ public class PlayerStateModule
             var item = p.GetComponent<PlayerItemEffect>();
             if (item != null)
             {
-                item.Inited(); // ←これ絶対必要
+                item.Inited();
             }
             ItemUIManager.Instance.HideAll();
 
-           
-
-            //p.SetActive(false);
-
-            // GameManagerに通知
             gm.OnPlayerEliminated(p);
         }
     }
 
+
+    //リスポーン処理
     private IEnumerator RespawnPlayer(GameObject player, int playerIndex)
     {
-        //player.SetActive(false);
         // 子オブジェクトをすべて非表示
         var pc = player.GetComponent<PlayerInputController>();
         if (pc != null)
@@ -256,7 +247,7 @@ public class PlayerStateModule
        var item = player.GetComponent<PlayerItemEffect>();
        if (item != null)
        {
-            item.Inited(); // ←これ絶対必要
+            item.Inited();
        }
         ItemUIManager.Instance.HideAll();
 
@@ -279,7 +270,6 @@ public class PlayerStateModule
         }
 
         player.transform.position = spawnPosition;
-        //player.SetActive(true);
         // 子オブジェクトをすべて非表示
         if (pc != null)
         {
@@ -292,7 +282,7 @@ public class PlayerStateModule
         }
          if (item != null)
         {
-            item.Inited(); // ←これ絶対必要
+            item.Inited();
         }
         ItemUIManager.Instance.HideAll();
 
@@ -315,7 +305,7 @@ public class PlayerStateModule
         isRespawning[playerIndex] = false;
     }
 
-    // ★【修正】現在「アクティブ（電球ON）」なプレイヤーだけを抽出して返す
+    // アクティブなプレイヤーだけを抽出して返す
     public List<GameObject> GetActivePlayers()
     {
         List<GameObject> living = new List<GameObject>();
@@ -343,7 +333,7 @@ public class PlayerStateModule
         return count;
     }
 
-    // ★【新設】生存・死亡問わず、このシーンにいる全員のIDを返す（サドンデス用）
+    //生存・死亡問わず、このシーンにいる全員のIDを返す（サドンデス用）
     public List<int> GetAllPlayerIndices()
     {
         List<int> indices = new List<int>();

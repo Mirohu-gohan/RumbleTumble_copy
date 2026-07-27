@@ -25,6 +25,8 @@ public class ScoreModule
         }
     }
 
+
+    //スコアモード時のリスポーン処理
     public void OnPlayerRespawn(int playerIndex, Vector3 spawnPosition)
     {
         int countToDrop = pendingDropCounts[playerIndex];
