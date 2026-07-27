@@ -47,6 +47,9 @@ public class Landmine : MonoBehaviour
 
         void Explosion()
     {
+        // カメラの振動
+        CameraShaker.Instance.Shake();
+
         Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
         foreach(Collider hit in hits)
         {
