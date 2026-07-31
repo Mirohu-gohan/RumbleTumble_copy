@@ -155,7 +155,14 @@ public class UIModule
         yield return new WaitForSeconds(1.0f);
 
         string finalwinner = (gm.CurrentModeState == GameManager_M.Mode.ScoreMode) ? GetScoreWinnerName() : GetWinnerName();
-        gm.ChangeMode(new GameOverMode(finalwinner));
+        //gm.ChangeMode(new GameOverMode(finalwinner));
+        //新リザルトシステム
+        ResultData.Save();
+        ResultData.WinnerName= finalwinner;
+
+        //Resultシーンへ移動(対応するシーン名を入力）
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
+
     }
 
     public void ShowResultUI(string resultText)
