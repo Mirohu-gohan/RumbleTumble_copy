@@ -160,6 +160,8 @@ public class UIModule
         ResultData.Save();
         ResultData.WinnerName= finalwinner;
 
+        Time.timeScale = 1f;
+
         //Resultシーンへ移動(対応するシーン名を入力）
         UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
 
@@ -191,34 +193,10 @@ public class UIModule
         if (gm.resultRibbon != null)
         {
             gm.resultRibbon.gameObject.SetActive(true);
-            gm.StartCoroutine(AnimateButtonsSwipe());
         }
 
         Button firstButton = gm.resultCanvas.GetComponentInChildren<Button>();
         if (firstButton != null) firstButton.Select();
-    }
-
-    private IEnumerator AnimateButtonsSwipe()
-    {
-        if (gm.resultRibbon == null) yield break;
-
-        Vector2 endPos = Vector2.zero;
-        Vector2 startPos = new Vector2(2000, 0);
-        gm.resultRibbon.anchoredPosition = startPos;
-
-        float duration = 0.3f;
-        float elapsed = 0f;
-        Time.timeScale = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float t = elapsed / duration;
-            t = 1f - Mathf.Pow(1f - t, 5f);
-            gm.resultRibbon.anchoredPosition = Vector2.Lerp(startPos, endPos, t);
-            yield return null;
-        }
-        gm.resultRibbon.anchoredPosition = endPos;
     }
 
     public string GetWinnerName()

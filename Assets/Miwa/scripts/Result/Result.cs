@@ -13,6 +13,8 @@ public class Result : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Time.timeScale = 1f;
+
         WinnerText.text=ResultData.WinnerName;
 
         modeText.text = ResultData.IsScoreMode ?

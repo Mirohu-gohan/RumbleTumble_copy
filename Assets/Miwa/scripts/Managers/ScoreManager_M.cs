@@ -4,7 +4,6 @@ using System.Collections;
 public class ScoreModule
 {
     private GameManager_M gm;
-    private int[] pendingDropCounts = new int[4];
 
     public ScoreModule(GameManager_M manager) => gm = manager;
 
@@ -14,94 +13,69 @@ public class ScoreModule
 
         if (gm.CurrentModeState == GameManager_M.Mode.ScoreMode)
         {
-            if (amount < 0) pendingDropCounts[playerIndex] += Mathf.Abs(amount);
-
+            // スコアを加減算（0未満にはならない）
             GameManager_M.currentScores[playerIndex] = Mathf.Max(0, GameManager_M.currentScores[playerIndex] + amount);
 
+            // UI更新
             if (PlayerUIManager.Instance != null)
             {
                 PlayerUIManager.Instance.UpdatePlayerScore(playerIndex, GameManager_M.currentScores[playerIndex]);
             }
         }
     }
-
-
-    //スコアモード時のリスポーン処理
-    public void OnPlayerRespawn(int playerIndex, Vector3 spawnPosition)
+    public void HandlePlayerDeathScore(int deadPlayerIndex, int attackerIndex, Vector3 deathPosition)
     {
-        int countToDrop = pendingDropCounts[playerIndex];
-        if (countToDrop > 0)
+        if (gm.CurrentModeState != GameManager_M.Mode.ScoreMode) return;
+
+        int currentScore = GameManager_M.currentScores[deadPlayerIndex];
+
+        // 1. 倒したプレイヤーへ加点（+3点）
+        if (attackerIndex != -1 && attackerIndex != deadPlayerIndex)
         {
-            SpawnScoreItems(spawnPosition + Vector3.up * 1.5f, countToDrop);
-            pendingDropCounts[playerIndex] = 0;
+            AddScore(attackerIndex, 3);
+        }
+
+        // 2. 死亡したプレイヤーの減点（持ち点の半分、最低1点）
+        if (currentScore > 0)
+        {
+            int penalty = Mathf.Max(1, currentScore / 2);
+            AddScore(deadPlayerIndex, -penalty);
+
+            // 3. 減点された「penalty」の分だけ星を落とす（これでゲームバランスが一致！）
+            DropScoreItems(deathPosition, penalty);
         }
     }
 
-    public void DropScore(Vector3 deathPosition)
+    /// <summary>
+    /// 指定された数だけ星を弾け出させる
+    /// </summary>
+    private void DropScoreItems(Vector3 position, int count)
     {
-        for (int i = 0; i < gm.dropAmountPerDeath; i++)
+        if (gm.scoreItemPrefab == null) return;
+
+        // 最大ドロップ数の制限（画面が重くなるのを防ぐガード）
+        int spawnCount = Mathf.Min(count, 10);
+
+        for (int i = 0; i < spawnCount; i++)
         {
-            if (gm.scoreItemPrefab == null) break;
-
-            GameObject item = Object.Instantiate(gm.scoreItemPrefab, deathPosition + Vector3.up, Quaternion.identity);
-            ScoreItem script = item.GetComponent<ScoreItem>();
-
-            if (script != null)
-            {
-                Vector3 randomDir = new Vector3(Random.Range(-1f, 1f), 1.5f, Random.Range(-1f, 1f)).normalized;
-                script.Launch(randomDir, Random.Range(3f, 7f));
-            }
-        }
-    }
-
-    public void SpawnScoreItems(Vector3 position, int count)
-    {
-        gm.StartCoroutine(SpawnItemsRoutine(position, count));
-    }
-
-    private IEnumerator SpawnItemsRoutine(Vector3 pos, int count)
-    {
-        Vector3 spawnBasePos = pos;
-        spawnBasePos.y = 1.0f;
-
-        for (int i = 0; i < count; i++)
-        {
-            if (gm.scoreItemPrefab == null) break;
-
-            GameObject item = Object.Instantiate(gm.scoreItemPrefab, spawnBasePos + Random.insideUnitSphere * 0.5f, Quaternion.identity);
+            GameObject item = Object.Instantiate(gm.scoreItemPrefab, position + Vector3.up * 1.2f, Quaternion.identity);
             ScoreItem script = item.GetComponent<ScoreItem>();
             if (script != null)
             {
-                Vector3 dir = new Vector3(Random.Range(-1f, 1f), 2f, Random.Range(-1f, 1f)).normalized;
-                script.Launch(dir, 5f);
+                // ランダムな方向に飛ばす
+                Vector3 randomDir = new Vector3(Random.Range(-1f, 1f), 1.8f, Random.Range(-1f, 1f)).normalized;
+                script.Launch(randomDir, Random.Range(4f, 7f));
             }
-            yield return new WaitForSeconds(0.05f);
         }
-    }
-
-    public void CalculateScoreWinner()
-    {
-        int maxScore = -1;
-        int winnerIndex = -1;
-        bool isDraw = false;
-
-        for (int i = 0; i < GameManager_M.currentScores.Length; i++)
-        {
-            if (GameManager_M.currentScores[i] > maxScore) { maxScore = GameManager_M.currentScores[i]; winnerIndex = i; isDraw = false; }
-            else if (GameManager_M.currentScores[i] == maxScore && maxScore != -1) { isDraw = true; }
-        }
-
-        if (!isDraw && winnerIndex != -1) GameManager_M.playerWins[winnerIndex]++;
     }
 
     public void ResetScores()
     {
         System.Array.Clear(GameManager_M.currentScores, 0, GameManager_M.currentScores.Length);
-        System.Array.Clear(pendingDropCounts, 0, pendingDropCounts.Length);
-
         if (PlayerUIManager.Instance != null)
         {
-            for (int i = 0; i < GameManager_M.currentScores.Length; i++) PlayerUIManager.Instance.UpdatePlayerScore(i, 0);
+            for (int i = 0; i < GameManager_M.currentScores.Length; i++)
+                PlayerUIManager.Instance.UpdatePlayerScore(i, 0);
         }
     }
 }
