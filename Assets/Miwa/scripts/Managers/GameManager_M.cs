@@ -343,11 +343,15 @@ public class GameManager_M : MonoBehaviour
 
     private void CheckForGameWinner()
     {
+        Debug.Log("CheckForGameWinner");
         bool someoneReachedThreeWins = false;
         foreach (int wins in playerWins) if (wins >= 3) { someoneReachedThreeWins = true; break; }
 
-        if (someoneReachedThreeWins) StartCoroutine(UIModule.WaitAndShowResult());
-        else { CurrentRound++; RestartGame(); }
+        if (someoneReachedThreeWins)
+        {
+            StartCoroutine(UIModule.WaitAndShowResult());
+        }
+        else { Debug.Log("Restart"); CurrentRound++; RestartGame(); }
     }
 
     private void TriggerSuddenDeath(List<int> qualifiers)
@@ -393,8 +397,8 @@ public class GameManager_M : MonoBehaviour
     public void ShowResultUI(string resultText) => UIModule.ShowResultUI(resultText);
     public List<GameObject> GetActivePlayers() => PlayerState.GetActivePlayers();
     public int GetActivePlayersCount() => PlayerState.GetActivePlayersCount();
-    public string GetWinnerName() => UIModule.GetWinnerName();
-    public string GetScoreWinnerName() => UIModule.GetScoreWinnerName();
+    public int GetWinnerIndex() => UIModule.GetWinnerIndex();
+    public int GetScoreWinnerIndex() => UIModule.GetScoreWinnerIndex();
     public void SetAllPlayersControl(bool enabled) => PlayerState.SetAllPlayersControl(enabled);
     public void ResetScores() => ScoreModule.ResetScores();
 }

@@ -39,7 +39,7 @@ public class PlayerStateModule
         Rigidbody rb = p.GetComponent<Rigidbody>();
         var pc = p.GetComponent<PlayerInputController>();
         var bc = p.GetComponent<BOTController>();
-       var item = p.GetComponent<PlayerItemEffect>();
+        var item = p.GetComponent<PlayerItemEffect>();
         if (rb != null)
         {
             rb.isKinematic = true;
@@ -74,7 +74,8 @@ public class PlayerStateModule
                 pc.SetVisible(true);
                 pc.ResetPlayer();
             }
-            if(bc != null){
+            if (bc != null)
+            {
                 bc.SetVisible(true);
                 bc.ResetBot();
             }
@@ -107,7 +108,8 @@ public class PlayerStateModule
                 pc.SetVisible(false);
                 pc.ResetPlayer();
             }
-            if(bc != null){
+            if (bc != null)
+            {
                 bc.SetVisible(false);
                 bc.ResetBot();
             }
@@ -116,7 +118,6 @@ public class PlayerStateModule
                 item.Inited();
             }
             ItemUIManager.Instance.HideAll();
-
 
             if (activePlayers.Contains(p)) activePlayers.Remove(p);
         }
@@ -137,7 +138,7 @@ public class PlayerStateModule
         }
     }
 
-     //Player死亡判定
+    //Player死亡判定
     public void CheckPlayersFalling()
     {
         if (gm.CurrentModeState == GameManager_M.Mode.GameOver || gm.isRoundEnding) return;
@@ -213,7 +214,8 @@ public class PlayerStateModule
                 pc.ResetPlayer();
             }
             var bc = p.GetComponent<BOTController>();
-            if(bc != null){
+            if (bc != null)
+            {
                 bc.SetVisible(false);
                 bc.ResetBot();
             }
@@ -228,7 +230,6 @@ public class PlayerStateModule
         }
     }
 
-
     //リスポーン処理
     private IEnumerator RespawnPlayer(GameObject player, int playerIndex)
     {
@@ -240,15 +241,16 @@ public class PlayerStateModule
             pc.ResetPlayer();
         }
         var bc = player.GetComponent<BOTController>();
-        if(bc != null){
+        if (bc != null)
+        {
             bc.SetVisible(false);
             bc.ResetBot();
-        }  
-       var item = player.GetComponent<PlayerItemEffect>();
-       if (item != null)
-       {
+        }
+        var item = player.GetComponent<PlayerItemEffect>();
+        if (item != null)
+        {
             item.Inited();
-       }
+        }
         ItemUIManager.Instance.HideAll();
 
         Rigidbody rb = player.GetComponent<Rigidbody>();
@@ -270,23 +272,24 @@ public class PlayerStateModule
         }
 
         player.transform.position = spawnPosition;
-        // 子オブジェクトをすべて非表示
+        // 子オブジェクトをすべて表示
         if (pc != null)
         {
             pc.SetVisible(true);
             pc.ResetPlayer();
         }
-        if(bc != null){
+        if (bc != null)
+        {
             bc.SetVisible(true);
             bc.ResetBot();
         }
-         if (item != null)
+        if (item != null)
         {
             item.Inited();
         }
         ItemUIManager.Instance.HideAll();
 
-        gm.Score.OnPlayerRespawn(playerIndex, spawnPosition);
+        // 【削除済】以前ここにあった gm.ScoreModule.OnPlayerRespawn(...) は削除しました
 
         var pController = player.GetComponent<PlayerController1>();
         if (pController != null) pController.ResetPlayerState();
@@ -311,10 +314,6 @@ public class PlayerStateModule
         List<GameObject> living = new List<GameObject>();
         foreach (var p in activePlayers)
         {
-          /*if (p != null && p.activeInHierarchy)
-            {
-                living.Add(p);
-            }*/
             if (p != null && p.transform.GetChild(0).gameObject.activeSelf)
             {
                 living.Add(p);

@@ -1,7 +1,8 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIModule
 {
@@ -127,7 +128,28 @@ public class UIModule
     }
 
 
+
+
     #region   リザルト表示
+
+
+    private void DestroyBattlePlayers()
+    {
+        if (PlayerDataHolder.Instance == null)
+            return;
+
+        foreach (GameObject player in PlayerDataHolder.Instance.players)
+        {
+            if (player != null)
+            {
+                Object.Destroy(player);
+            }
+        }
+
+        PlayerDataHolder.Instance.ClearList();
+    }
+
+
     public IEnumerator WaitAndShowResult()
     {
         if (SoundManager.Instance != null)
@@ -153,17 +175,21 @@ public class UIModule
             }
         }
         yield return new WaitForSeconds(1.0f);
-
-        string finalwinner = (gm.CurrentModeState == GameManager_M.Mode.ScoreMode) ? GetScoreWinnerName() : GetWinnerName();
         //gm.ChangeMode(new GameOverMode(finalwinner));
         //新リザルトシステム
         ResultData.Save();
-        ResultData.WinnerName= finalwinner;
+
+        ResultData.WinnerIndex =
+            gm.CurrentModeState == GameManager_M.Mode.ScoreMode
+                ? GetScoreWinnerIndex()
+                : GetWinnerIndex();
+
+        DestroyBattlePlayers();
 
         Time.timeScale = 1f;
+        AudioListener.pause = false;
 
-        //Resultシーンへ移動(対応するシーン名を入力）
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
+        SceneManager.LoadScene("ResultScene");
 
     }
 
@@ -199,43 +225,33 @@ public class UIModule
         if (firstButton != null) firstButton.Select();
     }
 
-    public string GetWinnerName()
+    public int GetWinnerIndex()
     {
-        List<string> winners = new List<string>();
-        for (int i = 0; i < GameManager_M.playerWins.Length; i++)
+       for(int i =0; i <GameManager_M.playerWins.Length; i++)
         {
-            if (GameManager_M.playerWins[i] >= 3) winners.Add("Player " + (i + 1));
+            if (GameManager_M.playerWins[i] >=3)
+            {
+                return i;
+            }
         }
-
-        if (winners.Count == 0)
-        {
-            int maxWins = 0;
-            for (int i = 0; i < GameManager_M.playerWins.Length; i++)
-                if (GameManager_M.playerWins[i] > maxWins) maxWins = GameManager_M.playerWins[i];
-
-            for (int i = 0; i < GameManager_M.playerWins.Length; i++)
-                if (GameManager_M.playerWins[i] == maxWins) winners.Add("Player " + (i + 1));
-        }
-        return string.Join(" & ", winners);
+        return -1;
     }
 
-    public string GetScoreWinnerName()
+    public int GetScoreWinnerIndex()
     {
         int maxScore = -1;
-        List<string> winners = new List<string>();
+        int winnerIndex = -1;
 
         for (int i = 0; i < GameManager_M.currentScores.Length; i++)
         {
-            if (GameManager_M.currentScores[i] > maxScore) maxScore = GameManager_M.currentScores[i];
+            if (GameManager_M.currentScores[i] > maxScore)
+            {
+                maxScore = GameManager_M.currentScores[i];
+                winnerIndex = i;
+            }
         }
 
-        for (int i = 0; i < GameManager_M.currentScores.Length; i++)
-        {
-            if (GameManager_M.currentScores[i] == maxScore && maxScore != -1) winners.Add("Player " + (i + 1));
-        }
-
-        if (winners.Count == 0) return "No Winner";
-        return string.Join(" & ", winners);
+        return winnerIndex;
     }
     #endregion
 }
