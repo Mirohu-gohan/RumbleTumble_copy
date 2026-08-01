@@ -79,3 +79,4 @@ crashlytics-build.properties
 
 # Visual Studio Solution (.slnx)
 *.slnx
+Assets/kento/BigFile

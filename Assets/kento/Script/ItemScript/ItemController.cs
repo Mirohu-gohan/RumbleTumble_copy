@@ -18,9 +18,30 @@ public class ItemController : MonoBehaviour
 
     private void Update()
     {
-        if (transform.position.y <= 1)
+        Ray ray;
+        RaycastHit hit;
+
+        var origin = transform.position + new Vector3(0, 0, 0);
+
+        var direction = -transform.up;
+
+        ray = new Ray(origin, direction);
+
+        Debug.DrawRay(origin, direction * 2f, Color.red);
+
+        if (Physics.Raycast(ray, out hit, 2f))
         {
-           
+            if (hit.collider.CompareTag("Stage"))
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.useGravity = false;
+
+                transform.position = new Vector3(transform.position.x, 1.5f, transform.position.z);
+            }
+        }
+        else
+        {
+            rb.useGravity = true;
         }
     }
 
@@ -35,12 +56,6 @@ public class ItemController : MonoBehaviour
                 player.ApplyItem(item);
                 Destroy(gameObject);
             }
-        }
-        if (other.CompareTag("Stage")){
-            rb.linearVelocity = Vector3.zero;
-            rb.useGravity = false;
-
-            transform.position = new Vector3(transform.position.x, 1.5f, transform.position.z);
         }
     }
 }

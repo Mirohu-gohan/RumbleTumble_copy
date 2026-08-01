@@ -994,8 +994,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Score
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1268,8 +1268,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Score
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1405,8 +1405,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u30E2\u30FC\u30C9\u306E\u8AAC\u660E\u3092\u8868\u793A\u3057\u307E\u3059\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
-  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1436,7 +1436,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -2194,23 +2194,23 @@ MonoBehaviour:
   stagePreviewImage: {fileID: 139600489}
   Survive_stages:
   - stageName: Stage1
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
+    description: "\u8DB3\u5143\u3001\u5D29\u308C\u307E\u3059\u3002\u9695\u77F3\u304C\u964D\u308A\u6CE8\u3050\u5371\u967A\u5730\u5E2F\uFF01"
     previewSprite: {fileID: 21300000, guid: 139a131a8e6c51e439a7f3d65f353a7b, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
   - stageName: Stage2
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
+    description: "\u907F\u3051\u308D\u3001\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3\u3068\u5730\u96F7\uFF01\u6C17\u306F\u629C\u3051\u306A\u3044\uFF01"
     previewSprite: {fileID: 21300000, guid: 8131cfd61cacbdd4982fb60a551cfe68, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
   Score_stages:
   - stageName: Stage1
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
+    description: "\u8DB3\u5143\u3001\u5D29\u308C\u307E\u3059\u3002\u9695\u77F3\u304C\u964D\u308A\u6CE8\u3050\u5371\u967A\u5730\u5E2F\uFF01"
     previewSprite: {fileID: 21300000, guid: 139a131a8e6c51e439a7f3d65f353a7b, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
   - stageName: Stage2
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
+    description: "\u907F\u3051\u308D\u3001\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3\u3068\u5730\u96F7\uFF01\u6C17\u306F\u629C\u3051\u306A\u3044\uFF01"
     previewSprite: {fileID: 21300000, guid: 8131cfd61cacbdd4982fb60a551cfe68, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
@@ -2293,8 +2293,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30DE\u30C3\u30D7\u306E\u7C21\u5358\u306A\u8AAC\u660E\u3092\u8868\u793A\u3057\u307E\u3059\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
-  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2324,7 +2324,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535

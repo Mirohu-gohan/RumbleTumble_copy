@@ -19,6 +19,8 @@ public class ModeSetting : MonoBehaviour
     {
         currentMode = SelectMode;
         UpdateModeText();
+
+        SoundManager.Instance.PlayBGM(SoundManager.Instance.selectBGM);
     }
 
     public void NextMode()
@@ -52,13 +54,13 @@ public class ModeSetting : MonoBehaviour
             case GameMode.Survival:
                 //Survaival
                 modeName.text = "Survival";
-                modeDescription.text = "最後まで3回生き残れば勝ち。\n時間内に終わらなかったら、\nサドンデスでワンパンでぶっ飛ばせるぞ!!";
+                modeDescription.text = "落下・場外送りで即退場！\n先に3回勝ち抜けば優勝！";
                 
                 break;
 
             case GameMode.Score:    
                 modeName.text = "Score";
-                modeDescription.text = "落ちてくる球を拾って、\n一番ポイントを稼いだ人の勝ち。\n何度でも復活できるぞ！！";
+                modeDescription.text = "3分間、削り合いの得点バトル！\n落とされるとスコアもピンチ！";
 
                 break;
         }

@@ -2893,7 +2893,7 @@ MonoBehaviour:
   Spawntime: 3
   scoreItemPrefab: {fileID: 333196038768707281, guid: aeeebcb941f7666439db8db8fb7e2eb8, type: 3}
   dropAmountPerDeath: 1
-  faido: {fileID: 0}
+  faido: {fileID: 48587313}
   CurrentModeState: 1
   suddenDeathKnockbackMultiplier: 10
   currentKnockbackMultiplier: 5
@@ -4556,6 +4556,7 @@ GameObject:
   - component: {fileID: 841892795}
   - component: {fileID: 841892794}
   - component: {fileID: 841892793}
+  - component: {fileID: 841892796}
   m_Layer: 7
   m_Name: Roundtext
   m_TagString: Untagged
@@ -4576,7 +4577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 0.9647059, b: 0.69411767, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4624,6 +4625,21 @@ RectTransform:
   m_AnchoredPosition: {x: -856.5, y: 482.4}
   m_SizeDelta: {x: 168.1, y: 60.26}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &841892796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 841892792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.34509805, g: 0.34509805, b: 0.34509805, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!114 &846521822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5663,6 +5679,7 @@ GameObject:
   - component: {fileID: 1064052067}
   - component: {fileID: 1064052068}
   - component: {fileID: 1064052069}
+  - component: {fileID: 1064052070}
   m_Layer: 7
   m_Name: Timetext
   m_TagString: Untagged
@@ -5710,7 +5727,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.1591897, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5731,6 +5748,21 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
+--- !u!114 &1064052070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064052066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.34509805, g: 0.34509805, b: 0.34509805, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!114 &1068546775
 MonoBehaviour:
   m_ObjectHideFlags: 0
