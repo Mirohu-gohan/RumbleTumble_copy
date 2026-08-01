@@ -98,7 +98,21 @@ public class BOTController : MonoBehaviour
             Rota();
             return;
         }
-        Serch();
+        else if (sencer.CheckGimic())
+        {
+            StopAndCreate();
+            if (!isRota)
+            {
+                targetRotation = Quaternion.Euler(0, transform.eulerAngles.y + 180f, 0);
+                isRota = true;
+            }
+
+            Rota();
+            return;
+        }
+            
+            
+         Serch();
 
         if (!attackRest && near != null && minDist < 10f)
         {

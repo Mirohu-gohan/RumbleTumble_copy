@@ -36,7 +36,10 @@ public class Next : MonoBehaviour
         }
 
         Debug.Log(Scene + "をロード中");
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/Yuge
         SceneManager.LoadScene(StageSetting.SelectedSceneName);
     }
 }

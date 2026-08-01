@@ -70,7 +70,6 @@ public class JoineManager : MonoBehaviour
     private void OnJoin(InputAction.CallbackContext context)
     {
         InputDevice device = context.control.device;
-        Debug.LogError("参加デバイス" + device.name);
         for (int i = 0; i < joinDevices.Count; i++)
         {
             if (joinDevices[i] == device)
@@ -86,7 +85,6 @@ public class JoineManager : MonoBehaviour
                 joinDevices[i] = device;
 
                 playerIndex = i;
-                Debug.Log($"{i + 1}P参加");
 
                 break;
             }
@@ -185,7 +183,6 @@ public class JoineManager : MonoBehaviour
 
     void CreatePlayer(InputDevice device){
         if(device == null) return;
-        Debug.LogError("Player" + device.name);
         string scheme = device is Gamepad
                         ? "Gamepad"
                         : "KeyboardOnly";
@@ -217,7 +214,7 @@ public class JoineManager : MonoBehaviour
         PlayerDataHolder.Instance.SetData(obj.gameObject,playerIndex,device.deviceId);
         DontDestroyOnLoad(obj);
         playerObjects[device.deviceId] = obj.gameObject;
-
+        
         //var inp = obj.GetComponent<PlayerInput>();
     }
 }

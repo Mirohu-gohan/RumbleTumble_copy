@@ -5,26 +5,33 @@ using UnityEngine;
 
 public class Seencer : MonoBehaviour
 {
+    private int groundLayer;
     private int layer;
     bool isGround = false;
+    bool isGimic = false;
     int groundCount = 0;
     private void Start()
     {
-        layer = LayerMask.NameToLayer("Ground");
+        groundLayer = LayerMask.NameToLayer("Ground");
+        layer = LayerMask.NameToLayer("Gimic");
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.layer == layer)
+        if (other.gameObject.layer == groundLayer)
         {
             groundCount++;
             isGround = true;
+        }
+        else if (other.gameObject.layer == layer)
+        {
+            isGimic = true;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.layer == layer)
+        if (other.gameObject.layer == groundLayer)
         {
             groundCount--;
             if(groundCount <= 0)
@@ -33,10 +40,18 @@ public class Seencer : MonoBehaviour
                 isGround = false;
             }
         }
+        else if (other.gameObject.layer == layer)
+        {
+            isGimic = false;
+        }
     }
 
     public bool CheckLayer()
     {
         return isGround;
+    }
+    public bool CheckGimic()
+    {
+        return isGimic;
     }
 }
