@@ -2207,10 +2207,52 @@ MonoBehaviour:
   - {fileID: 2100000, guid: e06a347d936761d41967fc92cc124a13, type: 2}
   - {fileID: 2100000, guid: 00bfb836fb982004e964982f426a2175, type: 2}
   - {fileID: 2100000, guid: 0e50549c07b2e604591b767e8b5cca7a, type: 2}
+  winnerUI:
+    playerNumberImage: {fileID: 2003189438}
+    stars:
+    - {fileID: 2069757869}
+    - {fileID: 1069817382}
+    - {fileID: 1569534748}
+    scoreTexts: []
+  loserUIs:
+  - playerNumberImage: {fileID: 930216561}
+    stars:
+    - {fileID: 685263300}
+    - {fileID: 1620123972}
+    - {fileID: 1257066945}
+    scoreTexts: []
+  - playerNumberImage: {fileID: 1577274334}
+    stars:
+    - {fileID: 191608025}
+    - {fileID: 443178361}
+    - {fileID: 2028623761}
+    scoreTexts: []
+  - playerNumberImage: {fileID: 2118360324}
+    stars:
+    - {fileID: 828248872}
+    - {fileID: 855921289}
+    - {fileID: 299792260}
+    scoreTexts: []
+  bigYellowStarSprite: {fileID: 21300000, guid: 6aae038a7303b86428d6b8f5f2a3326b, type: 3}
+  bigGrayStarSprite: {fileID: 21300000, guid: 5060fe2c0c05c804e99c6e7fbb5e7e45, type: 3}
+  smallYellowStarSprite: {fileID: 21300000, guid: 1a24e91448c3ec141b776abdb5a5290d, type: 3}
+  smallGrayStarSprite: {fileID: 21300000, guid: 0ab697c607b52cb47b2ea01f85e51ec3, type: 3}
   winnerText: {fileID: 0}
   modeText: {fileID: 0}
+  survivalUI: {fileID: 0}
+  scoreUI: {fileID: 0}
+  bigPlayerSprites:
+  - {fileID: 21300000, guid: bb4b3a4c3ffd6774390cd555728889da, type: 3}
+  - {fileID: 21300000, guid: cec7daad58d0b9941a76d58c7ceb0c69, type: 3}
+  - {fileID: 21300000, guid: 25aadce1aa6345d4cb5224ec7b05f08d, type: 3}
+  - {fileID: 21300000, guid: 8cf4258ff5ef26448959e8309bc38723, type: 3}
+  smallPlayerSprites:
+  - {fileID: 21300000, guid: 29f5543bd89225744a8dc8cf63cc9a64, type: 3}
+  - {fileID: 21300000, guid: 05292b6e327e5c441851a80ee2fb5ff3, type: 3}
+  - {fileID: 21300000, guid: 6d7226d22cd1f2c439cd1aec70f7a747, type: 3}
+  - {fileID: 21300000, guid: 1f31536c516067e4bb03354e03013d4f, type: 3}
   playerWinTexts:
-  - {fileID: 884185503}
+  - {fileID: 0}
   playerScoreTexts: []
 --- !u!1 &855921287
 GameObject:
@@ -2287,17 +2329,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 855921287}
   m_CullTransparentMesh: 1
---- !u!114 &884185503 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5256127238070653588, guid: 003a9b5f3e2ab974d82cb0babe5ec6e2, type: 3}
-  m_PrefabInstance: {fileID: 523151908}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &930216559
 GameObject:
   m_ObjectHideFlags: 0

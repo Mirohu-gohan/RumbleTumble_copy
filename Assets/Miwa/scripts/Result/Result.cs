@@ -15,9 +15,34 @@ public class Result : MonoBehaviour
     private Material[] playerMaterials =
         new Material[PlayerCount];
 
-    [Header("UI")]
+    [Header("勝者UI")]
+    [SerializeField] private ResultPlayerUI winnerUI;
+
+    [Header("敗者UI")]
+    [SerializeField]
+    private ResultPlayerUI[] loserUIs =
+        new ResultPlayerUI[3];
+
+    [Header("星画像")]
+    [SerializeField] private Sprite bigYellowStarSprite;
+    [SerializeField] private Sprite bigGrayStarSprite;
+
+    [SerializeField] private Sprite smallYellowStarSprite;
+    [SerializeField] private Sprite smallGrayStarSprite;
+
+    [Header("基本表示")]
     [SerializeField] private Text winnerText;
     [SerializeField] private Text modeText;
+    [Header("モード別表示")]
+    [SerializeField] private GameObject survivalUI;
+    [SerializeField] private GameObject scoreUI;
+
+    [Header("プレイヤー番号画像")]
+    [Tooltip("0=Big1P、1=Big2P、2=Big3P、3=Big4P")]
+    [SerializeField] private Sprite[] bigPlayerSprites = new Sprite[4];
+
+    [Tooltip("0=Small1P、1=Small2P、2=Small3P、3=Small4P")]
+    [SerializeField] private Sprite[] smallPlayerSprites = new Sprite[4];
 
     [SerializeField] private Text[] playerWinTexts;
     [SerializeField] private Text[] playerScoreTexts;
@@ -28,7 +53,8 @@ public class Result : MonoBehaviour
         AudioListener.pause = false;
 
         SetupPlayers();
-        SetupTexts();
+        SetupResultUI();
+        SetupModeUI();
     }
 
     private void SetupPlayers()
@@ -122,45 +148,173 @@ public class Result : MonoBehaviour
         bodyRenderer.material = material;
     }
 
-    private void SetupTexts()
+
+    private void SetupPlayerUI(
+    ResultPlayerUI ui,
+    int playerIndex,
+    bool isWinner)
     {
-        if (winnerText != null)
+        if (ui == null)
         {
-            winnerText.text =
-                $"{ResultData.WinnerIndex + 1}P";
+            return;
         }
 
-        if (modeText != null)
+        if (ui.playerNumberImage != null)
         {
-            modeText.text =
-                ResultData.IsScoreMode
-                    ? "SCORE MODE"
-                    : "SURVIVAL";
+            Sprite[] targetSprites =
+                isWinner ? bigPlayerSprites : smallPlayerSprites;
+
+            if (playerIndex >= 0 &&
+                playerIndex < targetSprites.Length &&
+                targetSprites[playerIndex] != null)
+            {
+                ui.playerNumberImage.sprite =
+                    targetSprites[playerIndex];
+            }
         }
 
-        for (int i = 0; i < PlayerCount; i++)
+        if (ResultData.IsScoreMode)
         {
-            if (playerWinTexts != null &&
-                i < playerWinTexts.Length &&
-                playerWinTexts[i] != null)
-            {
-                playerWinTexts[i].text =
-                    $"★ × {ResultData.PlayerWins[i]}";
+            SetupScoreModeUI(ui, playerIndex);
+        }
+        else
+        {
+            SetupSurvivalUI(ui, playerIndex, isWinner);
+        }
+    }
 
-                playerWinTexts[i].gameObject.SetActive(
-                    !ResultData.IsScoreMode);
+    private void SetupSurvivalUI(
+    ResultPlayerUI ui,
+    int playerIndex,
+    bool isWinner)
+    {
+        int winCount =
+            ResultData.PlayerWins[playerIndex];
+
+        // スコアTextを非表示
+        if (ui.scoreTexts != null)
+        {
+            foreach (Text scoreText in ui.scoreTexts)
+            {
+                if (scoreText != null)
+                {
+                    scoreText.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        Sprite yellowSprite =
+            isWinner
+                ? bigYellowStarSprite
+                : smallYellowStarSprite;
+
+        Sprite graySprite =
+            isWinner
+                ? bigGrayStarSprite
+                : smallGrayStarSprite;
+
+        if (ui.stars == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < ui.stars.Length; i++)
+        {
+            Image starImage = ui.stars[i];
+
+            if (starImage == null)
+            {
+                continue;
             }
 
-            if (playerScoreTexts != null &&
-                i < playerScoreTexts.Length &&
-                playerScoreTexts[i] != null)
-            {
-                playerScoreTexts[i].text =
-                    $"× {ResultData.PlayerScores[i]}";
+            starImage.gameObject.SetActive(true);
 
-                playerScoreTexts[i].gameObject.SetActive(
-                    ResultData.IsScoreMode);
+            bool isAcquired = i < winCount;
+
+            starImage.sprite =
+                isAcquired
+                    ? yellowSprite
+                    : graySprite;
+        }
+    }
+
+
+    private void SetupScoreModeUI(
+    ResultPlayerUI ui,
+    int playerIndex)
+    {
+        int score =
+            ResultData.PlayerScores[playerIndex];
+
+        if (ui.stars != null)
+        {
+            foreach (Image star in ui.stars)
+            {
+                if (star != null)
+                {
+                    star.gameObject.SetActive(false);
+                }
             }
+        }
+
+        if (ui.scoreTexts != null)
+        {
+            foreach (Text scoreText in ui.scoreTexts)
+            {
+                if (scoreText != null)
+                {
+                    scoreText.gameObject.SetActive(true);
+                    scoreText.text = $"× {score}";
+                }
+            }
+        }
+    }
+
+
+
+    private void SetupResultUI()
+    {
+        int winnerIndex = ResultData.WinnerIndex;
+
+        SetupPlayerUI(
+            winnerUI,
+            winnerIndex,
+            true);
+
+        int loserSlotIndex = 0;
+
+        for (int playerIndex = 0;
+             playerIndex < PlayerCount;
+             playerIndex++)
+        {
+            if (playerIndex == winnerIndex)
+            {
+                continue;
+            }
+
+            if (loserSlotIndex >= loserUIs.Length)
+            {
+                break;
+            }
+
+            SetupPlayerUI(
+                loserUIs[loserSlotIndex],
+                playerIndex,
+                false);
+
+            loserSlotIndex++;
+        }
+    }
+
+    private void SetupModeUI()
+    {
+        if (survivalUI != null)
+        {
+            survivalUI.SetActive(!ResultData.IsScoreMode);
+        }
+        if (scoreUI != null)
+        {
+            scoreUI.SetActive(ResultData.IsScoreMode);
         }
     }
 
