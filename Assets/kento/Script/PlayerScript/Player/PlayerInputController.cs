@@ -96,6 +96,8 @@ public class PlayerInputController : MonoBehaviour
 
     public void OnAtatck(InputAction.CallbackContext context)
     {
+        if (atack == null) return;
+
         if (!atack.enabled) return;
         if (context.performed)
         {
