@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Durability : MonoBehaviour
 {
@@ -20,6 +20,11 @@ public class Durability : MonoBehaviour
     {
         if ((durability - count) == 0)
         {
+            GameObject[] target = GameObject.FindGameObjectsWithTag("Meteor");
+            foreach (GameObject obj in target)
+            {
+                Destroy(obj);
+            }
             Destroy(this.gameObject);
         }
     }
