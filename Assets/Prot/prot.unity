@@ -2818,7 +2818,7 @@ MonoBehaviour:
   Spawntime: 3
   scoreItemPrefab: {fileID: 333196038768707281, guid: aeeebcb941f7666439db8db8fb7e2eb8, type: 3}
   dropAmountPerDeath: 1
-  faido: {fileID: 1991446423}
+  faido: {fileID: 1991446425}
   CurrentModeState: 1
   suddenDeathKnockbackMultiplier: 10
   currentKnockbackMultiplier: 5
@@ -10564,6 +10564,7 @@ GameObject:
   - component: {fileID: 1991446422}
   - component: {fileID: 1991446424}
   - component: {fileID: 1991446423}
+  - component: {fileID: 1991446425}
   m_Layer: 0
   m_Name: Feido
   m_TagString: Untagged
@@ -10628,6 +10629,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1991446421}
   m_CullTransparentMesh: 1
+--- !u!114 &1991446425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991446421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da194e244537e5543afb4dd41c088b95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &1993654043
 MonoBehaviour:
   m_ObjectHideFlags: 0

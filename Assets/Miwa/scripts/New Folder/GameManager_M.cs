@@ -66,7 +66,7 @@ public class GameManager_M : MonoBehaviour
     public int dropAmountPerDeath = 1;
 
     [Header("フェイドアウト")]
-    [SerializeField] private Image faido;
+    [SerializeField] private FeidoManager faido;
 
     public enum Mode { Survival, SuddenDeath, ScoreMode, GameOver }
     public Mode CurrentModeState;
@@ -173,54 +173,25 @@ public class GameManager_M : MonoBehaviour
         // 生き残りが1人以下（あるいは全員相打ちで0人）になったら、確実に次のラウンドへ
         if (realSurvivorCount <= 1)
         {
-            //NextRound();
-            StartCoroutine(Next());
+          StartCoroutine(Next());
         }
     }
 
-    /// <summary>
-    /// フェイドアウト処理
-    /// </summary>
-    /// <returns></returns>
     IEnumerator Next()
     {
-        Time.timeScale =  0f ;
-        Color startcolor = faido.color;
-        startcolor = Color.black ;
-        startcolor.a = 1f;
-        float elapsedTime = 0f;
-        while (elapsedTime < 1f)
-        {
-            elapsedTime += Time.unscaledDeltaTime;
+        Time.timeScale = 0f;
 
-            // 現在の進行度（0～1）を計算
-            float alpha = Mathf.Lerp(0f, 1f, elapsedTime / 1f);
+        // フェードアウトが終わるまで待つ
+        yield return StartCoroutine(faido.Faide(2f, true));
 
-            // 色のAlpha成分だけを更新
-            faido.color = new Color(startcolor.r, startcolor.g, startcolor.b, alpha);
-
-            // 1フレーム待機
-            yield return null;
-        }
-
-        faido.color = new Color(startcolor.r, startcolor.g, startcolor.b, 1f);
+        // ラウンド切り替え
+        
+        yield return new WaitForSecondsRealtime(1f);
         NextRound();
 
-        elapsedTime = 0f;
-        while (elapsedTime < 1f)
-        {
-            elapsedTime += Time.unscaledDeltaTime;
+        // フェードインが終わるまで待つ
+        //yield return StartCoroutine(faido.Faide(2f, false));
 
-            // 現在の進行度（0～1）を計算
-            float alpha = Mathf.Lerp(1f, 0f, elapsedTime / 1f);
-
-            // 色のAlpha成分だけを更新
-            faido.color = new Color(startcolor.r, startcolor.g, startcolor.b, alpha);
-
-            // 1フレーム待機
-            yield return null;
-        }
-        faido.color = new Color(startcolor.r, startcolor.g, startcolor.b, 0f);
 
         Time.timeScale = 1f;
     }
@@ -228,7 +199,7 @@ public class GameManager_M : MonoBehaviour
     public void NextRound(bool isTimeUp = false)
     {
         if (isRoundEnding || CurrentModeState == Mode.GameOver) return;
-        Time.timeScale = 1f;
+        //Time.timeScale = 1f;
         isRoundEnding = true;
 
         if (CurrentModeState == Mode.ScoreMode)
