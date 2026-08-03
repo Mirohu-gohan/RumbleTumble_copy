@@ -2802,7 +2802,7 @@ MonoBehaviour:
   resultTextUI: {fileID: 336690448}
   winnerNameTextUI: {fileID: 1321868049}
   suddenDeathUI: {fileID: 1375399080}
-  survivalTimeLimit: 20
+  survivalTimeLimit: 5
   deathYCoordinate: -10
   upperDeathYCoordinate: 20
   deathXLimit: 25
