@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 [System.Serializable]
 public class ResultPlayerUI
@@ -8,8 +9,10 @@ public class ResultPlayerUI
     public Image playerNumberImage;
 
     [Header("サバイバル用の星Image")]
-    public Image[] stars = new Image[3];
+    public Image[] survivalStars = new Image[3];
 
-    [Header("スコアモード用Text")]
-    public Text[] scoreTexts;
+    [Header("スコアText")]
+    public TMP_Text scoreText;
+    public TMP_Text batuText;
+    public Image scoreStar;
 }

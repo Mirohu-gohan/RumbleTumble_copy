@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class Result : MonoBehaviour
 {
@@ -43,9 +44,6 @@ public class Result : MonoBehaviour
 
     [Tooltip("0=Small1P、1=Small2P、2=Small3P、3=Small4P")]
     [SerializeField] private Sprite[] smallPlayerSprites = new Sprite[4];
-
-    [SerializeField] private Text[] playerWinTexts;
-    [SerializeField] private Text[] playerScoreTexts;
 
     private void Start()
     {
@@ -191,16 +189,20 @@ public class Result : MonoBehaviour
         int winCount =
             ResultData.PlayerWins[playerIndex];
 
-        // スコアTextを非表示
-        if (ui.scoreTexts != null)
+        // スコア用UIを隠す
+        if (ui.scoreStar != null)
         {
-            foreach (Text scoreText in ui.scoreTexts)
-            {
-                if (scoreText != null)
-                {
-                    scoreText.gameObject.SetActive(false);
-                }
-            }
+            ui.scoreStar.gameObject.SetActive(false);
+        }
+
+        if (ui.scoreText != null)
+        {
+            ui.scoreText.gameObject.SetActive(false);
+        }
+
+        if (ui.batuText != null)
+        {
+            ui.batuText.gameObject.SetActive(false);
         }
 
         Sprite yellowSprite =
@@ -213,14 +215,24 @@ public class Result : MonoBehaviour
                 ? bigGrayStarSprite
                 : smallGrayStarSprite;
 
-        if (ui.stars == null)
+        if (ui.scoreStar != null)
         {
-            return;
+            ui.scoreStar.gameObject.SetActive(false);
         }
 
-        for (int i = 0; i < ui.stars.Length; i++)
+        if (ui.batuText != null)
         {
-            Image starImage = ui.stars[i];
+            ui.batuText.gameObject.SetActive(false);
+        }
+
+        if (ui.scoreText != null)
+        {
+            ui.scoreText.gameObject.SetActive(false);
+        }
+
+        for (int i = 0; i < ui.survivalStars.Length; i++)
+        {
+            Image starImage = ui.survivalStars[i];
 
             if (starImage == null)
             {
@@ -243,30 +255,34 @@ public class Result : MonoBehaviour
     ResultPlayerUI ui,
     int playerIndex)
     {
-        int score =
-            ResultData.PlayerScores[playerIndex];
+        int score = ResultData.PlayerScores[playerIndex];
 
-        if (ui.stars != null)
+        // サバイバル用の星を消す
+        foreach (Image star in ui.survivalStars)
         {
-            foreach (Image star in ui.stars)
+            if (star != null)
             {
-                if (star != null)
-                {
-                    star.gameObject.SetActive(false);
-                }
+                star.gameObject.SetActive(false);
             }
         }
 
-        if (ui.scoreTexts != null)
+        // スコア用の星を表示
+        if (ui.scoreStar != null)
         {
-            foreach (Text scoreText in ui.scoreTexts)
-            {
-                if (scoreText != null)
-                {
-                    scoreText.gameObject.SetActive(true);
-                    scoreText.text = $"× {score}";
-                }
-            }
+            ui.scoreStar.gameObject.SetActive(true);
+        }
+
+        // × を表示
+        if (ui.batuText != null)
+        {
+            ui.batuText.gameObject.SetActive(true);
+        }
+
+        // 数字を表示
+        if (ui.scoreText != null)
+        {
+            ui.scoreText.gameObject.SetActive(true);
+            ui.scoreText.text = score.ToString();
         }
     }
 

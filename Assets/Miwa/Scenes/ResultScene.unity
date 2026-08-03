@@ -2209,30 +2209,38 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 0e50549c07b2e604591b767e8b5cca7a, type: 2}
   winnerUI:
     playerNumberImage: {fileID: 2003189438}
-    stars:
-    - {fileID: 2069757869}
-    - {fileID: 1069817382}
-    - {fileID: 1569534748}
-    scoreTexts: []
+    survivalStars:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    scoreText: {fileID: 483475195}
+    batuText: {fileID: 219073364}
+    scoreStar: {fileID: 2069757869}
   loserUIs:
   - playerNumberImage: {fileID: 930216561}
-    stars:
-    - {fileID: 685263300}
-    - {fileID: 1620123972}
-    - {fileID: 1257066945}
-    scoreTexts: []
+    survivalStars:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    scoreText: {fileID: 2068876846}
+    batuText: {fileID: 2067875663}
+    scoreStar: {fileID: 685263300}
   - playerNumberImage: {fileID: 1577274334}
-    stars:
-    - {fileID: 191608025}
-    - {fileID: 443178361}
-    - {fileID: 2028623761}
-    scoreTexts: []
+    survivalStars:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    scoreText: {fileID: 336452010}
+    batuText: {fileID: 1909012920}
+    scoreStar: {fileID: 191608025}
   - playerNumberImage: {fileID: 2118360324}
-    stars:
-    - {fileID: 828248872}
-    - {fileID: 855921289}
-    - {fileID: 299792260}
-    scoreTexts: []
+    survivalStars:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    scoreText: {fileID: 830956171}
+    batuText: {fileID: 2041526238}
+    scoreStar: {fileID: 828248872}
   bigYellowStarSprite: {fileID: 21300000, guid: 6aae038a7303b86428d6b8f5f2a3326b, type: 3}
   bigGrayStarSprite: {fileID: 21300000, guid: 5060fe2c0c05c804e99c6e7fbb5e7e45, type: 3}
   smallYellowStarSprite: {fileID: 21300000, guid: 1a24e91448c3ec141b776abdb5a5290d, type: 3}
@@ -2251,9 +2259,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 05292b6e327e5c441851a80ee2fb5ff3, type: 3}
   - {fileID: 21300000, guid: 6d7226d22cd1f2c439cd1aec70f7a747, type: 3}
   - {fileID: 21300000, guid: 1f31536c516067e4bb03354e03013d4f, type: 3}
-  playerWinTexts:
-  - {fileID: 0}
-  playerScoreTexts: []
 --- !u!1 &855921287
 GameObject:
   m_ObjectHideFlags: 0
