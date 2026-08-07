@@ -57,13 +57,11 @@ public class PlayerUIManager : MonoBehaviour
 
     public void UpdatePlayerUI(int playerIndex, bool isScoreMode)
     {
-        // エラー修正1: 'playerStatusUIs' を 'spawnedUIs' に変更
         if (spawnedUIs == null || playerIndex >= spawnedUIs.Count)return;
 
         var ui = spawnedUIs[playerIndex];
         if (ui != null)
         {
-            // エラー修正2: GameManager_M.Instance.playerWins ではなく GameManager_M.playerWins (static参照)
             int value = isScoreMode ?
                 GameManager_M.currentScores[playerIndex] :
                 GameManager_M.playerWins[playerIndex];

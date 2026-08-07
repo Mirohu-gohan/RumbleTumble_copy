@@ -1,0 +1,354 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerStateModule
+{
+    private GameManager_M gm;
+    // 全員をここに保持し続ける
+    private List<GameObject> activePlayers = new List<GameObject>();
+    private bool[] isRespawning = new bool[4];
+    public List<int> LastActiveIndices { get; private set; } = new List<int>();
+
+    public PlayerStateModule(GameManager_M manager) => gm = manager;
+
+    public void Awake()
+    {
+        // 蘇生中フラグを完全にクリアして、全員がリスポーンできる状態にする
+        System.Array.Clear(isRespawning, 0, isRespawning.Length);
+        LastActiveIndices.Clear();
+    }
+
+    public void SetAllPlayersControl(bool enabled)
+    {
+        foreach (var player in GetActivePlayers())
+        {
+            if (player == null) continue;
+            PlayerInputController controller = player.GetComponent<PlayerInputController>();
+            if (controller != null) controller.OnMoveStop(enabled);
+            BOTController botCon = player.GetComponent<BOTController>();
+            if (botCon != null) botCon.OnMoveStop(enabled);
+        }
+    }
+
+    public void RegisterPlayer(GameObject p, int index)
+    {
+        // 初期化
+        isRespawning[index] = false;
+
+        Rigidbody rb = p.GetComponent<Rigidbody>();
+        var pc = p.GetComponent<PlayerInputController>();
+        var bc = p.GetComponent<BOTController>();
+        var item = p.GetComponent<PlayerItemEffect>();
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        // 新しいシーンの初期スポーン位置へ配置
+        if (gm.SpawnPoint != null && index < gm.SpawnPoint.Length && gm.SpawnPoint[index] != null)
+        {
+            p.transform.position = gm.SpawnPoint[index].position;
+        }
+
+        // アニメーションやプレイヤー独自のステートを完全に初期化する
+        var pController = p.GetComponent<PlayerInputController>();
+        if (pController != null) pController.ResetPlayer();
+        var bController = p.GetComponent<BOTController>();
+        if (bController != null) bController.ResetBot();
+
+
+        // サドンデスモードの時の参加・不参加の切り分け
+        bool isQualified = true;
+        if (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath)
+        {
+            if (!GameManager_M._qualifiedIndices.Contains(index))
+            {
+                isQualified = false;
+            }
+        }
+
+        if (isQualified)
+        {
+            if (pc != null)
+            {
+                pc.SetVisible(true);
+                pc.ResetPlayer();
+            }
+            if (bc != null)
+            {
+                bc.SetVisible(true);
+                bc.ResetBot();
+            }
+            if (item != null)
+            {
+                item.Inited();
+            }
+            ItemUIManager.Instance.HideAll();
+
+            if (rb != null) rb.isKinematic = false;
+
+            if (!activePlayers.Contains(p)) activePlayers.Add(p);
+
+            // 参加プレイヤーを目覚めさせた「その瞬間」に、即座に操作・AIをロック
+            PlayerInputController controller = p.GetComponent<PlayerInputController>();
+            if (controller != null) controller.OnMoveStop(false); // 操作禁止
+            BOTController botCon = p.GetComponent<BOTController>();
+            if (botCon != null) botCon.OnMoveStop(false); // BOTの停止
+
+            // サドンデス専用のパワーアップ処理
+            if (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath && gm._currentMode is SuddenDeathMode suddenMode)
+            {
+                suddenMode.PowerUpSinglePlayer(p);
+            }
+        }
+        else
+        {
+            if (pc != null)
+            {
+                pc.SetVisible(false);
+                pc.ResetPlayer();
+            }
+            if (bc != null)
+            {
+                bc.SetVisible(false);
+                bc.ResetBot();
+            }
+            if (item != null)
+            {
+                item.Inited();
+            }
+            ItemUIManager.Instance.HideAll();
+
+            if (activePlayers.Contains(p)) activePlayers.Remove(p);
+        }
+
+        // オブジェクトの状態（参加・不参加）が確定した「後」にUIを初期化する
+        if (PlayerUIManager.Instance != null)
+        {
+            PlayerUIManager.Instance.InitializePlayerUI(GameManager_M.playerWins.Length, gm.CurrentModeState == GameManager_M.Mode.ScoreMode);
+
+            if (!isQualified)
+            {
+                PlayerUIManager.Instance.SetPlayerDead(index);
+            }
+            else
+            {
+                PlayerUIManager.Instance.ResetPlayerStatus(index);
+            }
+        }
+    }
+
+    //Player死亡判定
+    public void CheckPlayersFalling()
+    {
+        if (gm.CurrentModeState == GameManager_M.Mode.GameOver || gm.isRoundEnding) return;
+
+        // 現在生きているプレイヤーのIDを記録
+        List<int> currentLiving = new List<int>();
+        foreach (var p in activePlayers)
+        {
+            if (p != null && p.activeInHierarchy)
+            {
+                var h = p.GetComponent<PlayerHealth>();
+                // もしPlayerHealthがなくても、ループのインデックスや別の方法でIDを補う
+                int id = (h != null) ? h.playerIndex : activePlayers.IndexOf(p);
+                currentLiving.Add(id);
+            }
+        }
+        if (currentLiving.Count > 0) LastActiveIndices = new List<int>(currentLiving);
+
+        List<GameObject> playersToEliminate = new List<GameObject>();
+
+        for (int i = activePlayers.Count - 1; i >= 0; i--)
+        {
+            GameObject player = activePlayers[i];
+            if (player == null || !player.activeInHierarchy) continue;
+
+            var health = player.GetComponent<PlayerHealth>();
+            int pIndex = (health != null) ? health.playerIndex : i;
+
+            if (pIndex >= 0 && pIndex < isRespawning.Length && isRespawning[pIndex]) continue;
+
+            // 死亡高度またはステージ外の判定
+            bool isFallen = player.transform.position.y < gm.deathYCoordinate ||
+                             player.transform.position.y > gm.upperDeathYCoordinate ||
+                             Mathf.Abs(player.transform.position.x) > gm.deathXLimit ||
+                             Mathf.Abs(player.transform.position.z) > gm.deathZLimit;
+
+            if (isFallen)
+            {
+                if (pIndex >= 0 && pIndex < isRespawning.Length) isRespawning[pIndex] = true;
+
+                var scoreHandler = player.GetComponent<PlayerScoreHandler>();
+                if (scoreHandler != null) scoreHandler.HandleDeath();
+
+                if (SoundManager.Instance != null) SoundManager.Instance.PlaySE(SoundManager.Instance.groundBreakSE);
+                if (PlayerUIManager.Instance != null) PlayerUIManager.Instance.SetPlayerDead(pIndex);
+
+                if (gm.CurrentModeState == GameManager_M.Mode.ScoreMode)
+                {
+                    gm.StartCoroutine(RespawnPlayer(player, pIndex));
+                }
+                else
+                {
+                    playersToEliminate.Add(player);
+                }
+            }
+        }
+
+        // 脱落したプレイヤー（BOT含む）の処理
+        foreach (var p in playersToEliminate)
+        {
+            // コルーチン停止
+            MonoBehaviour[] components = p.GetComponents<MonoBehaviour>();
+            foreach (var comp in components)
+            {
+                if (comp != null) comp.StopAllCoroutines();
+            }
+
+            // 子オブジェクトをすべて非表示
+            var pc = p.GetComponent<PlayerInputController>();
+            if (pc != null)
+            {
+                pc.SetVisible(false);
+                pc.ResetPlayer();
+            }
+            var bc = p.GetComponent<BOTController>();
+            if (bc != null)
+            {
+                bc.SetVisible(false);
+                bc.ResetBot();
+            }
+            var item = p.GetComponent<PlayerItemEffect>();
+            if (item != null)
+            {
+                item.Inited();
+            }
+            ItemUIManager.Instance.HideAll();
+
+            gm.OnPlayerEliminated(p);
+        }
+    }
+
+    //リスポーン処理
+    private IEnumerator RespawnPlayer(GameObject player, int playerIndex)
+    {
+        // 子オブジェクトをすべて非表示
+        var pc = player.GetComponent<PlayerInputController>();
+        if (pc != null)
+        {
+            pc.SetVisible(false);
+            pc.ResetPlayer();
+        }
+        var bc = player.GetComponent<BOTController>();
+        if (bc != null)
+        {
+            bc.SetVisible(false);
+            bc.ResetBot();
+        }
+        var item = player.GetComponent<PlayerItemEffect>();
+        if (item != null)
+        {
+            item.Inited();
+        }
+        ItemUIManager.Instance.HideAll();
+
+        Rigidbody rb = player.GetComponent<Rigidbody>();
+
+        yield return new WaitForSeconds(gm.Spawntime);
+
+        Vector3 spawnPosition = Vector3.zero;
+        if (gm.SpawnPoint != null && gm.SpawnPoint.Length > 0)
+        {
+            int targetIndex = (playerIndex < gm.SpawnPoint.Length) ? playerIndex : 0;
+            spawnPosition = gm.SpawnPoint[targetIndex].position;
+        }
+
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        player.transform.position = spawnPosition;
+        // 子オブジェクトをすべて表示
+        if (pc != null)
+        {
+            pc.SetVisible(true);
+            pc.ResetPlayer();
+        }
+        if (bc != null)
+        {
+            bc.SetVisible(true);
+            bc.ResetBot();
+        }
+        if (item != null)
+        {
+            item.Inited();
+        }
+        ItemUIManager.Instance.HideAll();
+
+        // 【削除済】以前ここにあった gm.ScoreModule.OnPlayerRespawn(...) は削除しました
+
+        var pController = player.GetComponent<PlayerInputController>();
+        if (pController != null) pController.ResetPlayer();
+        var bController = player.GetComponent<BOTController>();
+        if (bController != null) bController.ResetBot();
+
+        if (PlayerUIManager.Instance != null) PlayerUIManager.Instance.ResetPlayerStatus(playerIndex);
+
+        yield return new WaitForFixedUpdate();
+
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        isRespawning[playerIndex] = false;
+    }
+
+    // アクティブなプレイヤーだけを抽出して返す
+    public List<GameObject> GetActivePlayers()
+    {
+        List<GameObject> living = new List<GameObject>();
+        foreach (var p in activePlayers)
+        {
+            if (p != null && p.transform.GetChild(0).gameObject.activeSelf)
+            {
+                living.Add(p);
+            }
+        }
+        return living;
+    }
+
+    public int GetActivePlayersCount()
+    {
+        int count = 0;
+        foreach (var p in activePlayers)
+        {
+            if (p != null && p.activeInHierarchy) count++;
+        }
+        return count;
+    }
+
+    //生存・死亡問わず、このシーンにいる全員のIDを返す（サドンデス用）
+    public List<int> GetAllPlayerIndices()
+    {
+        List<int> indices = new List<int>();
+        foreach (var p in activePlayers)
+        {
+            if (p != null)
+            {
+                var h = p.GetComponent<PlayerHealth>();
+                if (h != null) indices.Add(h.playerIndex);
+            }
+        }
+        return indices;
+    }
+}
