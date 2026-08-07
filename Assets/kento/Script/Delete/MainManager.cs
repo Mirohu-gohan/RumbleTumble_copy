@@ -1,9 +1,6 @@
 ﻿using System.Collections;
-using Unity.Entities.UniversalDelegates;
-using Unity.VisualScripting.Dependencies.NCalc;
-using UnityEditor;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -20,6 +17,7 @@ public class MainManager : MonoBehaviour
     private GameObject joinobj;
     int j = 0;
 
+    [SerializeField] List<GameObject> pList;
 
     IEnumerator Start()
     {
@@ -56,6 +54,10 @@ public class MainManager : MonoBehaviour
             botIDimage.sprite = playerIDs[j];
             j++;
         }
+
+        pList = new List<GameObject>(
+            GameManager_M.Instance.PlayerState.GetActivePlayers()
+        );
     }
 
     void Awake()
@@ -74,6 +76,7 @@ public class MainManager : MonoBehaviour
             players[j].transform.rotation =
                 pos[j].rotation;
         }
+
     }
 
     public void OnReset()

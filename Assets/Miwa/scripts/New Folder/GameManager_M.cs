@@ -185,7 +185,7 @@ public class GameManager_M : MonoBehaviour
         yield return StartCoroutine(faido.Faide(2f, true));
 
         // ラウンド切り替え
-        
+
         yield return new WaitForSecondsRealtime(1f);
         NextRound();
 
