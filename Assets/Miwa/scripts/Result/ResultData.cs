@@ -17,6 +17,18 @@ public static class ResultData
     // スコアモード判定
     public static bool IsScoreMode = false;
 
+    public static bool[] IsBot = new bool[4];
+
+    public static void SetPlayerType(int playerIndex, bool isBot)
+    {
+        if (playerIndex < 0 || playerIndex >= IsBot.Length)
+            return;
+
+        IsBot[playerIndex] = isBot;
+    }
+
+    //PlayerかBOTかを判定
+
     public static void Save()
     {
         CurrentRound = GameManager_M.CurrentRound;
@@ -30,18 +42,18 @@ public static class ResultData
 
         PlayerScores =
             (int[])GameManager_M.currentScores.Clone();
+
     }
 
     public static void Reset()
     {
         WinnerIndex = -1;
-
         CurrentRound = 1;
-
         IsScoreMode = false;
 
         PlayerWins = new int[4];
-
         PlayerScores = new int[4];
+
+        IsBot = new bool[4];
     }
 }

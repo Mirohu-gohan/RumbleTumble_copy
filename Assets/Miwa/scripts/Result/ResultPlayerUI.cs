@@ -13,6 +13,4 @@ public class ResultPlayerUI
 
     [Header("スコアText")]
     public TMP_Text scoreText;
-    public TMP_Text batuText;
-    public Image scoreStar;
 }
