@@ -16,7 +16,7 @@ public class ItemSpawn : MonoBehaviour
 
     void Start()
     {
-        timer = 3f;
+        timer = 5f;
     }
 
     // Update is called once per frame

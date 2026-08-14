@@ -1,26 +1,58 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
+using UnityEngine.InputSystem;
 
 public class Result : MonoBehaviour
 {
     private const int PlayerCount = 4;
 
-    [Header("3D Player")]
-    [SerializeField] private GameObject winPlayer;
-    [SerializeField] private GameObject[] losePlayers = new GameObject[3];
+    [Header("表示用のPrefab")]
+    [SerializeField] private GameObject playerPrefab;
+
+    [SerializeField] private GameObject botPrefab;
+
+    [Header("生成位置")]
+    [SerializeField] private Transform winPlayerSpawnPoint;
+
+    [SerializeField] private Transform[] losePlayerSpawnPoints =
+        new Transform[3];
+
 
     [Tooltip("0=赤、1=青、2=緑、3=黄")]
     [SerializeField]
     private Material[] playerMaterials =
         new Material[PlayerCount];
 
-    [Header("UI")]
+    [Header("勝者UI")]
+    [SerializeField] private ResultPlayerUI winnerUI;
+
+    [Header("敗者UI")]
+    [SerializeField]
+    private ResultPlayerUI[] loserUIs =
+        new ResultPlayerUI[3];
+
+    [Header("星画像")]
+    [SerializeField] private Sprite bigYellowStarSprite;
+    [SerializeField] private Sprite bigGrayStarSprite;
+
+    [SerializeField] private Sprite smallYellowStarSprite;
+    [SerializeField] private Sprite smallGrayStarSprite;
+
+    [Header("基本表示")]
     [SerializeField] private Text winnerText;
     [SerializeField] private Text modeText;
 
-    [SerializeField] private Text[] playerWinTexts;
-    [SerializeField] private Text[] playerScoreTexts;
+    [Header("プレイヤー番号画像")]
+    [Tooltip("0=Big1P、1=Big2P、2=Big3P、3=Big4P")]
+    [SerializeField] private Sprite[] bigPlayerSprites = new Sprite[4];
+
+    [Tooltip("0=Small1P、1=Small2P、2=Small3P、3=Small4P")]
+    [SerializeField] private Sprite[] smallPlayerSprites = new Sprite[4];
+
+    [Header("リザルトアニメーション")]
+    [SerializeField] private Animator resultAnimator;
 
     private void Start()
     {
@@ -28,54 +60,128 @@ public class Result : MonoBehaviour
         AudioListener.pause = false;
 
         SetupPlayers();
-        SetupTexts();
+        SetupResultUI();
+
+        if (resultAnimator != null)
+        {
+            resultAnimator.SetBool(
+                "IsScoreMode",
+                ResultData.IsScoreMode
+            );
+        }
     }
+
+    private GameObject SpawnResultPlayer(
+    int playerIndex,
+    Transform spawnPoint)
+    {
+        if (spawnPoint == null)
+            return null;
+
+        bool isBot =
+            ResultData.IsBot[playerIndex];
+
+        GameObject prefab =
+            isBot ? botPrefab : playerPrefab;
+
+        if (prefab == null)
+            return null;
+
+        Debug.Log(
+            $"{playerIndex + 1}P生成 / " +
+            $"BOT={isBot} / " +
+            $"Prefab={prefab.name} / " +
+            $"Spawn={spawnPoint.name} / " +
+            $"Position={spawnPoint.position}"
+        );
+
+        GameObject spawnedPlayer =
+            Instantiate(
+                prefab,
+                spawnPoint.position,
+                spawnPoint.rotation);
+
+        SetPlayerColor(
+            spawnedPlayer,
+            playerIndex);
+
+        StopResultPlayer(
+            spawnedPlayer);
+
+        return spawnedPlayer;
+    }
+
+
+    private void StopResultPlayer(GameObject playerObject)
+    {
+        if (playerObject==null)  return;
+
+        PlayerInputController playerController = playerObject.GetComponent<PlayerInputController>();
+
+        if (playerController != null)
+        {
+            playerController.OnMoveStop(false);
+            playerController.ForceResetState();
+            playerController.enabled = false;
+        }
+
+
+        BOTController botController = playerObject.GetComponent<BOTController>();
+
+        if (botController != null)
+        {
+            botController.OnMoveStop(false);
+            botController.enabled = false;
+        }
+
+
+        Rigidbody rb=playerObject.GetComponent<Rigidbody>();
+
+        if(rb !=null)
+        {
+            rb.linearVelocity=Vector3.zero;
+            rb.angularVelocity=Vector3.zero;
+        }
+
+    }
+
+
 
     private void SetupPlayers()
     {
-        if (ResultData.WinnerIndex < 0 ||
-            ResultData.WinnerIndex >= PlayerCount)
+        int winnerIndex =
+            ResultData.WinnerIndex;
+
+        if (winnerIndex < 0 ||
+            winnerIndex >= PlayerCount)
         {
             return;
         }
 
-        SetPlayerColor(
-            winPlayer,
-            ResultData.WinnerIndex);
+        // 勝者を生成
+        SpawnResultPlayer(
+            winnerIndex,
+            winPlayerSpawnPoint);
 
-        SetupLosePlayers();
-    }
-
-    private void SetupLosePlayers()
-    {
-        int loseSlotIndex = 0;
+        // 敗者3人を生成
+        int loserSlotIndex = 0;
 
         for (int playerIndex = 0;
              playerIndex < PlayerCount;
              playerIndex++)
         {
-            if (playerIndex == ResultData.WinnerIndex)
-            {
+            // 勝者は飛ばす
+            if (playerIndex == winnerIndex)
                 continue;
-            }
 
-            if (loseSlotIndex >= losePlayers.Length)
-            {
+            if (loserSlotIndex >= losePlayerSpawnPoints.Length)
                 break;
-            }
 
-            GameObject losePlayer =
-                losePlayers[loseSlotIndex];
+            SpawnResultPlayer(
+                playerIndex,
+                losePlayerSpawnPoints[loserSlotIndex]);
 
-            // まだ配置されていない枠は無視
-            if (losePlayer != null)
-            {
-                SetPlayerColor(
-                    losePlayer,
-                    playerIndex);
-            }
-
-            loseSlotIndex++;
+            loserSlotIndex++;
         }
     }
 
@@ -122,45 +228,120 @@ public class Result : MonoBehaviour
         bodyRenderer.material = material;
     }
 
-    private void SetupTexts()
+
+    private void SetupPlayerUI(
+    ResultPlayerUI ui,
+    int playerIndex,
+    bool isWinner)
     {
-        if (winnerText != null)
+        if (ui == null)
         {
-            winnerText.text =
-                $"{ResultData.WinnerIndex + 1}P";
+            return;
         }
 
-        if (modeText != null)
+        if (ui.playerNumberImage != null)
         {
-            modeText.text =
-                ResultData.IsScoreMode
-                    ? "SCORE MODE"
-                    : "SURVIVAL";
+            Sprite[] targetSprites =
+                isWinner ? bigPlayerSprites : smallPlayerSprites;
+
+            if (playerIndex >= 0 &&
+                playerIndex < targetSprites.Length &&
+                targetSprites[playerIndex] != null)
+            {
+                ui.playerNumberImage.sprite =
+                    targetSprites[playerIndex];
+            }
         }
 
-        for (int i = 0; i < PlayerCount; i++)
+        if (ResultData.IsScoreMode)
         {
-            if (playerWinTexts != null &&
-                i < playerWinTexts.Length &&
-                playerWinTexts[i] != null)
-            {
-                playerWinTexts[i].text =
-                    $"★ × {ResultData.PlayerWins[i]}";
+            SetupScoreModeUI(ui, playerIndex);
+        }
+        else
+        {
+            SetupSurvivalUI(ui, playerIndex, isWinner);
+        }
+    }
 
-                playerWinTexts[i].gameObject.SetActive(
-                    !ResultData.IsScoreMode);
+    private void SetupSurvivalUI(
+    ResultPlayerUI ui,
+    int playerIndex,
+    bool isWinner)
+    {
+        int winCount = ResultData.PlayerWins[playerIndex];
+
+        Sprite yellowSprite =
+            isWinner
+                ? bigYellowStarSprite
+                : smallYellowStarSprite;
+
+        Sprite graySprite =
+            isWinner
+                ? bigGrayStarSprite
+                : smallGrayStarSprite;
+
+        for (int i = 0; i < ui.survivalStars.Length; i++)
+        {
+            Image starImage = ui.survivalStars[i];
+
+            if (starImage == null)
+                continue;
+
+            bool isAcquired = i < winCount;
+
+            starImage.sprite =
+                isAcquired
+                    ? yellowSprite
+                    : graySprite;
+        }
+    }
+
+
+    private void SetupScoreModeUI(
+    ResultPlayerUI ui,
+    int playerIndex)
+    {
+        int score = ResultData.PlayerScores[playerIndex];
+
+        if (ui.scoreText != null)
+        {
+            ui.scoreText.text = score.ToString();
+        }
+    }
+
+
+
+    private void SetupResultUI()
+    {
+        int winnerIndex = ResultData.WinnerIndex;
+
+        SetupPlayerUI(
+            winnerUI,
+            winnerIndex,
+            true);
+
+        int loserSlotIndex = 0;
+
+        for (int playerIndex = 0;
+             playerIndex < PlayerCount;
+             playerIndex++)
+        {
+            if (playerIndex == winnerIndex)
+            {
+                continue;
             }
 
-            if (playerScoreTexts != null &&
-                i < playerScoreTexts.Length &&
-                playerScoreTexts[i] != null)
+            if (loserSlotIndex >= loserUIs.Length)
             {
-                playerScoreTexts[i].text =
-                    $"× {ResultData.PlayerScores[i]}";
-
-                playerScoreTexts[i].gameObject.SetActive(
-                    ResultData.IsScoreMode);
+                break;
             }
+
+            SetupPlayerUI(
+                loserUIs[loserSlotIndex],
+                playerIndex,
+                false);
+
+            loserSlotIndex++;
         }
     }
 

@@ -316,6 +316,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6121219416777617171, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5938497499136133850}
+    - targetCorrespondingSourceObject: {fileID: 6121219416777617171, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4332497688447103719}
   m_SourcePrefab: {fileID: 100100000, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
 --- !u!4 &3738717328004607779 stripped
 Transform:
@@ -362,6 +365,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 4
+--- !u!114 &4332497688447103719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6961120559114643419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b359a94658e8f641a4f8f189171ab98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::damageMat
+  materials:
+  - {fileID: 2100000, guid: da11f1d1057185847ad8d3fc5550d090, type: 2}
+  - {fileID: 2100000, guid: aff4640259ebb5b4590775e30b8c590f, type: 2}
+  - {fileID: 2100000, guid: eff5a64ed1e5ee144ae643043444d0bd, type: 2}
+  - {fileID: 2100000, guid: b150a97fda32e5b4fb8cd79c85bae6a6, type: 2}
 --- !u!1001 &4893741127970212666
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -449,6 +469,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5745556916277085906, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8178608293298800422}
+    - targetCorrespondingSourceObject: {fileID: 5745556916277085906, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6304037538136434589}
   m_SourcePrefab: {fileID: 100100000, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
 --- !u!1 &889001546436464104 stripped
 GameObject:
@@ -490,6 +513,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 4
+--- !u!114 &6304037538136434589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889001546436464104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b359a94658e8f641a4f8f189171ab98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::damageMat
+  materials:
+  - {fileID: 2100000, guid: da11f1d1057185847ad8d3fc5550d090, type: 2}
+  - {fileID: 2100000, guid: aff4640259ebb5b4590775e30b8c590f, type: 2}
+  - {fileID: 2100000, guid: eff5a64ed1e5ee144ae643043444d0bd, type: 2}
+  - {fileID: 2100000, guid: b150a97fda32e5b4fb8cd79c85bae6a6, type: 2}
 --- !u!4 &4927139056101305553 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
@@ -582,6 +622,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7612500599777965640, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4354709268971039955}
+    - targetCorrespondingSourceObject: {fileID: -7612500599777965640, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3060495718288367361}
   m_SourcePrefab: {fileID: 100100000, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
 --- !u!4 &4756531482921542153 stripped
 Transform:
@@ -628,6 +671,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 4
+--- !u!114 &3060495718288367361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6040125733600496730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b359a94658e8f641a4f8f189171ab98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::damageMat
+  materials:
+  - {fileID: 2100000, guid: da11f1d1057185847ad8d3fc5550d090, type: 2}
+  - {fileID: 2100000, guid: aff4640259ebb5b4590775e30b8c590f, type: 2}
+  - {fileID: 2100000, guid: eff5a64ed1e5ee144ae643043444d0bd, type: 2}
+  - {fileID: 2100000, guid: b150a97fda32e5b4fb8cd79c85bae6a6, type: 2}
 --- !u!1001 &5715817132764770634
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -840,6 +900,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -4134476519970051958, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1073297650625853980}
+    - targetCorrespondingSourceObject: {fileID: -4134476519970051958, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6406477988139724697}
   m_SourcePrefab: {fileID: 100100000, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
 --- !u!1 &3404367462531160636 stripped
 GameObject:
@@ -881,6 +944,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 4
+--- !u!114 &6406477988139724697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404367462531160636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b359a94658e8f641a4f8f189171ab98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::damageMat
+  materials:
+  - {fileID: 2100000, guid: da11f1d1057185847ad8d3fc5550d090, type: 2}
+  - {fileID: 2100000, guid: aff4640259ebb5b4590775e30b8c590f, type: 2}
+  - {fileID: 2100000, guid: eff5a64ed1e5ee144ae643043444d0bd, type: 2}
+  - {fileID: 2100000, guid: b150a97fda32e5b4fb8cd79c85bae6a6, type: 2}
 --- !u!4 &7938549631365010781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
@@ -973,6 +1053,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7930437464689409330, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6967914237430298623}
+    - targetCorrespondingSourceObject: {fileID: 7930437464689409330, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8460839579247204438}
   m_SourcePrefab: {fileID: 100100000, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}
 --- !u!1 &2078360177725201303 stripped
 GameObject:
@@ -1014,6 +1097,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 4
+--- !u!114 &8460839579247204438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078360177725201303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b359a94658e8f641a4f8f189171ab98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::damageMat
+  materials:
+  - {fileID: 2100000, guid: da11f1d1057185847ad8d3fc5550d090, type: 2}
+  - {fileID: 2100000, guid: aff4640259ebb5b4590775e30b8c590f, type: 2}
+  - {fileID: 2100000, guid: eff5a64ed1e5ee144ae643043444d0bd, type: 2}
+  - {fileID: 2100000, guid: b150a97fda32e5b4fb8cd79c85bae6a6, type: 2}
 --- !u!4 &8454376043097047374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 77dcc2b656b064248a4e72facf4c35db, type: 3}

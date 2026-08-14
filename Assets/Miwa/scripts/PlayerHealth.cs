@@ -17,12 +17,19 @@ public class PlayerHealth : MonoBehaviour
 
     public void OnStart(GameObject obj, int id)
     {
-        playerObj = obj;    
+        playerObj = obj;
         playerIndex = id;
+
         if (GameManager_M.Instance != null)
         {
             GameManager_M.Instance.RegisterPlayer(playerObj, playerIndex);
         }
+
+        bool isBot =
+            bot != null ||
+            GetComponent<BOTController>() != null;
+
+        ResultData.SetPlayerType(playerIndex, isBot);
     }
 
     public void OnFallOut()

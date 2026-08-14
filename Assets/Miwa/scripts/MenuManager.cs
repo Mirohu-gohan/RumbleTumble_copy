@@ -61,7 +61,7 @@ public class MenuManager : MonoBehaviour
             switch (modes[currentSelection])
             {
                 case GameManager_M.Mode.Survival:
-                    modeNameText.text = "SURVIVAL";
+                    modeNameText.text = "Survival";
                     break;
                 case GameManager_M.Mode.ScoreMode:
                     modeNameText.text = "SCORE ATTACK";

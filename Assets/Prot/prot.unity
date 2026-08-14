@@ -2801,7 +2801,7 @@ MonoBehaviour:
   resultTextUI: {fileID: 336690448}
   winnerNameTextUI: {fileID: 1321868049}
   suddenDeathUI: {fileID: 1375399080}
-  survivalTimeLimit: 20
+  survivalTimeLimit: 5
   deathYCoordinate: -10
   upperDeathYCoordinate: 20
   deathXLimit: 25
@@ -2817,6 +2817,7 @@ MonoBehaviour:
   Spawntime: 3
   scoreItemPrefab: {fileID: 333196038768707281, guid: aeeebcb941f7666439db8db8fb7e2eb8, type: 3}
   dropAmountPerDeath: 1
+  faido: {fileID: 1991446425}
   CurrentModeState: 1
   suddenDeathKnockbackMultiplier: 10
   currentKnockbackMultiplier: 5
@@ -3854,6 +3855,11 @@ MonoBehaviour:
   - {fileID: 1153352480}
   - {fileID: 1756519972}
   timeUpPanel: {fileID: 198276233}
+  playerIDs:
+  - {fileID: 21300000, guid: cc762b13229f7474887961d4984cf69b, type: 3}
+  - {fileID: 21300000, guid: c8890377a71cd974884f330026031f62, type: 3}
+  - {fileID: 21300000, guid: b44a97de1a702fc488e17a164d19b039, type: 3}
+  - {fileID: 21300000, guid: 9e3bcd59df529a444aac0338474a29a4, type: 3}
 --- !u!114 &547826644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4459,6 +4465,7 @@ GameObject:
   - component: {fileID: 841892795}
   - component: {fileID: 841892794}
   - component: {fileID: 841892793}
+  - component: {fileID: 841892796}
   m_Layer: 7
   m_Name: Roundtext
   m_TagString: Untagged
@@ -4479,7 +4486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 0.96286774, b: 0.6949685, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4527,6 +4534,21 @@ RectTransform:
   m_AnchoredPosition: {x: -856.5, y: 482.4}
   m_SizeDelta: {x: 168.1, y: 60.26}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &841892796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 841892792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.34591186, g: 0.34591186, b: 0.34591186, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!114 &846521822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5566,6 +5588,7 @@ GameObject:
   - component: {fileID: 1064052067}
   - component: {fileID: 1064052068}
   - component: {fileID: 1064052069}
+  - component: {fileID: 1064052070}
   m_Layer: 7
   m_Name: Timetext
   m_TagString: Untagged
@@ -5613,7 +5636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.1591897, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5634,6 +5657,21 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
+--- !u!114 &1064052070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064052066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.34509805, g: 0.34509805, b: 0.34509805, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!114 &1068546775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5685,6 +5723,7 @@ GameObject:
   - component: {fileID: 1091003104}
   - component: {fileID: 1091003103}
   - component: {fileID: 1091003106}
+  - component: {fileID: 1091003107}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5811,6 +5850,20 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1091003107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091003102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d8b38ee4294124bb241e07f53ba2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShaker
+  defaultDuration: 0.3
+  defaultMagnitude: 0.2
 --- !u!1 &1092058509
 GameObject:
   m_ObjectHideFlags: 0
@@ -6737,6 +6790,7 @@ GameObject:
   - component: {fileID: 1375399083}
   - component: {fileID: 1375399082}
   - component: {fileID: 1375399081}
+  - component: {fileID: 1375399084}
   m_Layer: 7
   m_Name: SuddenDethtext
   m_TagString: Untagged
@@ -6757,7 +6811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.72955966, g: 0, b: 0.08869161, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6805,6 +6859,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -230.70001}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1375399084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375399080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 1, g: 0.63810575, b: 0.3679244, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!114 &1376132310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8491,6 +8560,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1991446422}
   - {fileID: 68217667}
   - {fileID: 363390240}
   m_Father: {fileID: 0}
@@ -10470,6 +10540,94 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   durability: 3
+--- !u!1 &1991446421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1991446422}
+  - component: {fileID: 1991446424}
+  - component: {fileID: 1991446423}
+  - component: {fileID: 1991446425}
+  m_Layer: 0
+  m_Name: Feido
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1991446422
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991446421}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1583362213}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1991446423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991446421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1991446424
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991446421}
+  m_CullTransparentMesh: 1
+--- !u!114 &1991446425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991446421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da194e244537e5543afb4dd41c088b95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &1993654043
 MonoBehaviour:
   m_ObjectHideFlags: 0

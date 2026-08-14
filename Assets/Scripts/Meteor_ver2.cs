@@ -65,6 +65,9 @@ public class Meteor_ver2 : MonoBehaviour
                 moveComponent.enabled = false;
             }
 
+            // カメラを振動させる
+            CameraShaker.Instance.Shake();
+
             // 物理演算を停止
             if (rb != null)
             {

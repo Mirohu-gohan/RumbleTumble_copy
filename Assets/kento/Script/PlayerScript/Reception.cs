@@ -139,12 +139,14 @@ public class Reception : MonoBehaviour,Initalize
         hit.Stop();
         col.enabled = false;
         rb.useGravity = false;
+        //gameObject.tag = "Untagged";
         knock.Play();
         
         yield return new WaitForSeconds(StunInvincibleTime);
 
         rb.useGravity = true;
         col.enabled = true;
+        //gameObject.tag = "Player";
         knock.Stop();
         stateManager.SetState(State.None);
         isHit = false;

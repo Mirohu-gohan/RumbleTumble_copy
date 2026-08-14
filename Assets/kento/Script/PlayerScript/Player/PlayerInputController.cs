@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Users;
+using UnityEngine.UI;
 using UnityEngine.Windows;
 
 public class PlayerInputController : MonoBehaviour
@@ -23,6 +24,7 @@ public class PlayerInputController : MonoBehaviour
     Vector2 inputVer;
     public Vector2 InputVeer => inputVer; // 追加
 
+    private Image image;
 
     private PlayerStateManager stateManager;
     private MoveController move;
@@ -38,6 +40,7 @@ public class PlayerInputController : MonoBehaviour
         atack = GetComponent<AtackController>();
         inp = GetComponent<PlayerInput>();
 
+        image = GetComponentInChildren<Image>();
     }
 
 
@@ -46,6 +49,7 @@ public class PlayerInputController : MonoBehaviour
         // このScriptを無効化,有効化
         move.enabled = x;
         atack.enabled = x;
+        image.enabled = !x;
     }
     public void SetVisible(bool visible)
     {
@@ -96,6 +100,8 @@ public class PlayerInputController : MonoBehaviour
 
     public void OnAtatck(InputAction.CallbackContext context)
     {
+        if (atack == null) return;
+
         if (!atack.enabled) return;
         if (context.performed)
         {

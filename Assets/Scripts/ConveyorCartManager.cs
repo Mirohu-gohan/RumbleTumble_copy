@@ -17,6 +17,7 @@ public class ConveyorCartManager : MonoBehaviour
     {
         public string label;
         public GameObject cart;
+        public GameObject rail;
         public GameObject spline;
         public GameObject caution;
     }
@@ -98,6 +99,7 @@ public class ConveyorCartManager : MonoBehaviour
             entry.caution.SetActive(true);
             var decal = entry.caution.GetComponent<DecalProjector>();
             if (decal != null) decal.enabled = true;
+            if (entry.rail != null) entry.rail.SetActive(true);
         }
         Debug.Log($"[CartManager] caution表示: {entry.label} (index={index})");
     }
@@ -107,7 +109,7 @@ public class ConveyorCartManager : MonoBehaviour
         var entry = cartEntries[index];
         if (entry.cart != null) entry.cart.SetActive(true);
         if (entry.spline != null) entry.spline.SetActive(true);
-        Debug.Log($"[CartManager] cart+spline表示: {entry.label} (index={index})");
+        Debug.Log($"[CartManager] cart+rail+spline表示: {entry.label} (index={index})");
     }
 
     void DeactivateAll()
@@ -116,6 +118,7 @@ public class ConveyorCartManager : MonoBehaviour
         {
             var entry = cartEntries[i];
             if (entry.cart != null) entry.cart.SetActive(false);
+            if (entry.rail != null) entry.rail.SetActive(false);
             if (entry.spline != null) entry.spline.SetActive(false);
             if (entry.caution != null)
             {
