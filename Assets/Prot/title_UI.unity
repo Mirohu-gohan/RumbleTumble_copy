@@ -879,7 +879,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1454,7 +1454,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -5210,18 +5210,18 @@ MonoBehaviour:
     parameterName: IsOptionOpen
     isModal: 0
     firstSelectedButton: {fileID: 1620346393}
-  - panelName: Exit
-    panel: {fileID: 777019978}
-    animator: {fileID: 1926648006}
-    parameterName: IsExitOpen
-    isModal: 1
-    firstSelectedButton: {fileID: 386632113}
   - panelName: Credit
     panel: {fileID: 1872790757}
     animator: {fileID: 1926648006}
     parameterName: IsCredit
     isModal: 1
     firstSelectedButton: {fileID: 233905651}
+  - panelName: Exit
+    panel: {fileID: 777019978}
+    animator: {fileID: 1926648006}
+    parameterName: IsExitOpen
+    isModal: 1
+    firstSelectedButton: {fileID: 386632113}
   closeAnimationDuration: 0
   defaultOpenPanelIndex: -1
 --- !u!114 &1926648008

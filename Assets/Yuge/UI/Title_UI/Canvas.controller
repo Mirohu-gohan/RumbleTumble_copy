@@ -350,7 +350,7 @@ AnimatorStateMachine:
     m_Position: {x: 610, y: 470, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 100506466130192604}
-    m_Position: {x: 350, y: 470, z: 0}
+    m_Position: {x: 320, y: 470, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -6051014179691625308}
     m_Position: {x: 890, y: 250, z: 0}
@@ -496,7 +496,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: IsOptionOpen
+    m_ConditionEvent: IsExitOpen
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 100506466130192604}
