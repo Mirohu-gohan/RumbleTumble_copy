@@ -505,7 +505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4618910729399227743, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Sprite
@@ -609,7 +609,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8842455789207255784, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

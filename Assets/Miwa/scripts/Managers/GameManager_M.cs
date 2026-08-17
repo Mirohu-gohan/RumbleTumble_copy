@@ -365,6 +365,7 @@ public class GameManager_M : MonoBehaviour
 
     public void BackToJoinScene(string s)
     {
+        Debug.Log("シーン移動");
         if (PlayerDataHolder.Instance != null)
         {
             if (PlayerDataHolder.Instance.players != null)

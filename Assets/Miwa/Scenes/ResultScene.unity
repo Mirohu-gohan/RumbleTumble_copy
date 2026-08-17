@@ -2543,6 +2543,105 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!1 &1214408158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1214408160}
+  - component: {fileID: 1214408161}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1214408160
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214408158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 968.54614, y: 0.00002, z: 1961.6385}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1214408161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214408158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c3a2a21dc0426e43966284b3ee9737c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Result
+  playerPrefab: {fileID: 3325983717037315972, guid: e2e8f305e75500043b7976a42a867156, type: 3}
+  botPrefab: {fileID: 5365471935600491759, guid: 7759574b8e5acae499ee20b93ea9644a, type: 3}
+  winPlayerSpawnPoint: {fileID: 1192462136}
+  losePlayerSpawnPoints:
+  - {fileID: 1570653297}
+  - {fileID: 413820245}
+  - {fileID: 211519955}
+  playerMaterials:
+  - {fileID: 2100000, guid: 0ef9ebf2bd544224fbb1cb61454edc4e, type: 2}
+  - {fileID: 2100000, guid: e06a347d936761d41967fc92cc124a13, type: 2}
+  - {fileID: 2100000, guid: 00bfb836fb982004e964982f426a2175, type: 2}
+  - {fileID: 2100000, guid: 0e50549c07b2e604591b767e8b5cca7a, type: 2}
+  winnerUI:
+    playerNumberImage: {fileID: 2003189438}
+    survivalStars:
+    - {fileID: 2069757869}
+    - {fileID: 1069817382}
+    - {fileID: 1569534748}
+    scoreText: {fileID: 483475195}
+  loserUIs:
+  - playerNumberImage: {fileID: 930216561}
+    survivalStars:
+    - {fileID: 685263300}
+    - {fileID: 1620123972}
+    - {fileID: 1257066945}
+    scoreText: {fileID: 2068876846}
+  - playerNumberImage: {fileID: 1577274334}
+    survivalStars:
+    - {fileID: 191608025}
+    - {fileID: 443178361}
+    - {fileID: 2028623761}
+    scoreText: {fileID: 336452010}
+  - playerNumberImage: {fileID: 2118360324}
+    survivalStars:
+    - {fileID: 828248872}
+    - {fileID: 855921289}
+    - {fileID: 299792260}
+    scoreText: {fileID: 830956171}
+  bigYellowStarSprite: {fileID: 21300000, guid: 6aae038a7303b86428d6b8f5f2a3326b, type: 3}
+  bigGrayStarSprite: {fileID: 21300000, guid: 5060fe2c0c05c804e99c6e7fbb5e7e45, type: 3}
+  smallYellowStarSprite: {fileID: 21300000, guid: 1a24e91448c3ec141b776abdb5a5290d, type: 3}
+  smallGrayStarSprite: {fileID: 21300000, guid: 0ab697c607b52cb47b2ea01f85e51ec3, type: 3}
+  winnerText: {fileID: 0}
+  modeText: {fileID: 0}
+  bigPlayerSprites:
+  - {fileID: 21300000, guid: bb4b3a4c3ffd6774390cd555728889da, type: 3}
+  - {fileID: 21300000, guid: cec7daad58d0b9941a76d58c7ceb0c69, type: 3}
+  - {fileID: 21300000, guid: 25aadce1aa6345d4cb5224ec7b05f08d, type: 3}
+  - {fileID: 21300000, guid: 8cf4258ff5ef26448959e8309bc38723, type: 3}
+  smallPlayerSprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  resultAnimator: {fileID: 832995283}
 --- !u!1 &1257066943
 GameObject:
   m_ObjectHideFlags: 0
@@ -2701,10 +2800,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: 7aec95ec35374bf45b079381a91fecf8, type: 3}
-        m_TargetAssemblyTypeName: UnityEditor.MonoScript, UnityEditor.CoreModule
-        m_MethodName: set_name
-        m_Mode: 5
+      - m_Target: {fileID: 1214408161}
+        m_TargetAssemblyTypeName: Result, Assembly-CSharp
+        m_MethodName: BackTitle
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2734,7 +2833,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: c11bfeaa153d37943b21f216723adb50, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4397,15 +4496,16 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 1394652861}
   - {fileID: 832995282}
   - {fileID: 952325988}
   - {fileID: 439029843}
   - {fileID: 1797914298}
   - {fileID: 1882243807}
   - {fileID: 742185465}
-  - {fileID: 1394652861}
   - {fileID: 1992211918}
   - {fileID: 1192462136}
   - {fileID: 1570653297}
   - {fileID: 413820245}
   - {fileID: 211519955}
+  - {fileID: 1214408160}
