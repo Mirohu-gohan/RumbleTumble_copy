@@ -2792,7 +2792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   useDebugMode: 1
-  debugGameMode: 2
+  debugGameMode: 0
   scoreModeTimeLimit: 40
   timerTextUI: {fileID: 1064052069}
   resultCanvas: {fileID: 198276233}
@@ -2801,7 +2801,7 @@ MonoBehaviour:
   resultTextUI: {fileID: 336690448}
   winnerNameTextUI: {fileID: 1321868049}
   suddenDeathUI: {fileID: 1375399080}
-  survivalTimeLimit: 5
+  survivalTimeLimit: 20
   deathYCoordinate: -10
   upperDeathYCoordinate: 20
   deathXLimit: 25

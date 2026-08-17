@@ -392,7 +392,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 276638e4cbbd6b54b9d82fbdcfb5d9c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScoreHandler
-  _itemPrefab: {fileID: 6094040380130123712, guid: 94922b95eeadf604f8181ee20f55afde, type: 3}
 --- !u!1001 &2330654097640590715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -585,7 +584,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4618910729399227743, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Sprite
@@ -683,6 +686,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5804540835152385656, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6706901739895452336, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -701,7 +708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8842455789207255784, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

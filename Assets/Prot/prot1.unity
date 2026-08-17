@@ -2887,7 +2887,7 @@ MonoBehaviour:
   - {fileID: 1153352480}
   - {fileID: 1756519972}
   Spawntime: 3
-  scoreItemPrefab: {fileID: 6094040380130123712, guid: 94922b95eeadf604f8181ee20f55afde, type: 3}
+  scoreItemPrefab: {fileID: 333196038768707281, guid: aeeebcb941f7666439db8db8fb7e2eb8, type: 3}
   dropAmountPerDeath: 1
   CurrentModeState: 1
   suddenDeathKnockbackMultiplier: 10
