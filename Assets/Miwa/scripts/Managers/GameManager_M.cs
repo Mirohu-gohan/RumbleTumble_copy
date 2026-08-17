@@ -365,16 +365,29 @@ public class GameManager_M : MonoBehaviour
 
     public void BackToJoinScene(string s)
     {
-        foreach (var player in PlayerDataHolder.Instance.players)
+        if (PlayerDataHolder.Instance != null)
         {
-            if (player == null) continue;
-            Destroy(player);
+            if (PlayerDataHolder.Instance.players != null)
+            {
+                foreach (var player in PlayerDataHolder.Instance.players)
+                {
+                    if (player == null) continue;
+                    Destroy(player);
+                }
+            }
+            PlayerDataHolder.Instance.ClearList();
         }
-        PlayerDataHolder.Instance.ClearList();
+        
         CurrentRound = 1;
         _isSuddenDeathNext = false;
         _qualifiedIndices.Clear();
         System.Array.Clear(playerWins, 0, playerWins.Length);
+        if (join)
+        {
+            join.SetActive(false);
+            Destroy(join);
+            join = null;
+        }
 
         if (SoundManager.Instance != null) SoundManager.Instance.StopBGM();
         Destroy(join);

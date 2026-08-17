@@ -879,7 +879,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1454,7 +1454,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1773,7 +1773,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1926648005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1802,7 +1802,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: dcdc4f4ee845176478b0922054d84b16, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c1c9c7a90eaa498468b79c48a0237d98, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5210,18 +5210,18 @@ MonoBehaviour:
     parameterName: IsOptionOpen
     isModal: 0
     firstSelectedButton: {fileID: 1620346393}
-  - panelName: Exit
-    panel: {fileID: 777019978}
-    animator: {fileID: 1926648006}
-    parameterName: IsExitOpen
-    isModal: 1
-    firstSelectedButton: {fileID: 386632113}
   - panelName: Credit
     panel: {fileID: 1872790757}
     animator: {fileID: 1926648006}
     parameterName: IsCredit
     isModal: 1
     firstSelectedButton: {fileID: 233905651}
+  - panelName: Exit
+    panel: {fileID: 777019978}
+    animator: {fileID: 1926648006}
+    parameterName: IsExitOpen
+    isModal: 1
+    firstSelectedButton: {fileID: 386632113}
   closeAnimationDuration: 0
   defaultOpenPanelIndex: -1
 --- !u!114 &1926648008
