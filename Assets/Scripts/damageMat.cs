@@ -1,8 +1,8 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class damageMat : MonoBehaviour
 {
-    public Material[] materials;  // Inspector‚Åƒ}ƒeƒŠƒAƒ‹‚ğ•À‚×‚é
+    public Material[] materials;  // Inspectorã§ãƒãƒ†ãƒªã‚¢ãƒ«ã‚’ä¸¦ã¹ã‚‹
     int currentIndex = 0;
     Renderer rend;
 
@@ -15,8 +15,8 @@ public class damageMat : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-            NextMaterial();
+       /* if (Input.GetKeyDown(KeyCode.Space))
+            NextMaterial();*/
     }
 
     public void NextMaterial()
