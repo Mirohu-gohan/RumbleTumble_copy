@@ -26,13 +26,13 @@ public class BotController : MonoBehaviour
     private float nextActDuration = 0f;
 
 
-    private Reception1 reception;
+    private Reception reception;
     private Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        reception = GetComponent<Reception1>();
+        reception = GetComponent<Reception>();
         animator = GetComponentInChildren<Animator>();
         SetNextAct();
     }
@@ -99,7 +99,7 @@ public class BotController : MonoBehaviour
 
     private void SetNextAct()
     {
-        if(reception.isHit) {return;}
+        /*if(reception.isH) {return;}
         if (isMove)
         {
             nextActDuration = Random.Range(minWalkTime, maxWalkTime);
@@ -107,7 +107,16 @@ public class BotController : MonoBehaviour
         else
         {
             nextActDuration = Random.Range(minWaitTime, maxWaitTime);
+        }*/
+        /*if(reception.isH) {return;}
+        if (isMove)
+        {
+            nextActDuration = Random.Range(minWalkTime, maxWalkTime);
         }
+        else
+        {
+            nextActDuration = Random.Range(minWaitTime, maxWaitTime);
+        }*/
     }
 
     private void OnDrawGizmos()

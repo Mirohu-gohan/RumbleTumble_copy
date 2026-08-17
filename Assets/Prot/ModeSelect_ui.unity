@@ -221,14 +221,14 @@ RectTransform:
   m_GameObject: {fileID: 115496514}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.87039, y: 0.87039, z: 0.87039}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 149309024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 298, y: 157}
+  m_AnchoredPosition: {x: 319, y: 15}
   m_SizeDelta: {x: 924, y: 534}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &115496516
@@ -653,7 +653,6 @@ GameObject:
   - component: {fileID: 489857550}
   - component: {fileID: 489857549}
   - component: {fileID: 489857548}
-  - component: {fileID: 489857551}
   m_Layer: 5
   m_Name: arroow_mode_BT_L
   m_TagString: Untagged
@@ -786,22 +785,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 489857546}
   m_CullTransparentMesh: 1
---- !u!114 &489857551
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 489857546}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ba55830d089f9044812c0e8e4f8bedc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModeSetting
-  currentMode: 0
-  modeName: {fileID: 850616233}
-  modeDescription: {fileID: 1123813719}
-  Ss: {fileID: 1442148734}
 --- !u!1 &634681496
 GameObject:
   m_ObjectHideFlags: 0
@@ -984,11 +967,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 149309024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -477.99997, y: 236}
-  m_SizeDelta: {x: 343.4294, y: 75.6}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 311, y: 224}
+  m_SizeDelta: {x: 343.42944, y: 75.6}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &850616233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1011,8 +994,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Score
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1036,8 +1019,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55
-  m_fontSizeBase: 55
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1258,11 +1241,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 149309024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -478, y: -161}
-  m_SizeDelta: {x: 343.4294, y: 75.6}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 311, y: -171}
+  m_SizeDelta: {x: 343.42944, y: 75.6}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1007432806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1285,8 +1268,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Score
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: b10256c36315a794194e1ffca74a20ca, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1310,8 +1293,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55
-  m_fontSizeBase: 55
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1395,11 +1378,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 149309024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -478, y: 61}
-  m_SizeDelta: {x: 571.5607, y: 126.3461}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 311, y: 88}
+  m_SizeDelta: {x: 600, y: 146.57}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1123813719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1422,8 +1405,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u30E2\u30FC\u30C9\u306E\u8AAC\u660E\u3092\u8868\u793A\u3057\u307E\u3059\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1447,14 +1430,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32
-  m_fontSizeBase: 32
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -1528,7 +1511,7 @@ RectTransform:
   m_GameObject: {fileID: 1156211542}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.87039, y: 0.87039, z: 0.87039}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 139600488}
@@ -1536,9 +1519,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 298, y: 157}
+  m_AnchoredPosition: {x: 708.06, y: 15}
   m_SizeDelta: {x: 894, y: 504}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1156211545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1602,7 +1585,6 @@ GameObject:
   - component: {fileID: 1239483593}
   - component: {fileID: 1239483592}
   - component: {fileID: 1239483591}
-  - component: {fileID: 1239483594}
   m_Layer: 5
   m_Name: arroow_stage_BT_R
   m_TagString: Untagged
@@ -1735,55 +1717,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1239483589}
   m_CullTransparentMesh: 1
---- !u!114 &1239483594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1239483589}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a367d116261c9b147bf2fbb419bced22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StageSetting
-  Ms: {fileID: 2063500717}
-  stageName: {fileID: 1007432806}
-  stageDescriptionText: {fileID: 1774022389}
-  stagePreviewImage: {fileID: 139600489}
-  Survive_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 0}
-    sceneAsset: {fileID: 102900000, guid: 54edd9f991cfa6643a26cd9342874ee1, type: 3}
-    sceneName: Meteor_ver2
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
-    sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
-    sceneAsset: {fileID: 102900000, guid: cb66b490154eabb4fbe30a7da227dd39, type: 3}
-    sceneName: Gimmick_Landmine
-  Score_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: cce3c8f950ba6834a950035086396984, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 4b0edb3f68d15e84ea2a0f34ed0c0f82, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: e693492463e6adc4cb2c4399110769d9, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 93836e6151469064f98689ea09b35680, type: 3}
-    sceneName: "\u96A0\u3057\u30B3\u30DE\u30F3\u30C9"
-  currentIndex: 0
 --- !u!1 &1271074648
 GameObject:
   m_ObjectHideFlags: 0
@@ -1892,7 +1825,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: -0}
-  m_LocalScale: {x: 0.86237866, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2042,7 +1975,6 @@ GameObject:
   - component: {fileID: 1442148733}
   - component: {fileID: 1442148732}
   - component: {fileID: 1442148731}
-  - component: {fileID: 1442148734}
   m_Layer: 5
   m_Name: arroow_stage_BT_L
   m_TagString: Untagged
@@ -2175,55 +2107,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442148729}
   m_CullTransparentMesh: 1
---- !u!114 &1442148734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442148729}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a367d116261c9b147bf2fbb419bced22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StageSetting
-  Ms: {fileID: 489857551}
-  stageName: {fileID: 1007432806}
-  stageDescriptionText: {fileID: 1774022389}
-  stagePreviewImage: {fileID: 139600489}
-  Survive_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 0}
-    sceneAsset: {fileID: 102900000, guid: 54edd9f991cfa6643a26cd9342874ee1, type: 3}
-    sceneName: Meteor_ver2
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
-    sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
-    sceneAsset: {fileID: 102900000, guid: cb66b490154eabb4fbe30a7da227dd39, type: 3}
-    sceneName: Gimmick_Landmine
-  Score_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: cce3c8f950ba6834a950035086396984, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 4b0edb3f68d15e84ea2a0f34ed0c0f82, type: 3}
-    sceneAsset: {fileID: 0}
-    sceneName: 
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: e693492463e6adc4cb2c4399110769d9, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 93836e6151469064f98689ea09b35680, type: 3}
-    sceneName: "\u96A0\u3057\u30B3\u30DE\u30F3\u30C9"
-  currentIndex: 0
 --- !u!1 &1556871993
 GameObject:
   m_ObjectHideFlags: 0
@@ -2310,37 +2193,27 @@ MonoBehaviour:
   stageDescriptionText: {fileID: 1774022389}
   stagePreviewImage: {fileID: 139600489}
   Survive_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 0}
+  - stageName: Stage1
+    description: "\u8DB3\u5143\u3001\u5D29\u308C\u307E\u3059\u3002\u9695\u77F3\u304C\u964D\u308A\u6CE8\u3050\u5371\u967A\u5730\u5E2F\uFF01"
+    previewSprite: {fileID: 21300000, guid: 139a131a8e6c51e439a7f3d65f353a7b, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 3d286d9d568f37149a6548650b3c67fa, type: 3}
+  - stageName: Stage2
+    description: "\u907F\u3051\u308D\u3001\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3\u3068\u5730\u96F7\uFF01\u6C17\u306F\u629C\u3051\u306A\u3044\uFF01"
+    previewSprite: {fileID: 21300000, guid: 8131cfd61cacbdd4982fb60a551cfe68, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B5\u30D0\u30A4\u30D0\u30EB\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 5a0bc3bfcd0fd4e478380107ad58c3ae, type: 3}
-    sceneAsset: {fileID: 102900000, guid: cb66b490154eabb4fbe30a7da227dd39, type: 3}
-    sceneName: Gimmick_Landmine
   Score_stages:
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF11"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF11\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: cce3c8f950ba6834a950035086396984, type: 3}
+  - stageName: Stage1
+    description: "\u8DB3\u5143\u3001\u5D29\u308C\u307E\u3059\u3002\u9695\u77F3\u304C\u964D\u308A\u6CE8\u3050\u5371\u967A\u5730\u5E2F\uFF01"
+    previewSprite: {fileID: 21300000, guid: 139a131a8e6c51e439a7f3d65f353a7b, type: 3}
     sceneAsset: {fileID: 102900000, guid: f644dfcbfe27ff9439c1928912b70e94, type: 3}
     sceneName: prot
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF12"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF12\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: 4b0edb3f68d15e84ea2a0f34ed0c0f82, type: 3}
+  - stageName: Stage2
+    description: "\u907F\u3051\u308D\u3001\u66B4\u8D70\u30C8\u30ED\u30C3\u30B3\u3068\u5730\u96F7\uFF01\u6C17\u306F\u629C\u3051\u306A\u3044\uFF01"
+    previewSprite: {fileID: 21300000, guid: 8131cfd61cacbdd4982fb60a551cfe68, type: 3}
     sceneAsset: {fileID: 102900000, guid: 2a663ba2ca430524598b4f8bfa0e0b29, type: 3}
     sceneName: prot1
-  - stageName: "\u30B9\u30C6\u30FC\u30B8\uFF13"
-    description: "\u30B9\u30B3\u30A2\u30E2\u30FC\u30C9\u30FB\u30B9\u30C6\u30FC\u30B8\uFF13\u306E\u8AAC\u660E\u3002"
-    previewSprite: {fileID: 21300000, guid: e693492463e6adc4cb2c4399110769d9, type: 3}
-    sceneAsset: {fileID: 102900000, guid: 93836e6151469064f98689ea09b35680, type: 3}
-    sceneName: "\u96A0\u3057\u30B3\u30DE\u30F3\u30C9"
   currentIndex: 0
 --- !u!224 &1750661580
 RectTransform:
@@ -2393,11 +2266,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 149309024}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 274.97, y: -202.16}
-  m_SizeDelta: {x: 847.94, y: 157.9216}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 311, y: -324}
+  m_SizeDelta: {x: 847.93994, y: 157.92163}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1774022389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2420,8 +2293,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30DE\u30C3\u30D7\u306E\u7C21\u5358\u306A\u8AAC\u660E\u3092\u8868\u793A\u3057\u307E\u3059\u3002"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
+  m_sharedMaterial: {fileID: 6203065578230248694, guid: 1de49039b02a5344ba17546de4343dce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2445,8 +2318,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55
-  m_fontSizeBase: 55
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2737,7 +2610,7 @@ MonoBehaviour:
   currentMode: 0
   modeName: {fileID: 850616233}
   modeDescription: {fileID: 1123813719}
-  Ss: {fileID: 1239483594}
+  Ss: {fileID: 0}
 --- !u!1 &2063982667
 GameObject:
   m_ObjectHideFlags: 0

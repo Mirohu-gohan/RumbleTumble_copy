@@ -55,8 +55,11 @@ public class PlayerStateModule
         }
 
         // アニメーションやプレイヤー独自のステートを完全に初期化する
-        var pController = p.GetComponent<PlayerController1>();
-        if (pController != null) pController.ResetPlayerState();
+        var pController = p.GetComponent<PlayerInputController>();
+        if (pController != null) pController.ResetPlayer();
+        var bController = p.GetComponent<BOTController>();
+        if (bController != null) bController.ResetBot();
+
 
         // サドンデスモードの時の参加・不参加の切り分け
         bool isQualified = true;
@@ -299,8 +302,10 @@ public class PlayerStateModule
 
         // 【削除済】以前ここにあった gm.ScoreModule.OnPlayerRespawn(...) は削除しました
 
-        var pController = player.GetComponent<PlayerController1>();
-        if (pController != null) pController.ResetPlayerState();
+        var pController = player.GetComponent<PlayerInputController>();
+        if (pController != null) pController.ResetPlayer();
+        var bController = player.GetComponent<BOTController>();
+        if (bController != null) bController.ResetBot();
 
         if (PlayerUIManager.Instance != null) PlayerUIManager.Instance.ResetPlayerStatus(playerIndex);
 

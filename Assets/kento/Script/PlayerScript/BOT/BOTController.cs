@@ -4,7 +4,8 @@ using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.InputSystem.Users;
 using UnityEngine.Rendering;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+//using UnityEngine.UIElements;
 
 public class BOTController : MonoBehaviour
 {
@@ -40,6 +41,8 @@ public class BOTController : MonoBehaviour
     bool attackRest = false;
     private float restTime = 3f;
 
+    private Image image;
+
     private PlayerStateManager stateManager;
     private MoveController move;
     private AtackController atack;
@@ -52,6 +55,7 @@ public class BOTController : MonoBehaviour
         // このScriptを無効化,有効化
         move.enabled = x;
         atack.enabled = x;
+        image.enabled = !x;
     }
     public void SetVisible(bool x)
     {
@@ -77,6 +81,8 @@ public class BOTController : MonoBehaviour
         atack = GetComponent<AtackController>();
         sencer = GetComponentInChildren<Seencer>();
         rb = GetComponent<Rigidbody>();
+
+        image = GetComponentInChildren<Image>();
 
         CreatePoint();
     }

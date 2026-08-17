@@ -43,6 +43,9 @@ public class SoundManager : MonoBehaviour
     [Header("■ タイトル画面")]
     public AudioClip MainBGM;
 
+    [Header("選択画面")]
+    public AudioClip selectBGM;
+
     [Header("SE重なり防止設定")]
     [SerializeField] private float defaultSeInterval = 0.1f;
     private Dictionary<AudioClip, float> lastPlayTimes = new Dictionary<AudioClip, float>();
