@@ -152,36 +152,53 @@ public class UIModule
 
     public IEnumerator WaitAndShowResult()
     {
-        gm.isGameStarted =false;
+        // ゲーム終了
+        gm.isGameStarted = false;
 
+        // Player/BOT操作停止
         gm.PlayerState.SetAllPlayersControl(false);
 
 
+        // 終了SEなどを鳴らすならここ
         if (SoundManager.Instance != null)
         {
             SoundManager.Instance.StopBGM();
-            SoundManager.Instance.PlayBGM(SoundManager.Instance.resultBGM);
-        }
 
-        if (PlayerUIManager.Instance != null)
-        {
-            for (int i = 0; i < GameManager_M.playerWins.Length; i++)
+            if (SoundManager.Instance.gameEndGongSE != null)
             {
-                if (GameManager_M.selectedGameMode == GameManager_M.Mode.ScoreMode)
-                {
-                    // スコアモード
-                    PlayerUIManager.Instance.UpdatePlayerScore(i, GameManager_M.currentScores[i]);
-                }
-                else
-                {
-                    // サバイバル
-                    PlayerUIManager.Instance.UpdatePlayerScore(i, GameManager_M.playerWins[i]);
-                }
+                SoundManager.Instance.PlaySE(
+                    SoundManager.Instance.gameEndGongSE
+                );
             }
         }
-        yield return new WaitForSeconds(10.0f);
-        //gm.ChangeMode(new GameOverMode(finalwinner));
-        //新リザルトシステム
+
+        // 0.3秒スローモーション
+        Time.timeScale = 0.2f;
+
+        yield return new WaitForSecondsRealtime(0.3f);
+
+        Time.timeScale = 0f;
+
+        
+        foreach (GameObject player in gm.GetActivePlayers())
+        {
+            if (player == null)
+                continue;
+
+            Rigidbody rb = player.GetComponent<Rigidbody>();
+
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+        }
+
+        //静止
+        yield return new WaitForSecondsRealtime(0.5f);
+
+
+        // Resultへ渡すデータを保存
         ResultData.Save();
 
         ResultData.WinnerIndex =
@@ -189,13 +206,11 @@ public class UIModule
                 ? GetScoreWinnerIndex()
                 : GetWinnerIndex();
 
-        DestroyBattlePlayers();
-
+        // シーン移動前に必ず戻す
         Time.timeScale = 1f;
         AudioListener.pause = false;
 
         SceneManager.LoadScene("ResultScene");
-
     }
 
     public void ShowResultUI(string resultText)
