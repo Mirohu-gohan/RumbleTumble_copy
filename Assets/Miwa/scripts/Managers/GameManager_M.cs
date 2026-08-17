@@ -365,19 +365,55 @@ public class GameManager_M : MonoBehaviour
 
     public void BackToJoinScene(string s)
     {
-        foreach (var player in PlayerDataHolder.Instance.players)
+        Time.timeScale = 1f;
+
+        // 1. シーン遷移の二重実行をガード
+        if (isRoundEnding) return;
+        isRoundEnding = true;
+
+        // 2. PlayerDataHolder が存在する場合のみプレイヤーの削除とリストクリアを行う
+        if (PlayerDataHolder.Instance != null)
         {
-            if (player == null) continue;
-            Destroy(player);
+            if (PlayerDataHolder.Instance.players != null)
+            {
+                foreach (var player in PlayerDataHolder.Instance.players)
+                {
+                    if (player == null) continue;
+                    Destroy(player);
+                }
+            }
+            PlayerDataHolder.Instance.ClearList();
         }
-        PlayerDataHolder.Instance.ClearList();
+
+        // 3. 静的変数・状態のリセット
         CurrentRound = 1;
         _isSuddenDeathNext = false;
-        _qualifiedIndices.Clear();
-        System.Array.Clear(playerWins, 0, playerWins.Length);
 
-        if (SoundManager.Instance != null) SoundManager.Instance.StopBGM();
-        Destroy(join);
+        if (_qualifiedIndices != null)
+        {
+            _qualifiedIndices.Clear();
+        }
+
+        if (playerWins != null)
+        {
+            System.Array.Clear(playerWins, 0, playerWins.Length);
+        }
+
+        // 4. サウンドの停止
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.StopBGM();
+        }
+
+        // 5. join (JoinedManager) の安全な破棄
+        if (join)
+        {
+            join.SetActive(false);
+            Destroy(join);
+            join = null;
+        }
+
+        // 6. シーンの読み込み
         SceneManager.LoadScene(s);
     }
 

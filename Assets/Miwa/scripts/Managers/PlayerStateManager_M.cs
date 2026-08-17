@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerStateModule
@@ -147,15 +148,22 @@ public class PlayerStateModule
         List<int> currentLiving = new List<int>();
         foreach (var p in activePlayers)
         {
-            if (p != null && p.activeInHierarchy)
+            if (p == null) continue;
+
+            var h = p.GetComponent<PlayerHealth>();
+            int id = (h != null) ? h.playerIndex : activePlayers.IndexOf(p);
+
+            // リスポーン中でなく、かつ死亡状態でなければ生き残りとみなす
+            if (id >= 0 && id < isRespawning.Length && !isRespawning[id])
             {
-                var h = p.GetComponent<PlayerHealth>();
-                // もしPlayerHealthがなくても、ループのインデックスや別の方法でIDを補う
-                int id = (h != null) ? h.playerIndex : activePlayers.IndexOf(p);
                 currentLiving.Add(id);
             }
         }
-        if (currentLiving.Count > 0) LastActiveIndices = new List<int>(currentLiving);
+
+        if (currentLiving.Count > 0)
+        {
+            LastActiveIndices = new List<int>(currentLiving);
+        }
 
         List<GameObject> playersToEliminate = new List<GameObject>();
 
@@ -314,10 +322,18 @@ public class PlayerStateModule
         List<GameObject> living = new List<GameObject>();
         foreach (var p in activePlayers)
         {
-            if (p != null && p.transform.GetChild(0).gameObject.activeSelf)
+            if (p == null)continue;
+            
+            var h = p.GetComponent<PlayerHealth>();
+
+            int id = (h != null) ? h.playerIndex : activePlayers.IndexOf(p);
+
+            if(id >=0 && id < isRespawning.Length && !isRespawning[id])
             {
                 living.Add(p);
             }
+                
+            
         }
         return living;
     }

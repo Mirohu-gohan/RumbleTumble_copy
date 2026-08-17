@@ -2699,7 +2699,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1262503856}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11500000, guid: 7aec95ec35374bf45b079381a91fecf8, type: 3}
+        m_TargetAssemblyTypeName: UnityEditor.MonoScript, UnityEditor.CoreModule
+        m_MethodName: set_name
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: title_UI
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1262503856
 MonoBehaviour:
   m_ObjectHideFlags: 0

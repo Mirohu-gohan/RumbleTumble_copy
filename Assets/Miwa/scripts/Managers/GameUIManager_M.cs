@@ -152,6 +152,11 @@ public class UIModule
 
     public IEnumerator WaitAndShowResult()
     {
+        gm.isGameStarted =false;
+
+        gm.PlayerState.SetAllPlayersControl(false);
+
+
         if (SoundManager.Instance != null)
         {
             SoundManager.Instance.StopBGM();
@@ -174,7 +179,7 @@ public class UIModule
                 }
             }
         }
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(10.0f);
         //gm.ChangeMode(new GameOverMode(finalwinner));
         //新リザルトシステム
         ResultData.Save();

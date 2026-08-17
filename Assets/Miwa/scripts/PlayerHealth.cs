@@ -7,14 +7,6 @@ public class PlayerHealth : MonoBehaviour
     public BOTController bot;
     public PlayerInputController player;
 
-    /*    void Start()
-        {
-            if (GameManager_M.Instance != null)
-            {
-                GameManager_M.Instance.RegisterPlayer(gameObject, playerIndex);
-            }
-        }*/
-
     public void OnStart(GameObject obj, int id)
     {
         playerObj = obj;
@@ -36,9 +28,11 @@ public class PlayerHealth : MonoBehaviour
     {
         if (GameManager_M.Instance != null)
         {
-            // モジュール構造に対応したGameManagerの死亡通知を叩く
+            // GameManager側に死亡通知（ここで非表示処理やサドンデス移行判定が行われる）
             GameManager_M.Instance.OnPlayerEliminated(gameObject);
         }
-        Destroy(gameObject);
+
+        // ★ Destroy(gameObject); は削除します！
+        // オブジェクトを破壊してしまうとサドンデスやリスポーンで復帰できなくなります。
     }
 }
