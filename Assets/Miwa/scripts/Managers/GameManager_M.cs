@@ -320,6 +320,13 @@ public class GameManager_M : MonoBehaviour
                 playerWins[health.playerIndex]++;
                 Debug.Log($"プレイヤー {health.playerIndex + 1} がラウンド勝利！");
 
+                if (PlayerUIManager.Instance != null)
+                {
+                    PlayerUIManager.Instance.SetRoundWinnerCrown(
+                        health.playerIndex
+                    );
+                }
+
                 StartCoroutine(WaitAndCheckGameWinner(health.playerIndex));
             }
         }

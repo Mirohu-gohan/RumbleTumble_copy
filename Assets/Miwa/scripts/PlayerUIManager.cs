@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Unity.Burst.CompilerServices;
+using Unity.Entities.UniversalDelegates;
 using UnityEngine;
 
 public class PlayerUIManager : MonoBehaviour
@@ -12,7 +13,7 @@ public class PlayerUIManager : MonoBehaviour
 
     [Header("【各プレイヤー用】生存・死亡画像設定")]
     public Sprite[] aliveSprites;
-    public Sprite[] deadSprites; 
+    public Sprite[] deadSprites;
 
     private List<PlayerStatusUI> spawnedUIs = new List<PlayerStatusUI>();
 
@@ -22,30 +23,142 @@ public class PlayerUIManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void InitializePlayerUI(int playerCount, bool isScoreMode)
+    public void InitializePlayerUI(
+    int playerCount,
+    bool isScoreMode)
     {
-        foreach (var ui in spawnedUIs) if (ui != null) Destroy(ui.gameObject);
+        foreach (var ui in spawnedUIs)
+        {
+            if (ui != null)
+            {
+                Destroy(ui.gameObject);
+            }
+        }
+
         spawnedUIs.Clear();
 
-        if (statusUIPrefab == null || uiContainer == null) return;
+        if (statusUIPrefab == null ||
+            uiContainer == null)
+        {
+            return;
+        }
 
         for (int i = 0; i < playerCount; i++)
         {
-            GameObject uiObj = Instantiate(statusUIPrefab, uiContainer);
-            PlayerStatusUI statusUI = uiObj.GetComponent<PlayerStatusUI>();
+            GameObject uiObj =
+                Instantiate(
+                    statusUIPrefab,
+                    uiContainer);
 
-            if (statusUI != null)
+            PlayerStatusUI statusUI =
+                uiObj.GetComponent<PlayerStatusUI>();
+
+            if (statusUI == null)
             {
-                Sprite myAlive = (i < aliveSprites.Length) ? aliveSprites[i] : null;
-                Sprite myDead = (i < deadSprites.Length) ? deadSprites[i] : null;
-                
-                int intialValue =isScoreMode ? GameManager_M.currentScores[i]:GameManager_M.playerWins[i];
-                statusUI.SetupUI(intialValue, myAlive, myDead, isScoreMode);
-
-                spawnedUIs.Add(statusUI);
+                continue;
             }
+
+            Sprite myAlive =
+                (i < aliveSprites.Length)
+                    ? aliveSprites[i]
+                    : null;
+
+            Sprite myDead =
+                (i < deadSprites.Length)
+                    ? deadSprites[i]
+                    : null;
+
+            int initialValue =
+                isScoreMode
+                    ? GameManager_M.currentScores[i]
+                    : GameManager_M.playerWins[i];
+
+            statusUI.SetupUI(
+                initialValue,
+                myAlive,
+                myDead,
+                isScoreMode);
+
+            spawnedUIs.Add(statusUI);
+        }
+
+        // スコアモードなら初期状態の首位を確認
+        if (isScoreMode)
+        {
+            UpdateScoreLeaderCrown();
         }
     }
+
+    #region      王冠の表示・非表示を切り替えるメソッド
+
+    private void ClearAllCrowns()
+    {
+        foreach (var ui in spawnedUIs)
+        {
+           if (ui != null)
+            {
+                ui.SetCrown(false);
+            }   
+        }
+    }
+
+    public void SetRoundWinnerCrown(int winnerIndex)
+    {
+        if (winnerIndex < 0 ||
+            winnerIndex >= spawnedUIs.Count)
+        {
+            return;
+        }
+
+        ClearAllCrowns();
+
+        PlayerStatusUI winnerUI =
+            spawnedUIs[winnerIndex];
+
+        if (winnerUI != null)
+        {
+            winnerUI.SetCrown(true);
+        }
+    }
+
+    public void UpdateScoreLeaderCrown()
+    {
+        if (spawnedUIs.Count == 0)
+            return;
+
+        ClearAllCrowns();
+
+        int maxScore = 0;
+        int leaderIndex = -1;
+
+        for (int i = 0;
+             i < GameManager_M.currentScores.Length;
+             i++)
+        {
+            if (GameManager_M.currentScores[i] > maxScore)
+            {
+                maxScore =
+                    GameManager_M.currentScores[i];
+
+                leaderIndex = i;
+            }
+        }
+
+        // 全員0点なら王冠なし
+        if (leaderIndex == -1)
+            return;
+
+        if (leaderIndex < spawnedUIs.Count &&
+            spawnedUIs[leaderIndex] != null)
+        {
+            spawnedUIs[leaderIndex].SetCrown(true);
+        }
+    }
+
+
+
+
+    #endregion
 
     public void ResetPlayerStatus(int index)
     {
