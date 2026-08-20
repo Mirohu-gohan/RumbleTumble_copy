@@ -54,6 +54,12 @@ public class Result : MonoBehaviour
     [Header("リザルトアニメーション")]
     [SerializeField] private Animator resultAnimator;
 
+    /// <summary>
+    /// 追記
+    /// </summary>
+    private GameObject joinobj;
+
+
     private void Start()
     {
         Time.timeScale = 1f;
@@ -69,6 +75,7 @@ public class Result : MonoBehaviour
                 ResultData.IsScoreMode
             );
         }
+        joinobj = GameObject.Find("JoinedManager");
     }
 
     private GameObject SpawnResultPlayer(
@@ -390,5 +397,6 @@ public class Result : MonoBehaviour
         AudioListener.pause = false;
 
         SceneManager.LoadScene("title_UI");
+        Destroy(joinobj);
     }
 }
