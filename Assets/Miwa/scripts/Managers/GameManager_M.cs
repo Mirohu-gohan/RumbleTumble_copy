@@ -320,6 +320,13 @@ public class GameManager_M : MonoBehaviour
                 playerWins[health.playerIndex]++;
                 Debug.Log($"プレイヤー {health.playerIndex + 1} がラウンド勝利！");
 
+                if (PlayerUIManager.Instance != null)
+                {
+                    PlayerUIManager.Instance.SetRoundWinnerCrown(
+                        health.playerIndex
+                    );
+                }
+
                 StartCoroutine(WaitAndCheckGameWinner(health.playerIndex));
             }
         }
@@ -365,6 +372,13 @@ public class GameManager_M : MonoBehaviour
 
     public void BackToJoinScene(string s)
     {
+        Time.timeScale = 1f;
+
+        // 1. シーン遷移の二重実行をガード
+        if (isRoundEnding) return;
+        isRoundEnding = true;
+
+        // 2. PlayerDataHolder が存在する場合のみプレイヤーの削除とリストクリアを行う
         if (PlayerDataHolder.Instance != null)
         {
             if (PlayerDataHolder.Instance.players != null)
@@ -377,11 +391,28 @@ public class GameManager_M : MonoBehaviour
             }
             PlayerDataHolder.Instance.ClearList();
         }
-        
+
+        // 3. 静的変数・状態のリセット
         CurrentRound = 1;
         _isSuddenDeathNext = false;
-        _qualifiedIndices.Clear();
-        System.Array.Clear(playerWins, 0, playerWins.Length);
+
+        if (_qualifiedIndices != null)
+        {
+            _qualifiedIndices.Clear();
+        }
+
+        if (playerWins != null)
+        {
+            System.Array.Clear(playerWins, 0, playerWins.Length);
+        }
+
+        // 4. サウンドの停止
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.StopBGM();
+        }
+
+        // 5. join (JoinedManager) の安全な破棄
         if (join)
         {
             join.SetActive(false);
@@ -389,8 +420,7 @@ public class GameManager_M : MonoBehaviour
             join = null;
         }
 
-        if (SoundManager.Instance != null) SoundManager.Instance.StopBGM();
-        Destroy(join);
+        // 6. シーンの読み込み
         SceneManager.LoadScene(s);
     }
 

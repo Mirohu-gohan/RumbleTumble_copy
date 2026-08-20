@@ -20,7 +20,10 @@ public class ScoreModule
             if (PlayerUIManager.Instance != null)
             {
                 PlayerUIManager.Instance.UpdatePlayerScore(playerIndex, GameManager_M.currentScores[playerIndex]);
+
+                PlayerUIManager.Instance.UpdateScoreLeaderCrown();
             }
+
         }
     }
     public void HandlePlayerDeathScore(int deadPlayerIndex, int attackerIndex, Vector3 deathPosition)

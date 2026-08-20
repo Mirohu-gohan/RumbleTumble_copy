@@ -585,13 +585,10 @@ PrefabInstance:
     - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Layer
       value: 5
-<<<<<<< HEAD
-=======
       objectReference: {fileID: 0}
     - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_IsActive
-      value: 0
->>>>>>> origin/Yuge
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4618910729399227743, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Sprite

@@ -268,6 +268,14 @@ public class Result : MonoBehaviour
     int playerIndex,
     bool isWinner)
     {
+        if (ResultData.PlayerWins == null ||
+        playerIndex < 0 ||
+        playerIndex >= ResultData.PlayerWins.Length)
+        {
+            Debug.LogWarning($"[Result] 無効な playerIndex ({playerIndex}) が渡されたか、PlayerWins が未初期化です。");
+            return;
+        }
+
         int winCount = ResultData.PlayerWins[playerIndex];
 
         Sprite yellowSprite =
@@ -280,19 +288,22 @@ public class Result : MonoBehaviour
                 ? bigGrayStarSprite
                 : smallGrayStarSprite;
 
-        for (int i = 0; i < ui.survivalStars.Length; i++)
+        if (ui != null && ui.survivalStars != null)
         {
-            Image starImage = ui.survivalStars[i];
+            for (int i = 0; i < ui.survivalStars.Length; i++)
+            {
+                Image starImage = ui.survivalStars[i];
 
-            if (starImage == null)
-                continue;
+                if (starImage == null)
+                    continue;
 
-            bool isAcquired = i < winCount;
+                bool isAcquired = i < winCount;
 
-            starImage.sprite =
-                isAcquired
-                    ? yellowSprite
-                    : graySprite;
+                starImage.sprite =
+                    isAcquired
+                        ? yellowSprite
+                        : graySprite;
+            }
         }
     }
 
@@ -301,6 +312,13 @@ public class Result : MonoBehaviour
     ResultPlayerUI ui,
     int playerIndex)
     {
+        if (ResultData.PlayerScores == null)
+            return;
+
+        if (playerIndex < 0 ||
+            playerIndex >= ResultData.PlayerScores.Length)
+            return;
+
         int score = ResultData.PlayerScores[playerIndex];
 
         if (ui.scoreText != null)
@@ -315,10 +333,16 @@ public class Result : MonoBehaviour
     {
         int winnerIndex = ResultData.WinnerIndex;
 
+        if (winnerIndex < 0 || winnerIndex >= PlayerCount)
+        {
+            return;
+        }
+
         SetupPlayerUI(
             winnerUI,
             winnerIndex,
-            true);
+            true
+        );
 
         int loserSlotIndex = 0;
 
@@ -339,7 +363,8 @@ public class Result : MonoBehaviour
             SetupPlayerUI(
                 loserUIs[loserSlotIndex],
                 playerIndex,
-                false);
+                false
+            );
 
             loserSlotIndex++;
         }
