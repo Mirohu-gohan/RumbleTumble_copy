@@ -2801,7 +2801,7 @@ MonoBehaviour:
   resultTextUI: {fileID: 336690448}
   winnerNameTextUI: {fileID: 1321868049}
   suddenDeathUI: {fileID: 1375399080}
-  survivalTimeLimit: 5
+  survivalTimeLimit: 20
   deathYCoordinate: -10
   upperDeathYCoordinate: 20
   deathXLimit: 25
@@ -2948,9 +2948,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 310675199}
     - target: {fileID: 8174189016419668434, guid: f5de32fc2f73d1c4181416432b4aa5a1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8174189016419668434, guid: f5de32fc2f73d1c4181416432b4aa5a1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 310675199}
+      objectReference: {fileID: 547826641}
+    - target: {fileID: 8174189016419668434, guid: f5de32fc2f73d1c4181416432b4aa5a1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TogglePause
+      objectReference: {fileID: 0}
+    - target: {fileID: 8174189016419668434, guid: f5de32fc2f73d1c4181416432b4aa5a1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PauseManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8261501155939059747, guid: f5de32fc2f73d1c4181416432b4aa5a1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -8661,7 +8673,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1583362213
 RectTransform:
   m_ObjectHideFlags: 0
