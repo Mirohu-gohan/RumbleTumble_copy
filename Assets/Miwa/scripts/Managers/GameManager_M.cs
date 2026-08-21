@@ -91,6 +91,8 @@ public class GameManager_M : MonoBehaviour
     private int commandIndex = 0;
     private bool isDpadReleased = true; // 連打防止用のフラグ
 
+    [SerializeField] private FeidoManager _faide;
+
     void Awake()
     {
         Time.timeScale = 1f;
@@ -263,6 +265,7 @@ public class GameManager_M : MonoBehaviour
 
         if (realSurvivorCount <= 1)
         {
+            StartCoroutine(_faide.Faide(5,true));
             NextRound();
         }
     }
