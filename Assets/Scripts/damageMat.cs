@@ -13,11 +13,11 @@ public class damageMat : MonoBehaviour
             rend.material = materials[0];
     }
 
-    //void Update()
-    //{
-        //if (Input.GetKeyDown(KeyCode.Space))
-            //NextMaterial();
-    //}
+    void Update()
+    {
+       /* if (Input.GetKeyDown(KeyCode.Space))
+            NextMaterial();*/
+    }
 
     public void NextMaterial()
     {

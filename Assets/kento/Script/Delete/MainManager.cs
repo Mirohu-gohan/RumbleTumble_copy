@@ -32,8 +32,12 @@ public class MainManager : MonoBehaviour
             {
                 helth.OnStart(player, PlayerDataHolder.Instance.ID[i]);
             }
-            var playerIDimage = player.GetComponentInChildren<Image>();
-            playerIDimage.sprite = playerIDs[i];
+            if(player != null)
+            {
+                var playerIDimage = player.GetComponentInChildren<Image>();
+                if(playerIDimage != null)
+                playerIDimage.sprite = playerIDs[i];
+            }
         }
         while (j < pos.Length)
         {
@@ -50,8 +54,13 @@ public class MainManager : MonoBehaviour
             {
                 health.OnStart(bot.gameObject, j);
             }
-            var botIDimage = bot.GetComponentInChildren<Image>();
-            botIDimage.sprite = playerIDs[j];
+            if(bot != null)
+            {
+                var botIDimage = bot.GetComponentInChildren<Image>();
+                if(botIDimage != null)
+                botIDimage.sprite = playerIDs[j];
+            }
+
             j++;
         }
 
