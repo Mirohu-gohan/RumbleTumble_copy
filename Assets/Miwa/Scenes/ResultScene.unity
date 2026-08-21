@@ -2681,7 +2681,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214408158}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2c3a2a21dc0426e43966284b3ee9737c, type: 3}
   m_Name: 
@@ -2899,7 +2899,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1214408161}
+      - m_Target: {fileID: 1167899162}
         m_TargetAssemblyTypeName: Result, Assembly-CSharp
         m_MethodName: BackTitle
         m_Mode: 1
