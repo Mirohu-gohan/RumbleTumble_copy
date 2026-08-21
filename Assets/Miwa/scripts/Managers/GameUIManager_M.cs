@@ -173,9 +173,9 @@ public class UIModule
         }
 
         // 0.3秒スローモーション
-        Time.timeScale = 0.2f;
+        Time.timeScale = 0.5f;
 
-        yield return new WaitForSecondsRealtime(0.3f);
+        yield return new WaitForSecondsRealtime(0.5f);
 
         Time.timeScale = 0f;
 
