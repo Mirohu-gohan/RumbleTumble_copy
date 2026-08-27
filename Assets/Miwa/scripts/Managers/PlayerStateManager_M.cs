@@ -125,21 +125,6 @@ public class PlayerStateModule
 
             if (activePlayers.Contains(p)) activePlayers.Remove(p);
         }
-
-        // オブジェクトの状態（参加・不参加）が確定した「後」にUIを初期化する
-        if (PlayerUIManager.Instance != null)
-        {
-            PlayerUIManager.Instance.InitializePlayerUI(GameManager_M.playerWins.Length, gm.CurrentModeState == GameManager_M.Mode.ScoreMode);
-
-            if (!isQualified)
-            {
-                PlayerUIManager.Instance.SetPlayerDead(index);
-            }
-            else
-            {
-                PlayerUIManager.Instance.ResetPlayerStatus(index);
-            }
-        }
     }
 
     //Player死亡判定
