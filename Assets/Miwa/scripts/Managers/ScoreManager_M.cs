@@ -26,27 +26,64 @@ public class ScoreModule
 
         }
     }
+
+
+    public void HandlePlayerHit(int damagedPlayerIndex,Vector3 hitPosition)
+    {
+        if (gm.CurrentModeState != GameManager_M.Mode.ScoreMode)
+        {
+            return;
+        }
+
+        if (damagedPlayerIndex < 0 ||
+            damagedPlayerIndex >= GameManager_M.currentScores.Length)
+        {
+            return;
+        }
+
+        int currentScore =
+            GameManager_M.currentScores[damagedPlayerIndex];
+
+        // 0点なら落とす点がない
+        if (currentScore <= 0)
+        {
+            return;
+        }
+
+        // 被弾したPlayerから1点減らす
+        AddScore(damagedPlayerIndex, -1);
+
+        // その1点を星としてフィールドに落とす
+        DropScoreItems(hitPosition, 1);
+    }
+
+
     public void HandlePlayerDeathScore(int deadPlayerIndex, int attackerIndex, Vector3 deathPosition)
     {
         if (gm.CurrentModeState != GameManager_M.Mode.ScoreMode) return;
 
-        int currentScore = GameManager_M.currentScores[deadPlayerIndex];
-
-        // 1. 倒したプレイヤーへ加点（+3点）
-        if (attackerIndex != -1 && attackerIndex != deadPlayerIndex)
+        if(attackerIndex != -1&& attackerIndex != deadPlayerIndex)
         {
             AddScore(attackerIndex, 3);
         }
 
-        // 2. 死亡したプレイヤーの減点（持ち点の半分、最低1点）
-        if (currentScore > 0)
-        {
-            int penalty = Mathf.Max(1, currentScore / 2);
-            AddScore(deadPlayerIndex, -penalty);
+        //int currentScore = GameManager_M.currentScores[deadPlayerIndex];
 
-            // 3. 減点された「penalty」の分だけ星を落とす（これでゲームバランスが一致！）
-            DropScoreItems(deathPosition, penalty);
-        }
+        //// 1. 倒したプレイヤーへ加点（+3点）
+        //if (attackerIndex != -1 && attackerIndex != deadPlayerIndex)
+        //{
+        //    AddScore(attackerIndex, 3);
+        //}
+
+        //// 2. 死亡したプレイヤーの減点（持ち点の半分、最低1点）
+        //if (currentScore > 0)
+        //{
+        //    int penalty = Mathf.Max(1, currentScore / 2);
+        //    AddScore(deadPlayerIndex, -penalty);
+
+        //    // 3. 減点された「penalty」の分だけ星を落とす（これでゲームバランスが一致！）
+        //    DropScoreItems(deathPosition, penalty);
+        //}
     }
 
     /// <summary>

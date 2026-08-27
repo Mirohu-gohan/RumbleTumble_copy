@@ -245,6 +245,20 @@ public class AtackController : MonoBehaviour , Initalize
 
                 Reception p = other.GetComponent<Reception>();
                 if (p == null) { return; }
+
+                //Miwa追加処理・スコアモードのスコア獲得処理です
+
+                if (GameManager_M.Instance != null&&GameManager_M.Instance.CurrentModeState==GameManager_M.Mode.ScoreMode)
+                {
+                    PlayerHealth damageHealth =other.GetComponent<PlayerHealth>();
+
+                    if (damageHealth !=null && GameManager_M.Instance.ScoreModule !=null)
+                    {
+                        GameManager_M.Instance.ScoreModule.HandlePlayerHit(damageHealth.playerIndex, other.transform.position);
+                    }
+                }
+                
+                //既存の処理のまま変更なしです
                 p.KnockBack(rb.linearVelocity.normalized, curentknockbackForce);
                 CancelInvoke("EndAttack");
                 EndAttack();

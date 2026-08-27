@@ -7,6 +7,8 @@ public class ScoreItem : MonoBehaviour
     private float collectDelay = 0.5f;
     private float timer = 0f;
 
+    [SerializeField] private float destroyY = -15f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -16,6 +18,11 @@ public class ScoreItem : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
+
+        if (transform.position.y<destroyY)
+        {
+            Destroy(gameObject);
+        }
     }
 
     public void Launch(Vector3 direction, float force)
