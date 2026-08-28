@@ -2896,7 +2896,7 @@ MonoBehaviour:
   join: {fileID: 0}
   isGameStarted: 0
   isRoundEnding: 0
-  _faide: {fileID: 0}
+  _faide: {fileID: 1787018934}
 --- !u!114 &310675200
 MonoBehaviour:
   m_ObjectHideFlags: 0

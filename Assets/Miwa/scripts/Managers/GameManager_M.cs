@@ -272,7 +272,9 @@ public class GameManager_M : MonoBehaviour
 
     private IEnumerator Next()
     {
+        Time.timeScale = 0f;
         yield return StartCoroutine(_faide.Faide(5, true));
+        Time.timeScale = 1f;
         NextRound();
     }
 
