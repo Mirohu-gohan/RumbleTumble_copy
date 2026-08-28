@@ -1,26 +1,31 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System.Collections;
 
 public class PanelFocusController : MonoBehaviour
 {
-    [Header("‚±‚Ìƒpƒlƒ‹‚ªŠJ‚¢‚½‚ÉÅ‰‚É‘I‘ğ‚·‚éƒ{ƒ^ƒ“")]
+    [Header("ã“ã®ãƒ‘ãƒãƒ«ãŒé–‹ã„ãŸæ™‚ã«æœ€åˆã«é¸æŠã™ã‚‹ãƒœã‚¿ãƒ³")]
     [SerializeField] private GameObject firstSelectedButton;
 
-    // ƒpƒlƒ‹‚ªƒAƒNƒeƒBƒui•\¦j‚É‚È‚Á‚½uŠÔ‚ÉÀs‚³‚ê‚é
+
+    // ãƒ‘ãƒãƒ«ãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ï¼ˆè¡¨ç¤ºï¼‰ã«ãªã£ãŸç¬é–“ã«å®Ÿè¡Œã•ã‚Œã‚‹
     void OnEnable()
     {
         if (firstSelectedButton != null)
         {
-            // 1ƒtƒŒ[ƒ€‘Ò‚Á‚Ä‚©‚ç‘I‘ğ‚µ‚È‚¢‚ÆA‚½‚Ü‚É”½‰f‚³‚ê‚È‚¢‚±‚Æ‚ª‚ ‚é
+            // 1ãƒ•ãƒ¬ãƒ¼ãƒ å¾…ã£ã¦ã‹ã‚‰é¸æŠã—ãªã„ã¨ã€ãŸã¾ã«åæ˜ ã•ã‚Œãªã„ã“ã¨ãŒã‚ã‚‹
             Invoke(nameof(SetFocus), 0.01f);
         }
     }
 
     private void SetFocus()
     {
-        // Œ»İ‚Ì‘I‘ğó‘Ô‚ğƒNƒŠƒA‚µ‚Ä‚©‚çV‚µ‚­‘I‘ğ
+        // ç¾åœ¨ã®é¸æŠçŠ¶æ…‹ã‚’ã‚¯ãƒªã‚¢ã—ã¦ã‹ã‚‰æ–°ã—ãé¸æŠ
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(firstSelectedButton);
     }
+
+    
+
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Localization.Settings;
 
 public class UIModule
 {
@@ -20,8 +21,14 @@ public class UIModule
                 gm.roundTextUI.gameObject.SetActive(false);
                 return;
             }
-            gm.roundTextUI.text = (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath) ? "Round" + GameManager_M.CurrentRound : "ラウンド" + GameManager_M.CurrentRound;
             gm.roundTextUI.gameObject.SetActive(true);
+
+            string localizedText = LocalizationSettings.StringDatabase.GetLocalizedString(
+               "UI_text",
+               "RoundFormat",
+               new object[] { GameManager_M.CurrentRound }
+              );
+            gm.roundTextUI.text = localizedText;
         }
     }
 
@@ -49,6 +56,40 @@ public class UIModule
                 PlayerUIManager.Instance.UpdatePlayerStars(i, GameManager_M.playerWins[i]);
         }
     }
+
+    public IEnumerator StartGameSequence()
+    {
+        gm.isGameStarted = false;
+        gm.PlayerState.SetAllPlayersControl(false);
+
+        // サドンデスの場合だけ表示
+        if (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath)
+        {
+            if (gm.suddenDeathUI != null)
+            {
+                gm.suddenDeathUI.SetActive(true);
+
+                // 2秒表示
+                yield return new WaitForSeconds(2.0f);
+
+                gm.suddenDeathUI.SetActive(false);
+            }
+        }
+
+        else
+        {
+            // 通常モードでは念のため非表示
+            if (gm.suddenDeathUI != null)
+            {
+                gm.suddenDeathUI.SetActive(false);
+            }
+        }
+
+        // その後カウントダウン
+        yield return gm.StartCoroutine(StartCountdown());
+    }
+
+
 
     //Gameスタート時のカウントダウン
     public IEnumerator StartCountdown()
@@ -125,10 +166,7 @@ public class UIModule
             yield return null;
         }
         Object.Destroy(ghost.gameObject);
-    }
-
-
-
+    }   
 
     #region   リザルト表示
 
@@ -173,9 +211,9 @@ public class UIModule
         }
 
         // 0.3秒スローモーション
-        Time.timeScale = 0.2f;
+        Time.timeScale = 0.5f;
 
-        yield return new WaitForSecondsRealtime(0.3f);
+        yield return new WaitForSecondsRealtime(0.5f);
 
         Time.timeScale = 0f;
 

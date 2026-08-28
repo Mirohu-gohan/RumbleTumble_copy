@@ -5,11 +5,6 @@ public class SuddenDeathMode : IGameMode
 {
     public void OnEnter()
     {
-        // UIの表示
-        if (GameManager_M.Instance != null && GameManager_M.Instance.suddenDeathUI != null)
-        {
-            GameManager_M.Instance.suddenDeathUI.SetActive(true);
-        }
 
         // ★重要：ノックバック倍率をセットする
         if (GameManager_M.Instance != null)

@@ -185,11 +185,34 @@ public class PlayerUIManager : MonoBehaviour
     }
 
 
-    public void SetPlayerDead(int index) => spawnedUIs[index].SetEliminated(true);
+    public void SetPlayerDead(int index)
 
-    public void UpdatePlayerScore(int index, int score) => spawnedUIs[index].UpdateScore(score);
+    {
+        if(index <0 || index >= spawnedUIs.Count) return;
 
-    public void UpdatePlayerStars(int index, int stars) => spawnedUIs[index].UpdateStars(stars);
+        if(spawnedUIs[index] != null)
+        {
+            spawnedUIs[index].SetEliminated(true);
+        }
+    }
+
+    public void UpdatePlayerScore(int index, int score)
+    {
+        if (index < 0 || index >= spawnedUIs.Count) return;
+        if (spawnedUIs[index] != null)
+        {
+            spawnedUIs[index].UpdateScore(score);
+        }
+    }
+
+    public void UpdatePlayerStars(int index, int stars)
+    {
+        if (index < 0 || index >= spawnedUIs.Count) return;
+        if (spawnedUIs[index] != null)
+        {
+            spawnedUIs[index].UpdateStars(stars);
+        }
+    }
 
     public void ResetAllUIState()
     {

@@ -140,7 +140,7 @@ public class GameManager_M : MonoBehaviour
         StartCoroutine(UIModule.InitializeUIWithDelay()); 
         SetupUIForMode();
 
-        StartCoroutine(UIModule.StartCountdown());
+        StartCoroutine(UIModule.StartGameSequence());
     }
 
     void Update()

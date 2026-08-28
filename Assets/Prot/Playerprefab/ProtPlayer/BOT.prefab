@@ -586,10 +586,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 4598894635568073793, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4618910729399227743, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -685,10 +681,6 @@ PrefabInstance:
     - target: {fileID: 5588607990203617019, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5804540835152385656, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6706901739895452336, guid: 77f3038845f9c8a428d65c86e4e7b913, type: 3}
       propertyPath: m_PresetInfoIsWorld
