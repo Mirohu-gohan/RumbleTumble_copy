@@ -2864,7 +2864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClickDe
   firstSelectedButton: {fileID: 1262503853}
   button: {fileID: 1262503855}
-  delaySeconds: 10
+  delaySeconds: 4
 --- !u!1 &1391543813
 GameObject:
   m_ObjectHideFlags: 0

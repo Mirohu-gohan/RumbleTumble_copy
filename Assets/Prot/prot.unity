@@ -2801,7 +2801,7 @@ MonoBehaviour:
   resultTextUI: {fileID: 336690448}
   winnerNameTextUI: {fileID: 1321868049}
   suddenDeathUI: {fileID: 1375399080}
-  survivalTimeLimit: 5
+  survivalTimeLimit: 20
   deathYCoordinate: -10
   upperDeathYCoordinate: 20
   deathXLimit: 25
@@ -5557,6 +5557,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8995864409899427566, guid: e66787d700696b24b9600224cfce643e, type: 3}
+      propertyPath: delayTime
+      value: 4.5
+      objectReference: {fileID: 0}
     - target: {fileID: 1111861546198766915, guid: e66787d700696b24b9600224cfce643e, type: 3}
       propertyPath: m_Name
       value: Spawner
@@ -9426,6 +9430,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8995864409899427566, guid: e66787d700696b24b9600224cfce643e, type: 3}
+      propertyPath: delayTime
+      value: 4.5
+      objectReference: {fileID: 0}
     - target: {fileID: 1111861546198766915, guid: e66787d700696b24b9600224cfce643e, type: 3}
       propertyPath: m_Name
       value: Spawner (1)
