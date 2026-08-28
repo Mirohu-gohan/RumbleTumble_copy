@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Localization.Settings;
 
 public class UIModule
 {
@@ -20,8 +21,14 @@ public class UIModule
                 gm.roundTextUI.gameObject.SetActive(false);
                 return;
             }
-            gm.roundTextUI.text = (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath) ? "Round" + GameManager_M.CurrentRound : "ラウンド" + GameManager_M.CurrentRound;
             gm.roundTextUI.gameObject.SetActive(true);
+
+            string localizedText = LocalizationSettings.StringDatabase.GetLocalizedString(
+               "UI_text",
+               "RoundFormat",
+               new object[] { GameManager_M.CurrentRound }
+              );
+            gm.roundTextUI.text = localizedText;
         }
     }
 

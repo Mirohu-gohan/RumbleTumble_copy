@@ -2859,10 +2859,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1262503853}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d3561883e71ee34aae7306818c4b383, type: 3}
+  m_Script: {fileID: 11500000, guid: 581c2e5dcda3eab478f8ccb8f52bb41e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickDe
   firstSelectedButton: {fileID: 1262503853}
+  button: {fileID: 1262503855}
+  delaySeconds: 10
 --- !u!1 &1391543813
 GameObject:
   m_ObjectHideFlags: 0
