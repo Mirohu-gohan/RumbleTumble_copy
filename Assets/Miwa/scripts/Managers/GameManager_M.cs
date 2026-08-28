@@ -265,9 +265,15 @@ public class GameManager_M : MonoBehaviour
 
         if (realSurvivorCount <= 1)
         {
-            StartCoroutine(_faide.Faide(5,true));
-            NextRound();
+            //NextRound();
+            StartCoroutine(Next());
         }
+    }
+
+    private IEnumerator Next()
+    {
+        yield return StartCoroutine(_faide.Faide(5, true));
+        NextRound();
     }
 
     public void NextRound(bool isTimeUp = false)
