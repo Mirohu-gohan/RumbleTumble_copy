@@ -6,7 +6,7 @@ public class FeidoManager : MonoBehaviour
 {
     private Image image;
 
-    void Start()
+    void Awake()
     {
         image = GetComponent<Image>();
     }

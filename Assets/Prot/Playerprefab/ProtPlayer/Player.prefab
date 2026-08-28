@@ -134,6 +134,9 @@ MonoBehaviour:
   hit: {fileID: 4829419757729542209}
   knock: {fileID: 6616515756530496877}
   StunInvincibleTime: 1
+  StunInvincibleLayer:
+    serializedVersion: 2
+    m_Bits: 4096
 --- !u!114 &2276772865983194160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,7 +406,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 276638e4cbbd6b54b9d82fbdcfb5d9c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScoreHandler
-  _itemPrefab: {fileID: 333196038768707281, guid: aeeebcb941f7666439db8db8fb7e2eb8, type: 3}
 --- !u!1 &8056856170121956888
 GameObject:
   m_ObjectHideFlags: 0

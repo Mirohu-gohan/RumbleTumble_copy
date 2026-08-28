@@ -19,6 +19,8 @@ public class Reception : MonoBehaviour,Initalize
     [SerializeField] private ParticleSystem knock;
 
     [SerializeField] private float StunInvincibleTime = 1.0f; //無敵時間
+
+    [SerializeField] private LayerMask StunInvincibleLayer;
     bool isKonckback = false;
     private bool isHit = false;
     Collider col;
@@ -137,16 +139,13 @@ public class Reception : MonoBehaviour,Initalize
      
         if(hit &&  hit.isPlaying)
         hit.Stop();
-        col.enabled = false;
-        rb.useGravity = false;
-        //gameObject.tag = "Untagged";
+        //gameObject.layer = StunInvincibleLayer;
+        gameObject.tag = "Untagged";
         knock.Play();
         
         yield return new WaitForSeconds(StunInvincibleTime);
 
-        rb.useGravity = true;
-        col.enabled = true;
-        //gameObject.tag = "Player";
+        gameObject.tag = "Player";
         knock.Stop();
         stateManager.SetState(State.None);
         isHit = false;
