@@ -34,7 +34,14 @@ public class LandmineSpawner : MonoBehaviour
 
             // 警告表示
             GameObject warning = null;
-            if (warningPrefab != null) warning = Instantiate(warningPrefab, randomPos, warningPrefab.transform.rotation);
+            if (warningPrefab != null)
+            {
+                warning = Instantiate(warningPrefab, randomPos, warningPrefab.transform.rotation);
+
+                WarningBlink blink = warning.GetComponent<WarningBlink>();
+                if (blink != null) blink.Initialize(warningTime);
+
+            }
 
             yield return new WaitForSeconds(warningTime);
 
