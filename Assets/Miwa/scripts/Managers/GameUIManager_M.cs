@@ -57,6 +57,40 @@ public class UIModule
         }
     }
 
+    public IEnumerator StartGameSequence()
+    {
+        gm.isGameStarted = false;
+        gm.PlayerState.SetAllPlayersControl(false);
+
+        // サドンデスの場合だけ表示
+        if (gm.CurrentModeState == GameManager_M.Mode.SuddenDeath)
+        {
+            if (gm.suddenDeathUI != null)
+            {
+                gm.suddenDeathUI.SetActive(true);
+
+                // 2秒表示
+                yield return new WaitForSeconds(2.0f);
+
+                gm.suddenDeathUI.SetActive(false);
+            }
+        }
+
+        else
+        {
+            // 通常モードでは念のため非表示
+            if (gm.suddenDeathUI != null)
+            {
+                gm.suddenDeathUI.SetActive(false);
+            }
+        }
+
+        // その後カウントダウン
+        yield return gm.StartCoroutine(StartCountdown());
+    }
+
+
+
     //Gameスタート時のカウントダウン
     public IEnumerator StartCountdown()
     {
@@ -132,10 +166,7 @@ public class UIModule
             yield return null;
         }
         Object.Destroy(ghost.gameObject);
-    }
-
-
-
+    }   
 
     #region   リザルト表示
 
