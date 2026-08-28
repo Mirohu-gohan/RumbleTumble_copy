@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Meteor : MonoBehaviour
 {
@@ -26,8 +26,13 @@ public class Meteor : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Stage"))
         {
-            // 接触したオブジェクトを消去
-            Destroy(collision.gameObject);
+            bool isScoreMode = GameManager_M.Instance != null && GameManager_M.Instance.CurrentModeState == GameManager_M.Mode.ScoreMode;
+
+            if (!isScoreMode)
+            {
+                // 接触したオブジェクトを消去
+                Destroy(collision.gameObject);
+            }
 
             // 煙エフェクトを生成
             Vector3 contactPoint = collision.contacts[0].point;

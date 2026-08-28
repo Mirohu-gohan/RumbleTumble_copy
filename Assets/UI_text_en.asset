@@ -16,20 +16,26 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 7647268294569694e84c1afc13e072d2, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 6806222809007390932
   m_TableData:
-  - m_Id: 21788708864
-    m_Localized: Round
-    m_Metadata:
-      m_Items: []
   - m_Id: 369194520576
     m_Localized: Sudden Deth
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 6806222809007390932
   - m_Id: 5281169100800
     m_Localized: Round {0}
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 6806222809007390932
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 6806222809007390932
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 5281169100800
+        - id: 369194520576

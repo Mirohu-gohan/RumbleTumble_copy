@@ -15,12 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: UI_text
   m_TableCollectionNameGuidString: 7647268294569694e84c1afc13e072d2
   m_Entries:
-  - m_Id: 21788708864
-    m_Key: 'Round
-
-'
-    m_Metadata:
-      m_Items: []
   - m_Id: 369194520576
     m_Key: SuddenDeth
     m_Metadata:
