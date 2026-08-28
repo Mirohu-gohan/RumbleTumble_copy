@@ -11638,6 +11638,8 @@ MonoBehaviour:
   prefab: {fileID: 6348538952758804727, guid: 8233676d5e2d36c46a8cb2acd31edde9, type: 3}
   areaSize: {x: 15, y: 0, z: 15}
   spawnInterval: 2
+  warningPrefab: {fileID: 6639539824333754279, guid: 7f1b261b4efb9b54f8c5e7bf314dbb06, type: 3}
+  warningTime: 1
   showDebugArea: 1
   debugAreaDistance: 10
 --- !u!1660057539 &9223372036854775807

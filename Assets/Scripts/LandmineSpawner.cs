@@ -11,6 +11,10 @@ public class LandmineSpawner : MonoBehaviour
     [SerializeField] private Vector3 areaSize = new Vector3(10f, 0f, 10f);
     [SerializeField] private float spawnInterval = 2f;
 
+    [Header("警告表示設定")]
+    [SerializeField] private GameObject warningPrefab;
+    [SerializeField] private float warningTime = 1f; // スポーン何秒前に警告を出すか
+
     [Header("デバッグ表示")]
     [SerializeField] private bool showDebugArea = true;
     [SerializeField] private float debugAreaDistance = 10f;
@@ -27,6 +31,16 @@ public class LandmineSpawner : MonoBehaviour
         while (true)
         {
             Vector3 randomPos = GetRandomPosition();
+
+            // 警告表示
+            GameObject warning = null;
+            if (warningPrefab != null) warning = Instantiate(warningPrefab, randomPos, warningPrefab.transform.rotation);
+
+            yield return new WaitForSeconds(warningTime);
+
+            // 警告表示を非表示にして、オブジェクトをスポーン
+            if (warning != null) Destroy(warning);
+
             GameObject obj = Instantiate(prefab, randomPos, Quaternion.identity);
 
             Rigidbody rb = obj.GetComponent<Rigidbody>();
@@ -43,7 +57,9 @@ public class LandmineSpawner : MonoBehaviour
                 sphere.radius = originalRadius;
             }
 
-            yield return new WaitForSeconds(spawnInterval);
+            // 警告表示の時間によるスポーン間隔の調整
+            float nextspawn = spawnInterval - warningTime;
+            if (nextspawn > 0f) yield return new WaitForSeconds(nextspawn);
         }
     }
 
